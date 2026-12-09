@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>하을·가을 분수 마스터</title>
+<style>
+/* ============================================================
+   tokens — 모눈 노트 & 연구실 아케이드
+   ============================================================ */
+:root{
+  --paper:#F8FAFC;
+  --paper-2:#EEF2F8;
+  --card:#FFFFFF;
+  --grid:#E2E8F0;
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#94A3B8;
+  --line:#E2E8F0;
+  --line-2:#CBD5E1;
+
+  --blue-fill:#2563EB; --blue-ink:#1D4ED8; --blue-soft:#DBEAFE; --blue-ring:rgba(37,99,235,.18);
+  --mint-fill:#10B981; --mint-ink:#047857; --mint-soft:#D1FAE5;
+  --amber-fill:#F59E0B; --amber-ink:#B45309; --amber-soft:#FEF3C7;
+  --coral-fill:#EF4444; --coral-ink:#B91C1C; --coral-soft:#FEE2E2;
+
+  --shadow:0 1px 0 rgba(15,23,42,.04), 0 16px 30px -24px rgba(15,23,42,.5);
+  --raised:#FFFFFF;
+  --key-shadow:0 2px 0 var(--line-2);
+  --ok-shadow:0 2px 0 rgba(29,78,216,.5);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0B1220;
+    --paper-2:#131E31;
+    --card:#111A2B;
+    --grid:#18253A;
+    --ink:#E8EEF9;
+    --ink-2:#A9B7CC;
+    --ink-3:#6B7C93;
+    --line:#1E2B3F;
+    --line-2:#2E3D54;
+
+    --blue-fill:#3B82F6; --blue-ink:#93C5FD; --blue-soft:#16294A; --blue-ring:rgba(96,165,250,.22);
+    --mint-fill:#10B981; --mint-ink:#6EE7B7; --mint-soft:#0E2B24;
+    --amber-fill:#F59E0B; --amber-ink:#FCD34D; --amber-soft:#302509;
+    --coral-fill:#EF4444; --coral-ink:#FCA5A5; --coral-soft:#37161A;
+
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 16px 30px -22px rgba(0,0,0,.9);
+    --raised:#22304A;
+    --key-shadow:0 2px 0 rgba(0,0,0,.5);
+    --ok-shadow:0 2px 0 rgba(0,0,0,.45);
+  }
+}
+
+/* ============================================================
+   base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-size:16px;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:26px 26px;
+  opacity:.85;
+}
+@media (prefers-color-scheme: dark){ body::before{opacity:.55} }
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none !important}
+h1,h2,p{margin:0}
+b,strong{font-weight:700}
+svg{display:block}
+
+.screen{position:relative;z-index:1;display:none}
+.screen.is-on{display:block}
+.wrap{
+  width:100%;max-width:560px;margin:0 auto;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+}
+@media (min-width:760px){
+  .wrap{max-width:640px;padding-top:calc(28px + env(safe-area-inset-top))}
+}
+@media (min-width:820px){
+  .wrap{max-width:720px}
+  #stageList{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .stage{margin-bottom:0}
+  .stage:nth-child(5){grid-column:1 / -1}
+}
+
+/* ============================================================
+   home
+   ============================================================ */
+.brand{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+.brand-mark{
+  width:50px;height:50px;border-radius:16px;flex:0 0 auto;
+  background:linear-gradient(150deg,#3B82F6,#1D4ED8);
+  color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 20px -12px rgba(37,99,235,.95);
+}
+.brand-frac{display:grid;justify-items:center;font-family:"Jua",sans-serif;font-size:13px;line-height:1.05}
+.brand-frac i{font-style:normal;padding:0 5px}
+.brand-frac .bar{width:100%;height:2px;background:#fff;border-radius:2px;margin:1.5px 0}
+h1{font-family:"Jua",sans-serif;font-weight:400;font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.brand-sub{font-size:11px;color:var(--ink-3);letter-spacing:.13em;margin-top:3px;font-weight:700}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:12px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px;min-width:0}
+.row + .row{margin-top:10px}
+.row-label{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;flex:0 0 auto;white-space:nowrap}
+
+.chips{display:flex;gap:8px;flex:1;min-width:0}
+.chip{
+  flex:1;min-width:0;height:42px;border-radius:13px;background:var(--paper-2);
+  font-weight:700;font-size:15px;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.chip .ava{
+  width:22px;height:22px;border-radius:50%;background:var(--card);color:var(--blue-ink);
+  display:grid;place-items:center;font-size:12px;font-family:"Jua",sans-serif;flex:0 0 auto;
+}
+.chip[data-player="gaeul"] .ava{color:var(--mint-ink)}
+.chip.on{background:var(--blue-fill);color:#fff;box-shadow:0 8px 16px -12px rgba(37,99,235,.95)}
+.chip.on .ava{background:rgba(255,255,255,.22);color:#fff}
+
+.seg{display:flex;flex:1;background:var(--paper-2);border-radius:13px;padding:3px;gap:3px;min-width:0}
+.seg button{flex:1;height:36px;border-radius:10px;font-size:14px;font-weight:700;color:var(--ink-3);transition:background .18s,color .18s}
+.seg button.on{background:var(--raised);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.16)}
+.seg button[data-level="challenge"].on{background:var(--amber-soft);color:var(--amber-ink)}
+
+.sum-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:12px 14px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.flask-wrap{flex:0 0 46px;display:grid;place-items:center}
+.flask{width:42px;height:54px;overflow:visible}
+.flask-liquid{fill:var(--mint-fill);transition:y .8s cubic-bezier(.2,.8,.2,1),height .8s cubic-bezier(.2,.8,.2,1)}
+.flask-line{fill:none;stroke:var(--ink-3);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sum-body{min-width:0}
+.sum-name{font-family:"Jua",sans-serif;font-size:15px;line-height:1.2}
+.sum-stars{display:flex;align-items:center;gap:5px;margin-top:3px}
+.sum-stars .star{width:15px;height:15px}
+.sum-stars b{font-family:"Jua",sans-serif;font-weight:400;font-size:19px;line-height:1}
+.sum-stars span{font-size:12px;color:var(--ink-3);font-weight:600}
+.sum-hint{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+
+/* stage cards */
+.stage{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:11px 12px;margin-bottom:9px;box-shadow:var(--shadow);
+  transition:transform .12s ease;
+}
+.stage:active{transform:scale(.985)}
+.stage-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;background:var(--blue-soft);color:var(--blue-ink)}
+.stage-icon svg{width:26px;height:26px}
+.acc-mint .stage-icon{background:var(--mint-soft);color:var(--mint-ink)}
+.acc-amber .stage-icon{background:var(--amber-soft);color:var(--amber-ink)}
+.acc-coral .stage-icon{background:var(--coral-soft);color:var(--coral-ink)}
+.stage-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.stage-top{display:flex;align-items:center;gap:6px}
+.stage-name{font-family:"Jua",sans-serif;font-size:16.5px;line-height:1.25}
+.stage-no{font-size:9.5px;font-weight:800;color:var(--ink-3);border:1px solid var(--line-2);border-radius:6px;padding:0 4px;line-height:1.6;flex:0 0 auto}
+.stage-desc{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-meta{display:flex;align-items:center;gap:2px;margin-top:3px;min-width:0}
+.stage-count{font-size:10.5px;color:var(--ink-3);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-go{color:var(--ink-3);font-size:22px;line-height:1;flex:0 0 auto;padding:0 2px}
+
+.star{width:12px;height:12px;color:var(--line-2);fill:currentColor;flex:0 0 auto}
+.star.on{color:var(--amber-fill)}
+
+.foot-note{font-size:11.5px;text-align:center;color:var(--ink-3);margin-top:8px;line-height:1.7}
+
+/* ============================================================
+   play
+   ============================================================ */
+#scr-play{position:fixed;inset:0;z-index:2;display:none}
+#scr-play.is-on{display:block}
+.play{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:560px;margin:0 auto}
+@media (min-width:760px){ .play{max-width:600px} }
+
+.play-top{
+  display:flex;align-items:center;gap:10px;
+  padding:calc(8px + env(safe-area-inset-top)) 14px 6px;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:12px;flex:0 0 auto;
+  background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink-2);font-size:17px;
+  box-shadow:var(--shadow);
+}
+.play-title{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}
+.stage-no-big{
+  width:24px;height:24px;border-radius:8px;background:var(--blue-fill);color:#fff;
+  display:grid;place-items:center;font-family:"Jua",sans-serif;font-size:13px;flex:0 0 auto;
+}
+.play-title span:last-child{
+  font-family:"Jua",sans-serif;font-size:16px;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.combo{
+  display:flex;align-items:center;gap:3px;flex:0 0 auto;
+  background:var(--amber-soft);color:var(--amber-ink);
+  border-radius:99px;padding:4px 9px 4px 7px;font-size:12px;font-weight:800;
+  visibility:hidden;
+}
+.combo.on{visibility:visible}
+.combo b{font-family:"Jua",sans-serif;font-weight:400;font-size:14px}
+
+.progressline{height:5px;background:var(--paper-2);border-radius:3px;margin:2px 14px 0;overflow:hidden}
+.progressfill{height:100%;width:0;background:var(--blue-fill);border-radius:3px;transition:width .35s ease}
+
+.play-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 14px;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
+.play-inner{margin:auto 0;padding:12px 0 6px;display:flex;flex-direction:column;gap:10px;width:100%}
+
+.qcard{
+  position:relative;overflow:hidden;text-align:center;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:13px 14px 16px;
+}
+.qcard::after{
+  content:"";position:absolute;right:-38px;bottom:-46px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,var(--blue-soft),transparent 68%);
+  opacity:.75;pointer-events:none;
+}
+.qtag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  color:var(--ink-3);background:var(--paper-2);border-radius:99px;padding:3px 9px;margin-bottom:7px;
+}
+
+.qpair{display:flex;align-items:baseline;justify-content:center;gap:9px;font-family:"Jua",sans-serif;line-height:1.1;position:relative;z-index:1}
+.qpair b{font-size:clamp(32px,10.5vw,44px);font-weight:400;letter-spacing:.01em}
+.qpair i{font-style:normal;font-size:14px;color:var(--ink-3);font-family:"Pretendard",sans-serif;font-weight:600}
+
+.qfrac-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;position:relative;z-index:1}
+.qjoin{font-size:14px;color:var(--ink-3);font-weight:600;margin:0 2px}
+.op{font-family:"Jua",sans-serif;font-size:26px;line-height:1;color:var(--ink-2);margin:0 1px}
+.qmark{
+  width:42px;height:50px;border:2px dashed var(--line-2);border-radius:12px;
+  display:grid;place-items:center;color:var(--ink-3);
+  font-family:"Jua",sans-serif;font-size:23px;flex:0 0 auto;margin-left:2px;
+}
+.qarrow{color:var(--ink-3);font-size:19px;margin:0 1px}
+
+.fr{display:inline-grid;justify-items:center;line-height:1.05;font-family:"Jua",sans-serif;vertical-align:middle;margin:0 1px}
+.fr-n{width:100%;text-align:center;border-bottom:2.5px solid currentColor;padding:0 5px 3px}
+.fr-d{padding:3px 5px 0}
+.fr.big{font-size:clamp(26px,8.2vw,34px)}
+
+.qask{margin-top:9px;font-size:13.5px;font-weight:700;color:var(--ink-2);position:relative;z-index:1}
+
+/* answer area */
+.ans-area{position:relative;display:flex;justify-content:center;padding:3px 0}
+.field{
+  width:64px;height:56px;padding:0;border-radius:14px;
+  border:2px solid var(--line-2);background:var(--card);
+  display:grid;place-items:center;
+  font-family:"Jua",sans-serif;font-size:27px;line-height:1;color:var(--ink);
+  transition:border-color .15s,background .15s,box-shadow .15s,color .15s,transform .1s;
+}
+.field.wide{width:116px}
+.field.is-empty{color:var(--ink-3)}
+.field.is-active{border-color:var(--blue-fill);background:var(--blue-soft);color:var(--blue-ink);box-shadow:0 0 0 4px var(--blue-ring)}
+.field:active{transform:scale(.97)}
+.ans-area.good .field{border-color:var(--mint-fill);background:var(--mint-soft);color:var(--mint-ink);box-shadow:none}
+.ans-area.bad{animation:shake .42s}
+.ans-area.wobble{animation:wobble .45s}
+
+.ans-frac{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ans-frac .field{width:92px}
+.fbar{width:92px;height:3px;border-radius:2px;background:var(--ink-2)}
+
+.ans-cut{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cut-top{display:flex;gap:12px}
+.cut-bars{display:flex;gap:12px}
+.cut-bars span{width:64px;height:3px;border-radius:2px;background:var(--ink-2)}
+.cut-den .field{width:140px;height:52px}
+.cut-label{font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;margin-top:1px;font-weight:700}
+
+/* feedback */
+.feedback{
+  min-height:64px;border-radius:16px;padding:9px 12px;
+  display:flex;flex-direction:column;justify-content:center;text-align:center;
+  font-size:13px;line-height:1.5;color:var(--ink-3);
+  background:var(--paper-2);border:1px solid transparent;
+  transition:background .2s,color .2s;
+}
+.feedback.ok{background:var(--mint-soft);color:var(--mint-ink)}
+.feedback.no{background:var(--coral-soft);color:var(--coral-ink);text-align:left}
+.feedback.near{background:var(--amber-soft);color:var(--amber-ink);text-align:left}
+.feedback.hint{background:var(--amber-soft);color:var(--amber-ink)}
+.fb-body{width:100%}
+.fb-line{font-family:"Jua",sans-serif;font-size:17px;line-height:1.3}
+.fb-sub{font-size:12px;margin-top:3px;opacity:.95}
+.fb-head{font-family:"Jua",sans-serif;font-size:15.5px;line-height:1.4;margin-bottom:3px}
+.fb-tip{font-size:12.5px}
+.fb-tipline{position:relative;padding-left:11px;margin-top:2px}
+.fb-tipline::before{content:"";position:absolute;left:2px;top:.6em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+.fb-combo{display:inline-block;background:var(--card);border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:800;vertical-align:2px;margin-left:4px;font-family:"Pretendard",sans-serif}
+.feedback .fr{font-size:.95em}
+
+/* keypad */
+.pad-wrap{padding:8px 14px calc(10px + env(safe-area-inset-bottom));flex:0 0 auto}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{
+  height:58px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--key-shadow);display:grid;place-items:center;
+  font-family:"Jua",sans-serif;font-size:26px;color:var(--ink);
+  transition:transform .06s ease,box-shadow .06s ease;
+}
+.key:active{transform:translateY(2px);box-shadow:0 0 0 var(--line-2)}
+.key.del{background:var(--paper-2);color:var(--ink-2);font-family:"Pretendard",sans-serif;font-size:15px;font-weight:800}
+.key.ok{background:var(--blue-fill);border-color:var(--blue-fill);color:#fff;font-family:"Pretendard",sans-serif;font-size:17px;font-weight:800;box-shadow:var(--ok-shadow)}
+.btn-next{
+  width:100%;height:58px;border-radius:16px;background:var(--blue-fill);color:#fff;
+  font-family:"Jua",sans-serif;font-size:19px;box-shadow:var(--ok-shadow);
+  display:grid;place-items:center;
+}
+
+/* ============================================================
+   result
+   ============================================================ */
+.result-wrap{
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  padding-top:calc(30px + env(safe-area-inset-top));text-align:center;
+}
+.res-inner{margin:auto 0;width:100%;padding:6px 0}
+.res-kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--ink-3)}
+.res-stars{display:flex;justify-content:center;gap:12px;margin:16px 0 4px}
+.res-stars .star{width:46px;height:46px;color:var(--line-2)}
+.res-stars .star.on{color:var(--amber-fill);filter:drop-shadow(0 7px 12px rgba(245,158,11,.35))}
+.res-stars .star.pop{opacity:0;transform:scale(.3) rotate(-18deg);animation:pop .55s cubic-bezier(.2,1.4,.4,1) forwards}
+.res-score{font-family:"Jua",sans-serif;font-size:33px;line-height:1.2;margin-top:6px}
+.res-score b{font-weight:400;color:var(--blue-ink)}
+.res-score span{font-family:"Pretendard",sans-serif;font-size:13.5px;color:var(--ink-3);font-weight:600;margin-left:5px}
+.res-msg{margin:7px auto 0;font-size:14px;color:var(--ink-2);max-width:300px;line-height:1.55;font-weight:600}
+.res-notes{margin-top:22px;text-align:left}
+.res-notes h2{font-family:"Jua",sans-serif;font-weight:400;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.res-notes h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--coral-fill)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.note-q{font-size:14px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-family:"Jua",sans-serif}
+.note-ask{font-family:"Pretendard",sans-serif;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.note-a{font-size:13px;color:var(--mint-ink);margin-top:5px;display:flex;align-items:center;gap:4px;font-weight:700}
+.note-a .fr{font-size:1.05em}
+.note-tip{font-size:11.5px;color:var(--ink-3);margin-top:4px;line-height:1.5}
+.perfect{
+  background:var(--mint-soft);color:var(--mint-ink);border-radius:16px;padding:14px;
+  text-align:center;font-family:"Jua",sans-serif;font-size:15px;line-height:1.5;
+}
+.res-actions{margin-top:20px;display:flex;flex-direction:column;gap:9px}
+.btn{height:54px;border-radius:16px;font-family:"Jua",sans-serif;font-size:18px;display:grid;place-items:center}
+.btn.primary{background:var(--blue-fill);color:#fff;box-shadow:var(--ok-shadow)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+
+/* ============================================================
+   motion
+   ============================================================ */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  18%{transform:translateX(-7px)}
+  38%{transform:translateX(6px)}
+  58%{transform:translateX(-4px)}
+  78%{transform:translateX(3px)}
+}
+@keyframes wobble{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-2deg)}
+  60%{transform:rotate(2deg)}
+}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes spark{
+  0%{opacity:0;transform:translate(calc(-50% + var(--dx) * .55),calc(-50% + var(--dy) * .55)) scale(.4)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1)}
+}
+.spark{
+  position:absolute;left:50%;top:50%;pointer-events:none;
+  font-size:13px;line-height:1;color:var(--amber-fill);
+  animation:spark .85s ease-out forwards;
+}
+
+/* short screens */
+@media (max-height:730px){
+  .key{height:52px}
+  .btn-next{height:52px}
+  .qcard{padding:10px 12px 13px}
+  .qpair b{font-size:32px}
+  .fr.big{font-size:27px}
+  .qmark{width:38px;height:45px;font-size:21px}
+  .field{height:52px}
+  .feedback{min-height:56px;padding:8px 11px}
+  .play-inner{gap:8px;padding-top:8px}
+}
+@media (max-height:630px){
+  .qtag{display:none}
+  .qask{margin-top:6px;font-size:12.5px}
+  .key{height:45px;font-size:22px;border-radius:13px}
+  .btn-next{height:45px;font-size:17px}
+  .field{height:46px;font-size:23px;border-radius:12px}
+  .ans-frac .field,.fbar{width:84px}
+  .cut-den .field{width:130px;height:44px}
+  .feedback{min-height:46px;font-size:12px;padding:7px 10px}
+  .fb-line{font-size:15px}
+  .qpair b{font-size:28px}
+  .fr.big{font-size:23px}
+  .qcard{padding:8px 10px 11px;border-radius:18px}
+  .pad-wrap{padding-top:6px}
+  .pad{gap:6px}
+}
+@media (max-height:600px){
+  .qcard{padding:6px 10px 9px;border-radius:16px}
+  .qpair b{font-size:24px}
+  .fr.big{font-size:20px}
+  .qask{margin-top:4px;font-size:11.5px}
+  .qmark{width:32px;height:38px;font-size:18px;border-radius:9px}
+  .play-inner{gap:6px;padding-top:6px}
+  .field{height:40px;font-size:20px;border-radius:11px}
+  .ans-frac .field,.fbar,.cut-bars span,.cut-top .field{width:56px}
+  .fbar,.cut-bars span{height:2.5px}
+  .cut-den .field{width:124px;height:38px}
+  .cut-label{font-size:9.5px}
+  .ans-cut,.ans-frac{gap:3px}
+  .feedback{min-height:38px;font-size:11px;padding:6px 9px}
+  .fb-line{font-size:14px}
+  .key{height:40px;font-size:20px}
+  .btn-next{height:40px;font-size:16px}
+  .pad-wrap{padding-top:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ HOME ============================ -->
+<section id="scr-home" class="screen is-on">
+  <div class="wrap">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="brand-frac"><i>1</i><span class="bar"></span><i>2</i></span>
+      </div>
+      <div>
+        <h1>분수 마스터</h1>
+        <p class="brand-sub">약분 · 통분 · 공약수 · 공배수</p>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="row">
+        <span class="row-label">누가 할까요?</span>
+        <div class="chips" id="playerChips">
+          <button class="chip" data-player="haeul"><span class="ava">하</span>하을</button>
+          <button class="chip" data-player="gaeul"><span class="ava">가</span>가을</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="row-label">난이도</span>
+        <div class="seg" id="levelSeg">
+          <button data-level="basic">기초</button>
+          <button data-level="challenge">도전</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sum-card">
+      <div class="flask-wrap" aria-hidden="true">
+        <svg class="flask" viewBox="0 0 48 60">
+          <defs>
+            <clipPath id="flaskClip">
+              <path d="M18 6 H30 V21 L39.8 46.2 A4.8 4.8 0 0 1 35.4 53 H12.6 A4.8 4.8 0 0 1 8.2 46.2 L18 21 Z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#flaskClip)">
+            <rect class="flask-liquid" id="flaskLiquid" x="0" y="53" width="48" height="0"/>
+          </g>
+          <path class="flask-line" d="M18 6 H30 V21 L39.8 46.2 A4.8 4.8 0 0 1 35.4 53 H12.6 A4.8 4.8 0 0 1 8.2 46.2 L18 21 Z"/>
+          <path class="flask-line" d="M15 6 H33"/>
+        </svg>
+      </div>
+      <div class="sum-body">
+        <div class="sum-name" id="sumName">하을의 실험 노트</div>
+        <div class="sum-stars" id="sumStars">
+          <svg class="star on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3l2.72 5.52 6.08.89-4.4 4.28 1.04 6.06L12 17.2l-5.44 2.86 1.04-6.06-4.4-4.28 6.08-.89z"/></svg>
+          <b id="sumStarNum">0</b><span>/ 15</span>
+        </div>
+        <div class="sum-hint" id="sumHint">스테이지를 골라 한 판!</div>
+      </div>
+    </div>
+
+    <div id="stageList"></div>
+    <p class="foot-note">한 판에 10문제 · 틀리면 바로 풀이를 보여줘요</p>
+  </div>
+</section>
+
+<!-- ============================ PLAY ============================ -->
+<section id="scr-play" class="screen">
+  <div class="play">
+    <div class="play-top">
+      <button class="icon-btn" id="btnQuit" aria-label="그만두고 나가기">←</button>
+      <div class="play-title">
+        <span class="stage-no-big" id="playStageNo">1</span>
+        <span id="playStageName">최대공약수</span>
+      </div>
+      <div class="combo" id="comboChip"><span aria-hidden="true">🔥</span><b id="comboNum">2</b></div>
+    </div>
+    <div class="progressline"><div class="progressfill" id="progressFill"></div></div>
+
+    <div class="play-body">
+      <div class="play-inner">
+        <div class="qcard">
+          <div class="qtag" id="qTag">문제 1 / 10</div>
+          <div id="qMain"></div>
+          <p class="qask" id="qAsk"></p>
+        </div>
+        <div class="ans-area" id="ansArea"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="pad-wrap">
+      <div class="pad" id="pad">
+        <button class="key" data-k="1">1</button>
+        <button class="key" data-k="2">2</button>
+        <button class="key" data-k="3">3</button>
+        <button class="key" data-k="4">4</button>
+        <button class="key" data-k="5">5</button>
+        <button class="key" data-k="6">6</button>
+        <button class="key" data-k="7">7</button>
+        <button class="key" data-k="8">8</button>
+        <button class="key" data-k="9">9</button>
+        <button class="key del" data-k="del">지우기</button>
+        <button class="key" data-k="0">0</button>
+        <button class="key ok" data-k="ok">확인</button>
+      </div>
+      <button class="btn-next" id="btnNext" hidden>다음 문제 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESULT ============================ -->
+<section id="scr-result" class="screen">
+  <div class="wrap result-wrap">
+   <div class="res-inner">
+    <p class="res-kicker" id="resKicker">STAGE 1</p>
+    <div class="res-stars" id="resStars"></div>
+    <div class="res-score"><b id="resCorrect">0</b><span>/ 10 문제</span></div>
+    <p class="res-msg" id="resMsg"></p>
+    <div class="res-notes" id="resNotes"></div>
+    <div class="res-actions">
+      <button class="btn primary" id="btnNextStage" hidden>다음 스테이지 →</button>
+      <button class="btn primary" id="btnRetry">한 판 더</button>
+      <button class="btn ghost" id="btnHome">스테이지 고르기</button>
+    </div>
+   </div>
+  </div>
+</section>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- helpers ---------------- */
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function rand(a, b){ return Math.floor(Math.random() * (b - a + 1)) + a; }
+function gcd(a, b){ while (b) { var t = a % b; a = b; b = t; } return a; }
+function lcm(a, b){ return a / gcd(a, b) * b; }
+function divisors(n){ var r = [], i; for (i = 1; i <= n; i++) { if (n % i === 0) r.push(i); } return r; }
+function starSVG(on, cls){
+  return '<svg class="star ' + (on ? 'on ' : '') + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M12 3.3l2.72 5.52 6.08.89-4.4 4.28 1.04 6.06L12 17.2l-5.44 2.86 1.04-6.06-4.4-4.28 6.08-.89z"/></svg>';
+}
+/* 받침에 맞는 조사 — 숫자를 한국어로 읽었을 때의 끝소리 */
+function wa(n){
+  var last = Math.abs(n) % 10;
+  return (last === 0 || last === 1 || last === 3 || last === 6 || last === 7 || last === 8) ? '과' : '와';
+}
+function ro(n){
+  var last = Math.abs(n) % 10;
+  return (last === 0 || last === 1 || last === 3 || last === 6 || last === 7 || last === 8) ? '으로' : '로';
+}
+function F(n, d, cls){
+  return '<span class="fr ' + (cls || '') + '"><span class="fr-n">' + n + '</span><span class="fr-d">' + d + '</span></span>';
+}
+
+/* ---------------- storage ---------------- */
+var PLAYERS = { haeul: '하을', gaeul: '가을' };
+var STAGE_INFO = [
+  { n: 1, name: '최대공약수', desc: '두 수의 공약수 중 가장 큰 수', accent: 'blue' },
+  { n: 2, name: '최소공배수', desc: '두 수의 공배수 중 가장 작은 수', accent: 'mint' },
+  { n: 3, name: '약분 챌린지', desc: '기약분수로 가볍게 줄이기', accent: 'amber' },
+  { n: 4, name: '통분 챌린지', desc: '분모를 최소공배수로 맞추기', accent: 'blue' },
+  { n: 5, name: '덧셈 · 뺄셈', desc: '통분해서 계산하고 약분까지', accent: 'coral' }
+];
+
+function lsGet(k, d){
+  try { var v = localStorage.getItem(k); return v === null ? d : v; }
+  catch (e) { return d; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
+function recKey(p, s){ return 'frac_' + p + '_s' + s; }
+function getRec(p, s){
+  try {
+    var raw = lsGet(recKey(p, s), null);
+    var o = raw ? JSON.parse(raw) : {};
+    return { stars: Number(o.stars) || 0, clears: Number(o.clears) || 0, best: Number(o.best) || 0 };
+  } catch (e) { return { stars: 0, clears: 0, best: 0 }; }
+}
+
+/* ---------------- state ---------------- */
+var S = {
+  player: 'haeul',
+  level: 'basic',
+  stage: 1,
+  index: 0,
+  correct: 0,
+  combo: 0,
+  bestCombo: 0,
+  q: null,
+  vals: {},
+  active: null,
+  locked: false,
+  wrong: [],
+  used: {},
+  timer: null,
+  finished: false
+};
+
+var ansArea, fb, pad, btnNext, progressFill, comboChip;
+
+/* ---------------- question makers ---------------- */
+function makeGCD(level){
+  var lo = level === 'basic' ? 12 : 24;
+  var hi = level === 'basic' ? 36 : 72;
+  for (var t = 0; t < 400; t++) {
+    var a = rand(lo, hi), b = rand(lo, hi);
+    if (a === b) continue;
+    var g = gcd(a, b);
+    if (g < 2) continue;
+    var A = Math.max(a, b), B = Math.min(a, b);
+    if (g === B) continue;
+    var cd = divisors(B).filter(function(d){ return A % d === 0; });
+    return {
+      type: 'single', key: 'g' + A + '-' + B, fields: ['n'], ans: { n: g },
+      main: '<div class="qpair"><b>' + A + '</b><i>' + wa(A) + '</i><b>' + B + '</b></div>',
+      ask: '최대공약수는 얼마일까요?',
+      label: A + wa(A) + ' ' + B + '의 최대공약수',
+      answerHTML: '<b>' + g + '</b>',
+      explain: [
+        A + wa(A) + ' ' + B + '를 모두 나누는 수: <b>' + cd.join(', ') + '</b>',
+        '그중 가장 큰 수 → <b>' + g + '</b>'
+      ],
+      okLine: A + wa(A) + ' ' + B + '의 최대공약수는 <b>' + g + '</b>',
+      nearMsg: ''
+    };
+  }
+  return null;
+}
+
+function makeLCM(level){
+  var lo = level === 'basic' ? 2 : 6;
+  var hi = level === 'basic' ? 14 : 24;
+  var cap = level === 'basic' ? 112 : 240;
+  for (var t = 0; t < 500; t++) {
+    var a = rand(lo, hi), b = rand(lo, hi);
+    if (a === b) continue;
+    var L = lcm(a, b);
+    if (L > cap) continue;
+    if (L === Math.max(a, b)) continue;
+    var A = Math.max(a, b), B = Math.min(a, b);
+    var ma = [A, A * 2, A * 3, A * 4];
+    var mb = [B, B * 2, B * 3, B * 4];
+    return {
+      type: 'single', key: 'l' + A + '-' + B, fields: ['n'], ans: { n: L },
+      main: '<div class="qpair"><b>' + A + '</b><i>' + wa(A) + '</i><b>' + B + '</b></div>',
+      ask: '최소공배수는 얼마일까요?',
+      label: A + wa(A) + ' ' + B + '의 최소공배수',
+      answerHTML: '<b>' + L + '</b>',
+      explain: [
+        A + '의 배수: ' + ma.join(', ') + ' …',
+        B + '의 배수: ' + mb.join(', ') + ' … → 처음 같이 나오는 <b>' + L + '</b>'
+      ],
+      okLine: A + wa(A) + ' ' + B + '의 최소공배수는 <b>' + L + '</b>',
+      nearMsg: ''
+    };
+  }
+  return null;
+}
+
+function makeReduce(level){
+  var qmax = level === 'basic' ? 9 : 12;
+  var kmax = level === 'basic' ? 4 : 6;
+  var dcap = level === 'basic' ? 48 : 96;
+  for (var t = 0; t < 400; t++) {
+    var q = rand(2, qmax);
+    var p = rand(1, q - 1);
+    if (gcd(p, q) !== 1) continue;
+    var k = rand(2, kmax);
+    var n = p * k, d = q * k;
+    if (d > dcap) continue;
+    if (n >= d) continue;
+    return {
+      type: 'frac', key: 'r' + n + '/' + d, fields: ['n', 'd'], ans: { n: p, d: q },
+      main: '<div class="qfrac-row">' + F(n, d, 'big') + '<span class="qarrow">→</span><span class="qmark">?</span></div>',
+      ask: '기약분수로 약분하면?',
+      label: n + '/' + d + ' 약분',
+      answerHTML: F(p, q),
+      explain: [
+        '분자와 분모의 최대공약수는 <b>' + k + '</b>',
+        n + ' ÷ ' + k + ' = ' + p + ', ' + d + ' ÷ ' + k + ' = ' + q + ' → ' + F(p, q)
+      ],
+      okLine: '최대공약수 ' + k + ro(k) + ' 나누면 ' + F(p, q),
+      nearMsg: '값은 맞아요! 분자와 분모를 한 번 더 나눠 보세요.'
+    };
+  }
+  return null;
+}
+
+function makeCut(level){
+  var hi = level === 'basic' ? 9 : 12;
+  var cap = level === 'basic' ? 60 : 84;
+  for (var t = 0; t < 600; t++) {
+    var b = rand(2, hi), d = rand(2, hi);
+    if (b === d) continue;
+    var L = lcm(b, d);
+    if (L === Math.max(b, d)) continue;
+    if (L > cap) continue;
+    var a = rand(1, b - 1), c = rand(1, d - 1);
+    var n1 = a * L / b, n2 = c * L / d;
+    if (n1 === n2) continue;
+    return {
+      type: 'cut', key: 'c' + b + '-' + d + '-' + a + '-' + c, fields: ['n1', 'n2', 'd'],
+      ans: { n1: n1, n2: n2, L: L }, a: a, b: b, c: c, d: d, L: L,
+      main: '<div class="qfrac-row">' + F(a, b, 'big') + '<span class="qjoin">' + wa(b) + '</span>' + F(c, d, 'big') + '</div>',
+      ask: '분모를 최소공배수로 통분하면?',
+      label: a + '/' + b + wa(b) + ' ' + c + '/' + d + ' 통분',
+      answerHTML: F(n1, L) + ' <span class="qjoin">,</span> ' + F(n2, L),
+      explain: [
+        '분모 ' + b + '와 ' + d + '의 최소공배수는 <b>' + L + '</b>',
+        F(a, b) + ' = ' + F(n1, L) + ', ' + F(c, d) + ' = ' + F(n2, L)
+      ],
+      okLine: '공통분모 <b>' + L + '</b>' + ro(L) + ' 통분!',
+      nearMsg: '통분은 맞았어요! 가장 작은 공통분모는 <b>' + L + '</b>이에요.'
+    };
+  }
+  return null;
+}
+
+function makeAddSub(level){
+  var hi = level === 'basic' ? 9 : 12;
+  for (var t = 0; t < 900; t++) {
+    var b = rand(2, hi), d = rand(2, hi);
+    if (b === d) continue;
+    var L = lcm(b, d);
+    if (L > 48) continue;
+    var a = rand(1, b - 1), c = rand(1, d - 1);
+    var op = Math.random() < 0.5 ? '+' : '-';
+    var n1 = a * L / b, n2 = c * L / d;
+    var num = op === '+' ? n1 + n2 : n1 - n2;
+    if (num <= 0) continue;
+    var g = gcd(num, L), rn = num / g, rd = L / g;
+    if (rd === 1) continue;
+    if (rn >= rd) continue;
+    var ex = ['통분: ' + F(a, b) + ' ' + op + ' ' + F(c, d) + ' = ' + F(n1, L) + ' ' + op + ' ' + F(n2, L)];
+    ex.push(g > 1
+      ? '= ' + F(num, L) + ' = ' + F(rn, rd) + ' (기약분수)'
+      : '= ' + F(rn, rd));
+    return {
+      type: 'frac', key: 'a' + a + '/' + b + op + c + '/' + d, fields: ['n', 'd'], ans: { n: rn, d: rd },
+      main: '<div class="qfrac-row">' + F(a, b, 'big') + '<span class="op">' + op + '</span>' +
+            F(c, d, 'big') + '<span class="op">=</span><span class="qmark">?</span></div>',
+      ask: '통분해서 계산하면? (기약분수로)',
+      label: a + '/' + b + ' ' + op + ' ' + c + '/' + d,
+      answerHTML: F(rn, rd),
+      explain: ex,
+      okLine: '정답은 ' + F(rn, rd),
+      nearMsg: '값은 맞아요! 기약분수로 한 번 더 약분해 보세요.'
+    };
+  }
+  return null;
+}
+
+var MAKERS = [null, makeGCD, makeLCM, makeReduce, makeCut, makeAddSub];
+
+function nextQuestion(){
+  var maker = MAKERS[S.stage];
+  for (var i = 0; i < 250; i++) {
+    var q = maker(S.level);
+    if (q && !S.used[q.key]) { S.used[q.key] = 1; return q; }
+  }
+  return maker(S.level);
+}
+
+/* ---------------- screens ---------------- */
+function showScreen(name){
+  ['home', 'play', 'result'].forEach(function(n){
+    document.getElementById('scr-' + n).classList.toggle('is-on', n === name);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- home ---------------- */
+function stageIcon(n){
+  var p = {
+    1: '<circle cx="12.5" cy="16" r="7.5"/><circle cx="19.5" cy="16" r="7.5"/><circle cx="16" cy="16" r="1.7" fill="currentColor" stroke="none"/>',
+    2: '<path d="M6 25h6v-6h6v-6h6"/><circle cx="6" cy="25" r="1.9" fill="currentColor" stroke="none"/><circle cx="24" cy="13" r="1.9" fill="currentColor" stroke="none"/>',
+    3: '<path d="M9 11h9M7 21h13"/><path d="M25 7v9m-3.2-3.2l3.2 3.2 3.2-3.2"/>',
+    4: '<path d="M5 10h7M5 16h7M20 10h7M20 16h7"/><path d="M4 24h24" stroke="var(--mint-fill)"/>',
+    5: '<path d="M9 11h8M13 7v8"/><path d="M19 23h8"/>'
+  }[n];
+  return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+}
+
+function renderHome(){
+  $$('#playerChips .chip').forEach(function(el){
+    var on = el.getAttribute('data-player') === S.player;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('#levelSeg button').forEach(function(el){
+    el.classList.toggle('on', el.getAttribute('data-level') === S.level);
+  });
+
+  var total = 0;
+  $('#stageList').innerHTML = STAGE_INFO.map(function(st){
+    var r = getRec(S.player, st.n);
+    total += r.stars;
+    var stars = '';
+    for (var i = 1; i <= 3; i++) stars += starSVG(i <= r.stars, 'sm');
+    var meta = r.clears ? r.clears + '회 · 최고 ' + r.best + '/10' : '아직 기록 없음';
+    return '<button class="stage acc-' + st.accent + '" data-stage="' + st.n + '">' +
+      '<span class="stage-icon">' + stageIcon(st.n) + '</span>' +
+      '<span class="stage-body">' +
+        '<span class="stage-top"><span class="stage-name">' + st.name + '</span><span class="stage-no">' + st.n + '</span></span>' +
+        '<span class="stage-desc">' + st.desc + '</span>' +
+        '<span class="stage-meta">' + stars + '<span class="stage-count">' + meta + '</span></span>' +
+      '</span>' +
+      '<span class="stage-go">›</span>' +
+    '</button>';
+  }).join('');
+
+  $('#sumName').textContent = PLAYERS[S.player] + '의 실험 노트';
+  $('#sumStarNum').textContent = total;
+  $('#sumHint').textContent = total === 0 ? '스테이지를 골라 한 판!'
+    : total >= 15 ? '별 15개를 모두 모았어요!' : '별 ' + (15 - total) + '개 남았어요';
+  var lv = 53 - 32 * (total / 15);
+  var lr = $('#flaskLiquid');
+  lr.setAttribute('y', lv.toFixed(1));
+  lr.setAttribute('height', (53 - lv).toFixed(1));
+}
+
+/* ---------------- round ---------------- */
+function startRound(stage){
+  S.stage = stage;
+  S.index = 0;
+  S.correct = 0;
+  S.combo = 0;
+  S.bestCombo = 0;
+  S.wrong = [];
+  S.used = {};
+  S.finished = false;
+  clearTimeout(S.timer);
+  var info = STAGE_INFO[stage - 1];
+  $('#playStageNo').textContent = String(stage);
+  $('#playStageName').textContent = info.name;
+  $('#comboChip').classList.remove('on');
+  $('#comboNum').textContent = '0';
+  showScreen('play');
+  loadQuestion();
+}
+
+function loadQuestion(){
+  S.index += 1;
+  S.locked = false;
+  S.q = nextQuestion();
+  if (!S.q) { finishRound(); return; }
+  S.vals = {};
+  S.q.fields.forEach(function(f){ S.vals[f] = ''; });
+  S.active = S.q.fields[0];
+
+  $('#qTag').textContent = '문제 ' + S.index + ' / 10';
+  $('#qMain').innerHTML = S.q.main;
+  $('#qAsk').textContent = S.q.ask;
+  ansArea.className = 'ans-area';
+  ansArea.innerHTML = answerMarkup(S.q);
+  paintFields();
+  setFeedback('idle', '숫자를 눌러 답을 채우고 <b>확인</b>!');
+  pad.hidden = false;
+  btnNext.hidden = true;
+  updateProgress(false);
+  document.querySelector('.play-body').scrollTop = 0;
+}
+
+function answerMarkup(q){
+  if (q.type === 'single') {
+    return '<button class="field wide" data-f="n"><span class="fv"></span></button>';
+  }
+  if (q.type === 'frac') {
+    return '<div class="ans-frac">' +
+      '<button class="field" data-f="n"><span class="fv"></span></button>' +
+      '<span class="fbar"></span>' +
+      '<button class="field" data-f="d"><span class="fv"></span></button>' +
+    '</div>';
+  }
+  return '<div class="ans-cut">' +
+    '<div class="cut-top">' +
+      '<button class="field" data-f="n1"><span class="fv"></span></button>' +
+      '<button class="field" data-f="n2"><span class="fv"></span></button>' +
+    '</div>' +
+    '<div class="cut-bars"><span></span><span></span></div>' +
+    '<div class="cut-den"><button class="field wide" data-f="d"><span class="fv"></span></button></div>' +
+    '<div class="cut-label">공통분모</div>' +
+  '</div>';
+}
+
+function paintFields(){
+  $$('#ansArea .field').forEach(function(el){
+    var f = el.getAttribute('data-f');
+    var v = S.vals[f] || '';
+    el.querySelector('.fv').textContent = v || '?';
+    el.classList.toggle('is-empty', !v);
+    el.classList.toggle('is-active', !S.locked && f === S.active);
+  });
+}
+
+function setFeedback(kind, html){
+  fb.className = 'feedback ' + kind;
+  fb.innerHTML = '<div class="fb-body">' + html + '</div>';
+}
+
+function updateProgress(answered){
+  var done = answered ? S.index : S.index - 1;
+  progressFill.style.width = (done / 10 * 100) + '%';
+}
+
+function updateCombo(){
+  comboChip.classList.toggle('on', S.combo >= 2);
+  $('#comboNum').textContent = S.combo;
+}
+
+/* ---------------- input ---------------- */
+function digit(d){
+  if (S.locked || !S.active) return;
+  var cur = S.vals[S.active] || '';
+  if (cur.length >= 3) return;
+  if (cur === '0') cur = '';
+  S.vals[S.active] = cur + d;
+  paintFields();
+  if (fb.className.indexOf('hint') > -1) setFeedback('idle', '숫자를 눌러 답을 채우고 <b>확인</b>!');
+}
+
+function delDigit(){
+  if (S.locked || !S.active) return;
+  var cur = S.vals[S.active] || '';
+  S.vals[S.active] = cur.slice(0, -1);
+  paintFields();
+}
+
+function submit(){
+  if (S.locked || !S.q) return;
+  var q = S.q, missing = null;
+  q.fields.forEach(function(f){ if (!S.vals[f] && !missing) missing = f; });
+  if (missing) {
+    S.active = missing;
+    paintFields();
+    setFeedback('hint', '빈 칸을 먼저 채워 주세요.');
+    return;
+  }
+  var res;
+  if (q.type === 'single') {
+    res = Number(S.vals.n) === q.ans.n ? 'ok' : 'no';
+  } else if (q.type === 'frac') {
+    var n = Number(S.vals.n), d = Number(S.vals.d);
+    if (!d) res = 'no';
+    else if (n === q.ans.n && d === q.ans.d) res = 'ok';
+    else if (n * q.ans.d === d * q.ans.n) res = 'near';
+    else res = 'no';
+  } else {
+    var n1 = Number(S.vals.n1), n2 = Number(S.vals.n2), D = Number(S.vals.d);
+    if (!D) res = 'no';
+    else {
+      var ok1 = (n1 * q.b === q.a * D);
+      var ok2 = (n2 * q.d === q.c * D);
+      if (!ok1 || !ok2) res = 'no';
+      else if (D === q.L) res = 'ok';
+      else if (D % q.b === 0 && D % q.d === 0) res = 'near';
+      else res = 'no';
+    }
+  }
+  if (res === 'ok') onCorrect();
+  else if (res === 'near') onNear();
+  else onWrong();
+}
+
+/* ---------------- feedback ---------------- */
+function sparkle(host){
+  var glyph = ['✦', '✧', '·', '★', '✧', '✦'];
+  for (var i = 0; i < 9; i++) {
+    var s = document.createElement('span');
+    s.className = 'spark';
+    var a = Math.random() * Math.PI * 2;
+    var r = 48 + Math.random() * 44;
+    s.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px');
+    s.style.setProperty('--dy', (Math.sin(a) * r).toFixed(1) + 'px');
+    s.style.animationDelay = (i * 18) + 'ms';
+    s.textContent = glyph[i % glyph.length];
+    host.appendChild(s);
+  }
+  setTimeout(function(){ $$('#ansArea .spark').forEach(function(el){ el.remove(); }); }, 1100);
+}
+
+function onCorrect(){
+  var q = S.q;
+  S.locked = true;
+  S.correct += 1;
+  S.combo += 1;
+  if (S.combo > S.bestCombo) S.bestCombo = S.combo;
+  ansArea.classList.add('good');
+  sparkle(ansArea);
+  var comboHTML = S.combo >= 2 ? '<span class="fb-combo">🔥 ' + S.combo + '연속</span>' : '';
+  setFeedback('ok', '<div class="fb-line">정답!' + comboHTML + '</div><div class="fb-sub">' + q.okLine + '</div>');
+  updateCombo();
+  updateProgress(true);
+  pad.hidden = true;
+  btnNext.hidden = false;
+  clearTimeout(S.timer);
+  S.timer = setTimeout(advance, 1500);
+}
+
+function onNear(){
+  var q = S.q;
+  setFeedback('near', '<div class="fb-head">거의 다 왔어요!</div><div class="fb-tip">' + q.nearMsg + '</div>');
+  S.active = q.type === 'cut' ? 'd' : 'n';
+  paintFields();
+  ansArea.classList.add('wobble');
+  setTimeout(function(){ ansArea.classList.remove('wobble'); }, 480);
+}
+
+function onWrong(){
+  var q = S.q;
+  S.locked = true;
+  S.combo = 0;
+  updateCombo();
+  ansArea.classList.add('bad');
+  setTimeout(function(){ ansArea.classList.remove('bad'); }, 460);
+  var tips = q.explain.map(function(l){ return '<div class="fb-tipline">' + l + '</div>'; }).join('');
+  setFeedback('no',
+    '<div class="fb-head">아쉬워요! 정답은 ' + q.answerHTML + '</div>' +
+    '<div class="fb-tip">' + tips + '</div>');
+  S.wrong.push({ label: q.label, ask: q.ask, answer: q.answerHTML, tip: q.explain[0] });
+  pad.hidden = true;
+  btnNext.hidden = false;
+  updateProgress(true);
+}
+
+function advance(){
+  clearTimeout(S.timer);
+  if (S.finished) return;
+  if (S.index >= 10) { finishRound(); return; }
+  loadQuestion();
+}
+
+/* ---------------- finish ---------------- */
+function finishRound(){
+  if (S.finished) return;
+  S.finished = true;
+  var c = S.correct;
+  var stars = c >= 10 ? 3 : c >= 8 ? 2 : c >= 6 ? 1 : 0;
+  var rec = getRec(S.player, S.stage);
+  rec.stars = Math.max(rec.stars, stars);
+  rec.clears = rec.clears + 1;
+  rec.best = Math.max(rec.best, c);
+  lsSet(recKey(S.player, S.stage), JSON.stringify(rec));
+  renderResult(c, stars);
+  showScreen('result');
+}
+
+function renderResult(c, stars){
+  var info = STAGE_INFO[S.stage - 1];
+  $('#resKicker').textContent = 'STAGE ' + S.stage + ' · ' + info.name;
+  var row = '';
+  for (var i = 1; i <= 3; i++) {
+    var on = i <= stars;
+    row += '<svg class="star pop ' + (on ? 'on' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path d="M12 3.3l2.72 5.52 6.08.89-4.4 4.28 1.04 6.06L12 17.2l-5.44 2.86 1.04-6.06-4.4-4.28 6.08-.89z"/></svg>';
+  }
+  $('#resStars').innerHTML = row;
+  $$('#resStars .star').forEach(function(el, i){ el.style.animationDelay = (120 + i * 140) + 'ms'; });
+
+  $('#resCorrect').textContent = c;
+  var hasNext = S.stage < 5 && stars >= 1;
+  $('#btnNextStage').hidden = !hasNext;
+  $('#btnRetry').className = hasNext ? 'btn ghost' : 'btn primary';
+  var msg = stars === 3 ? '완벽해요! 분수 박사 등극 🎓'
+    : stars === 2 ? '아주 좋아요. 한 판 더 하면 별 3개!'
+    : stars === 1 ? '조금만 더! 아래 풀이를 다시 봐요.'
+    : '괜찮아요. 풀이를 읽고 다시 도전!';
+  $('#resMsg').textContent = msg;
+
+  if (!S.wrong.length) {
+    var tail = S.stage < 5 ? '다음 스테이지에 도전해 볼까요?' : '다섯 스테이지를 모두 통과했어요!';
+    $('#resNotes').innerHTML = '<div class="perfect">틀린 문제가 하나도 없어요.<br>' + tail + '</div>';
+  } else {
+    var notes = S.wrong.map(function(w){
+      return '<div class="note">' +
+        '<div class="note-q">' + w.label + '<span class="note-ask">' + w.ask + '</span></div>' +
+        '<div class="note-a">정답 ' + w.answer + '</div>' +
+        '<div class="note-tip">' + w.tip + '</div>' +
+      '</div>';
+    }).join('');
+    $('#resNotes').innerHTML = '<h2><span class="dot"></span>복습 노트 · 틀린 문제 ' + S.wrong.length + '개</h2>' + notes;
+  }
+}
+
+/* ---------------- wiring ---------------- */
+document.addEventListener('DOMContentLoaded', function(){
+  ansArea = $('#ansArea');
+  fb = $('#feedback');
+  pad = $('#pad');
+  btnNext = $('#btnNext');
+  progressFill = $('#progressFill');
+  comboChip = $('#comboChip');
+
+  S.player = lsGet('frac_player', 'haeul');
+  if (!PLAYERS[S.player]) S.player = 'haeul';
+  S.level = lsGet('frac_level', 'basic');
+  if (S.level !== 'challenge') S.level = 'basic';
+
+  renderHome();
+  showScreen('home');
+
+  $('#playerChips').addEventListener('click', function(e){
+    var el = e.target.closest('.chip');
+    if (!el) return;
+    S.player = el.getAttribute('data-player');
+    lsSet('frac_player', S.player);
+    renderHome();
+  });
+
+  $('#levelSeg').addEventListener('click', function(e){
+    var el = e.target.closest('button');
+    if (!el) return;
+    S.level = el.getAttribute('data-level');
+    lsSet('frac_level', S.level);
+    renderHome();
+  });
+
+  $('#stageList').addEventListener('click', function(e){
+    var el = e.target.closest('.stage');
+    if (!el) return;
+    startRound(Number(el.getAttribute('data-stage')));
+  });
+
+  $('#btnQuit').addEventListener('click', function(){
+    clearTimeout(S.timer);
+    showScreen('home');
+    renderHome();
+  });
+
+  ansArea.addEventListener('click', function(e){
+    var el = e.target.closest('.field');
+    if (!el || S.locked) return;
+    S.active = el.getAttribute('data-f');
+    paintFields();
+  });
+
+  pad.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    var k = b.getAttribute('data-k');
+    if (k === 'ok') submit();
+    else if (k === 'del') delDigit();
+    else digit(k);
+  });
+
+  btnNext.addEventListener('click', advance);
+
+  $('#btnRetry').addEventListener('click', function(){ startRound(S.stage); });
+  $('#btnNextStage').addEventListener('click', function(){ startRound(S.stage + 1); });
+  $('#btnHome').addEventListener('click', function(){
+    showScreen('home');
+    renderHome();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (!$('#scr-play').classList.contains('is-on')) return;
+    if (S.locked) {
+      if (e.key === 'Enter' && !btnNext.hidden) { e.preventDefault(); advance(); }
+      return;
+    }
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); digit(e.key); }
+    else if (e.key === 'Backspace') { e.preventDefault(); delDigit(); }
+    else if (e.key === 'Enter') { e.preventDefault(); submit(); }
+  });
+});
+})();
+</script>
+</body>
+</html>

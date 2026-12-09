@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F0E1">
+<title>21math 이원수학 | 부산 용호동 중·고등 수학학원</title>
+<meta name="description" content="부산 남구 용호동 중·고등 전문 수학학원 21math 이원수학. 개념부터 서술형까지, 아이의 속도에 맞춘 수학 수업.">
+<meta property="og:title" content="21math 이원수학">
+<meta property="og:description" content="부산 용호동 중·고등 전문 수학학원">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --paper:#F6F0E1;
+    --paper-2:#EFE6D2;
+    --sheet:#FFFCF4;
+    --ink:#16202E;
+    --ink-2:#41505F;
+    --muted:#77848F;
+    --line:rgba(22,32,46,.13);
+    --line-2:rgba(22,32,46,.07);
+    --gold:#B9860A;
+    --gold-soft:#FBF0C8;
+    --navy:#17222E;
+    --mint:#0D6E52;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #FFFDF6 0%, var(--paper) 46%, var(--paper-2) 100%),
+      var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.62;
+    letter-spacing:-0.01em;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    padding:calc(32px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom)) 22px;
+  }
+
+  /* ---- brand ---- */
+  .brand{text-align:center;padding:8px 0 4px;}
+  .mark{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:64px;height:64px;border-radius:20px;
+    background:linear-gradient(160deg,#1E2C3C,#101A24);
+    box-shadow:0 14px 26px -14px rgba(22,32,46,.6), inset 0 1px 0 rgba(255,255,255,.14);
+    color:#FBF3DC;font-weight:800;font-size:16px;letter-spacing:-0.03em;
+    font-variant-numeric:tabular-nums;
+  }
+  .eyebrow{
+    margin:18px 0 6px;
+    font-size:12px;font-weight:700;letter-spacing:.06em;
+    color:var(--gold);
+    text-transform:none;
+  }
+  h1{
+    margin:0;
+    font-size:26px;font-weight:800;letter-spacing:-0.035em;line-height:1.3;
+  }
+  h1 .thin{font-weight:600;color:var(--ink-2);}
+  .tagline{
+    margin:12px auto 0;max-width:22em;
+    font-size:14.5px;color:var(--ink-2);
+    word-break:keep-all;
+  }
+
+  .rule{
+    display:flex;align-items:center;gap:12px;
+    margin:26px 0;
+    color:var(--muted);
+  }
+  .rule::before,.rule::after{content:"";height:1px;flex:1;background:var(--line);}
+
+  /* ---- notice ---- */
+  .notice{
+    position:relative;
+    background:var(--sheet);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:22px 20px 20px;
+    box-shadow:0 18px 40px -32px rgba(22,32,46,.55), 0 1px 0 rgba(255,255,255,.9) inset;
+  }
+  .notice .kicker{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--gold);
+    background:var(--gold-soft);
+    border-radius:999px;
+    padding:5px 11px;
+    margin-bottom:12px;
+  }
+  .notice h2{
+    margin:0 0 8px;
+    font-size:17.5px;font-weight:800;letter-spacing:-0.03em;
+  }
+  .notice p{
+    margin:0;
+    font-size:14px;color:var(--ink-2);
+    word-break:keep-all;
+  }
+  .notice ol{
+    margin:14px 0 0;padding:0 0 0 2px;list-style:none;
+    display:grid;gap:8px;
+  }
+  .notice li{
+    display:flex;gap:9px;align-items:flex-start;
+    font-size:13.5px;color:var(--ink-2);
+    word-break:keep-all;
+  }
+  .num{
+    flex:0 0 auto;
+    width:19px;height:19px;margin-top:2px;border-radius:6px;
+    background:var(--paper-2);
+    color:var(--ink-2);
+    font-size:11px;font-weight:800;line-height:19px;text-align:center;
+  }
+
+  /* ---- info ---- */
+  .info{
+    margin-top:14px;
+    background:var(--sheet);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 18px 40px -34px rgba(22,32,46,.5);
+  }
+  .info h3{
+    margin:0 0 12px;
+    font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--muted);
+  }
+  .rows{display:grid;gap:11px;}
+  .row{display:flex;gap:12px;align-items:flex-start;font-size:13.8px;}
+  .row .lab{
+    flex:0 0 52px;color:var(--muted);font-size:12.5px;font-weight:700;padding-top:1px;
+  }
+  .row .val{color:var(--ink-2);word-break:keep-all;}
+  .row .val strong{color:var(--ink);font-weight:700;}
+
+  .actions{display:grid;gap:9px;margin-top:18px;}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:50px;
+    border-radius:14px;
+    font-size:14.5px;font-weight:700;letter-spacing:-0.02em;
+    text-decoration:none;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn-primary{
+    background:linear-gradient(170deg,#22303F,#131E28);
+    color:#FFF9E9;
+    box-shadow:0 12px 24px -16px rgba(22,32,46,.85), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .btn-ghost{
+    background:#fff;
+    color:var(--ink-2);
+    border:1px solid var(--line);
+  }
+
+  footer{
+    margin-top:26px;
+    text-align:center;
+    font-size:11.5px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  footer .dot{opacity:.5;margin:0 6px;}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="brand">
+    <div class="mark" aria-hidden="true">21m</div>
+    <div class="eyebrow">부산 용호동 · 중·고등 전문 수학학원</div>
+    <h1>21math <span class="thin">이원수학</span></h1>
+    <p class="tagline">개념부터 서술형까지,<br>아이의 속도에 맞춰 채워 가는 수학.</p>
+  </header>
+
+  <div class="rule" role="presentation"><span style="font-size:12px;font-weight:700;letter-spacing:.04em;">수업 링크 안내</span></div>
+
+  <section class="notice">
+    <span class="kicker">🔒 학년별 링크</span>
+    <h2>선생님께 받은 링크로 접속해 주세요</h2>
+    <p>학습 앱은 학년마다 주소가 따로 있습니다. 우리 반 안내 문자·카톡에 들어 있는 링크를 눌러 주세요.</p>
+    <ol>
+      <li><span class="num">1</span><span>받은 링크를 휴대폰 브라우저(사파리·크롬)로 열어 주세요.</span></li>
+      <li><span class="num">2</span><span>홈 화면에 추가해 두면 다음부터 한 번에 열 수 있어요.</span></li>
+      <li><span class="num">3</span><span>링크를 잃어버렸다면 학원으로 연락 주시면 다시 보내 드립니다.</span></li>
+    </ol>
+  </section>
+
+  <section class="info">
+    <h3>학원 정보</h3>
+    <div class="rows">
+      <div class="row"><span class="lab">학원</span><span class="val"><strong>21math 이원수학</strong></span></div>
+      <div class="row"><span class="lab">대상</span><span class="val">중학교 · 고등학교 수학</span></div>
+      <div class="row"><span class="lab">주소</span><span class="val">부산 남구 용호로42번길 11</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://blog.naver.com/21mathinstitution" target="_blank" rel="noopener">학원 블로그 보기</a>
+      <a class="btn btn-ghost" href="https://iwon-math-yongho.wanderingknoll2.chatgpt.site" target="_blank" rel="noopener">학원 홈페이지</a>
+    </div>
+  </section>
+
+  <footer>
+    21math 이원수학<span class="dot">·</span>부산 남구 용호동<br>
+    © 2026 21math 이원수학
+  </footer>
+
+</main>
+</body>
+</html>

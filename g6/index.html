@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EDE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070C16" media="(prefers-color-scheme: dark)">
+<title>21math 초6-1 수학 테스트</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:#F3EDE0;
+  --paper-line:rgba(15,23,42,.055);
+  --sheet:#FFFDF7;
+  --sheet-2:#F8F3E8;
+  --ink:#0F172A;
+  --ink-2:#3B4658;
+  --muted:#6B7686;
+  --line:rgba(15,23,42,.13);
+  --line-strong:rgba(15,23,42,.3);
+  --emerald:#059669;
+  --emerald-ink:#046C4E;
+  --emerald-soft:rgba(5,150,105,.1);
+  --gold:#C2740A;
+  --gold-soft:rgba(217,119,6,.13);
+  --wrong:#B4431B;
+  --wrong-soft:rgba(194,65,12,.08);
+  --navy:#0F172A;
+  --on-navy:#F8FAFC;
+  --confirm-bg:#047857;
+  --confirm-ink:#FFFFFF;
+  --shadow:0 1px 0 rgba(15,23,42,.04), 0 14px 30px -20px rgba(15,23,42,.45);
+  --fig-1:rgba(5,150,105,.2);
+  --fig-2:rgba(15,23,42,.08);
+  --fig-3:rgba(5,150,105,.11);
+  --fig-top:rgba(5,150,105,.3);
+  --fig-line:#16243C;
+  --c1:#059669; --c2:#D97706; --c3:#2563EB; --c4:#9333EA;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#070C16;
+    --paper-line:rgba(255,255,255,.03);
+    --sheet:#0F172A;
+    --sheet-2:#131E33;
+    --ink:#E9EFF9;
+    --ink-2:#C3CDDD;
+    --muted:#8D9AB0;
+    --line:rgba(226,232,240,.14);
+    --line-strong:rgba(226,232,240,.32);
+    --emerald:#34D399;
+    --emerald-ink:#6EE7B7;
+    --emerald-soft:rgba(52,211,153,.13);
+    --gold:#F0B429;
+    --gold-soft:rgba(240,180,41,.14);
+    --wrong:#FB8B6B;
+    --wrong-soft:rgba(251,113,133,.12);
+    --navy:#1E2B44;
+    --on-navy:#F1F5F9;
+    --confirm-bg:#059669;
+    --confirm-ink:#04150F;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 16px 34px -22px rgba(0,0,0,.9);
+    --fig-1:rgba(52,211,153,.22);
+    --fig-2:rgba(148,163,184,.14);
+    --fig-3:rgba(52,211,153,.12);
+    --fig-top:rgba(52,211,153,.3);
+    --fig-line:#9FC0E8;
+    --c1:#34D399; --c2:#FBBF24; --c3:#60A5FA; --c4:#C084FC;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+  background-image:linear-gradient(var(--paper-line) 1px,transparent 1px),linear-gradient(90deg,var(--paper-line) 1px,transparent 1px);
+  background-size:22px 22px;background-attachment:fixed;
+}
+body.noscroll{overflow:hidden}
+.app{
+  position:relative;max-width:560px;margin:0 auto;min-height:100dvh;
+  background:var(--sheet);box-shadow:0 0 0 1px var(--line),0 30px 80px -50px rgba(15,23,42,.6);
+  display:flex;flex-direction:column;
+}
+body.quiz-mode .app{height:100dvh;overflow:hidden}
+.topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom:1px solid var(--line);background:var(--sheet);position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .mark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:#F6C453;
+  font-family:'Jua',sans-serif;font-size:17px;display:grid;place-items:center;letter-spacing:-.03em;flex:none;
+}
+.brand .txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand .txt b{font-family:'Jua',sans-serif;font-size:15px;letter-spacing:.01em;font-weight:400}
+.brand .txt i{font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.topbar .spacer{flex:1}
+.chip{
+  font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:4px 9px;white-space:nowrap;letter-spacing:.02em;
+}
+.iconbtn{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;
+  color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:none;
+  padding:0 0 2px;font-family:inherit;
+}
+.iconbtn:active{background:var(--sheet-2)}
+.quiz-title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.quiz-title b{font-family:'Jua',sans-serif;font-size:15.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-title span{font-size:10.5px;color:var(--muted)}
+.timer{
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--muted);
+  font-variant-numeric:tabular-nums;flex:none;letter-spacing:.02em;
+}
+.screens{flex:1;display:flex;flex-direction:column;min-height:0}
+.screen{display:flex;flex-direction:column}
+#quizScreen{flex:1;min-height:0}
+
+/* ---------- cover ---------- */
+.cover{position:relative;padding:20px 18px 16px;overflow:hidden}
+.cover .ghost{
+  position:absolute;right:-6px;top:-24px;font-family:'Jua',sans-serif;font-size:132px;line-height:1;
+  color:var(--ink);opacity:.045;pointer-events:none;letter-spacing:-.04em;
+}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);flex:none}
+.cover h1{
+  font-family:'Jua',sans-serif;font-weight:400;font-size:33px;line-height:1.16;
+  margin:9px 0 6px;letter-spacing:-.015em;
+}
+.cover h1 .amp{color:var(--gold);font-size:.78em;margin:0 .1em;vertical-align:.04em}
+.cover p.sub{margin:0;font-size:13px;color:var(--ink-2)}
+.cover .rule{margin-top:15px;border-top:2.5px solid var(--ink);position:relative}
+.cover .rule::after{content:'';position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--gold)}
+.cover .name-line{display:flex;align-items:flex-end;gap:9px;margin-top:11px;font-size:11px;color:var(--muted)}
+.cover .name-line .blank{flex:1;max-width:150px;border-bottom:1px dashed var(--line-strong);height:13px}
+.cover .name-line .date{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.02em}
+
+/* ---------- unit list ---------- */
+.section-label{display:flex;align-items:baseline;gap:8px;padding:6px 18px 8px}
+.section-label span{font-family:'Jua',sans-serif;font-size:14px}
+.section-label em{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:auto}
+.unit-list{display:flex;flex-direction:column;gap:7px;padding:0 14px}
+.unit-row{
+  display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;
+  padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--sheet);
+  text-align:left;color:inherit;font:inherit;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.unit-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--emerald);opacity:.55}
+.unit-row:active{transform:scale(.992);border-color:var(--line-strong)}
+.unit-row .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--emerald-soft);color:var(--emerald)}
+.unit-row .ico svg{width:20px;height:20px;display:block}
+.unit-row .t{display:block;font-family:'Jua',sans-serif;font-size:16px;line-height:1.25;letter-spacing:-.005em}
+.unit-row .d{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit-row .stat{text-align:right;flex:none;line-height:1.25}
+.unit-row .stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--emerald-ink);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.unit-row .stat i{font-style:normal;display:block;font-size:9.5px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.unit-row .no{font-family:'JetBrains Mono',monospace;font-size:10px;font-style:normal;font-weight:700;color:var(--gold);letter-spacing:.06em;margin-right:6px;vertical-align:2px}
+.unit-row.mix .no{color:#F6C453}
+.unit-row.mix{background:var(--navy);border-color:transparent;color:var(--on-navy)}
+.unit-row.mix::before{background:#F6C453;opacity:1}
+.unit-row.mix .ico{background:rgba(246,196,83,.16);color:#F6C453}
+.unit-row.mix .d{color:rgba(248,250,252,.62)}
+.unit-row.mix .stat b{color:#F6C453}
+.unit-row.mix .stat i{color:rgba(248,250,252,.55)}
+.foot-note{padding:14px 20px calc(20px + env(safe-area-inset-bottom));font-size:10.5px;color:var(--muted);text-align:center;line-height:1.6}
+
+/* ---------- sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(7,12,22,.48);animation:fade .18s ease}
+.sheet{
+  position:relative;width:100%;max-width:560px;background:var(--sheet);
+  border-radius:22px 22px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -24px 60px -24px rgba(0,0,0,.55);animation:up .26s cubic-bezier(.22,1,.36,1);
+  max-height:92dvh;overflow-y:auto;
+}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 12px}
+.sheet-x{
+  position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:var(--sheet);color:var(--muted);font-size:13px;display:grid;place-items:center;cursor:pointer;padding:0;
+  font-family:inherit;
+}
+.sheet-head{display:grid;grid-template-columns:40px 1fr;gap:11px;align-items:center;padding-right:34px}
+.sheet-no{
+  width:40px;height:40px;border-radius:11px;background:var(--navy);color:#F6C453;display:grid;place-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.02em;
+}
+.sheet-head h2{margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:20px;line-height:1.25}
+.sheet-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+.rec-box{
+  display:flex;gap:8px;margin:14px 0 4px;padding:10px 12px;border-radius:11px;background:var(--sheet-2);
+  border:1px solid var(--line);align-items:center;
+}
+.rec-box .rec-t{font-size:11px;color:var(--muted);line-height:1.45}
+.rec-box .rec-t b{display:block;color:var(--ink);font-size:12.5px;font-weight:700}
+.mode{
+  display:grid;grid-template-columns:34px 1fr auto;gap:11px;align-items:center;width:100%;
+  padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sheet);
+  text-align:left;color:inherit;font:inherit;margin-top:9px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.mode .mi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.mode .mi svg{width:18px;height:18px;display:block}
+.key svg{width:20px;height:20px;display:block;margin:0 auto}
+.mode b{display:block;font-family:'Jua',sans-serif;font-size:15.5px;font-weight:400;line-height:1.25}
+.mode span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.mode .go{font-size:16px;color:var(--muted)}
+.mode.quick{background:var(--navy);color:var(--on-navy);border-color:transparent}
+.mode.quick .mi{background:rgba(246,196,83,.16);color:#F6C453}
+.mode.quick b{color:var(--on-navy)}
+.mode.quick span{color:rgba(248,250,252,.62)}
+.mode.quick .go{color:#F6C453}
+.mode.review .mi{background:var(--emerald-soft);color:var(--emerald)}
+.mode.review b{color:var(--ink)}
+.mode:active{transform:scale(.993)}
+
+/* ---------- quiz ---------- */
+.quiz-top{
+  display:flex;align-items:center;gap:9px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;
+  border-bottom:1px solid var(--line);background:var(--sheet);
+}
+.progress{height:3px;background:var(--line);position:relative;overflow:hidden;flex:none}
+.progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width .32s cubic-bezier(.4,0,.2,1)}
+.qscroll{flex:1;min-height:0;overflow-y:auto;padding:13px 13px 16px;overscroll-behavior:contain;display:flex;flex-direction:column}
+.qcard{
+  background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;
+  box-shadow:var(--shadow);animation:cardin .24s cubic-bezier(.22,1,.36,1);
+  flex:0 0 auto;margin:auto 0;
+}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.qno{font-family:'Jua',sans-serif;font-size:12px;background:var(--gold-soft);color:var(--gold);padding:2px 9px;border-radius:999px;flex:none}
+.qtopic{font-size:10.5px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcount{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.qtext{font-size:16.5px;line-height:1.72;letter-spacing:-.01em;word-break:keep-all}
+.qtext b{font-weight:700;color:var(--emerald-ink)}
+.qfig{margin:12px 0 2px;display:flex;justify-content:center}
+.qfig svg{display:block;width:100%;height:auto;max-width:330px;overflow:visible}
+.figflex{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;width:100%}
+.figflex svg{width:150px;max-width:46%;flex:none}
+.legend{display:flex;flex-direction:column;gap:5px;min-width:104px}
+.legend .lg{display:grid;grid-template-columns:9px 1fr auto;gap:7px;align-items:center;font-size:11px;color:var(--ink-2)}
+.legend .lg i{width:9px;height:9px;border-radius:3px;display:block}
+.legend .lg b{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.fig-txt{font-family:'Pretendard',sans-serif;font-size:10.5px;fill:var(--ink-2)}
+.fig-num{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;fill:var(--ink)}
+.fig-lbl{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;fill:#fff;stroke:rgba(8,15,30,.32);stroke-width:2.6px;paint-order:stroke}
+@media (prefers-color-scheme: dark){
+  .fig-lbl{stroke:rgba(4,8,18,.6)}
+}
+.frac{display:inline-grid;grid-template-rows:auto auto;vertical-align:middle;position:relative;top:-.06em;font-size:.8em;line-height:1.2;margin:0 .14em;text-align:center;font-family:'JetBrains Mono',monospace}
+.frac .fn{padding:0 .24em;border-bottom:1.4px solid currentColor}
+.frac .fd{padding:0 .24em}
+.answer-zone{
+  margin-top:16px;border:1px dashed var(--line-strong);border-radius:13px;background:var(--sheet-2);
+  padding:10px 12px;display:flex;align-items:center;gap:12px;min-height:78px;
+}
+.qfig{margin-top:14px;margin-bottom:2px}
+.answer-zone.shake{animation:shake .3s ease}
+.ans-tag{
+  font-family:'Jua',sans-serif;font-size:11px;color:var(--gold);border:1.4px solid var(--gold);
+  border-radius:6px;padding:1px 7px;flex:none;align-self:center;
+}
+.ans-big{
+  flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:700;
+  letter-spacing:.01em;font-variant-numeric:tabular-nums;min-height:36px;display:flex;align-items:flex-end;
+  word-break:break-all;
+}
+.ans-big .ph{font-family:'Pretendard',sans-serif;font-size:14px;font-weight:400;color:var(--line-strong);letter-spacing:0}
+.caret{display:inline-block;width:2px;height:25px;background:var(--emerald);margin-left:3px;animation:blink 1.1s steps(1) infinite;border-radius:1px}
+.ans-suffix{font-size:14px;color:var(--muted);flex:none;padding-bottom:4px;min-width:14px}
+.frac-in{display:flex;flex-direction:column;align-items:center;width:96px;flex:none}
+.fbox{
+  width:100%;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);
+  background:var(--sheet);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;
+  padding:0;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s;
+}
+.fbox .ph{font-family:'Pretendard',sans-serif;font-size:10px;font-weight:400;color:var(--line-strong);letter-spacing:.02em}
+.fbox.active{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.fbar{width:100%;height:2px;background:var(--ink);margin:3px 0;border-radius:1px}
+.ratio-in{display:flex;align-items:center;gap:9px;flex:none}
+.rbox{
+  width:62px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--sheet);
+  display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:700;
+  color:var(--ink);cursor:pointer;padding:0;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s;
+}
+.rbox .ph{font-family:'Pretendard',sans-serif;font-size:10px;font-weight:400;color:var(--line-strong)}
+.rbox.active{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.rcolon{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--muted);font-weight:700}
+.zone-hint{font-size:12px;color:var(--muted);flex:1;line-height:1.45}
+
+/* ---------- pad ---------- */
+.padbar{
+  flex:none;border-top:1px solid var(--line);background:var(--sheet-2);
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));z-index:10;
+}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:400px;margin:0 auto}
+.key{
+  height:46px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);
+  font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:600;cursor:pointer;padding:0;
+  -webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums;
+}
+.key:active{background:var(--emerald-soft);border-color:var(--emerald)}
+.key.alt{color:var(--emerald);font-weight:700}
+.key.dis{opacity:.32;pointer-events:none}
+.confirm{
+  width:100%;max-width:400px;margin:8px auto 0;display:block;height:49px;border-radius:12px;border:0;
+  background:var(--confirm-bg);color:var(--confirm-ink);font-family:'Jua',sans-serif;font-size:16.5px;
+  letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.confirm:active{filter:brightness(1.08)}
+.confirm:disabled{opacity:.34;pointer-events:none}
+.choices{display:grid;gap:7px;max-width:520px;margin:0 auto}
+.choice{
+  display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;padding:11px 12px;border-radius:11px;
+  border:1.4px solid var(--line);background:var(--sheet);color:inherit;font:inherit;font-size:14.5px;
+  text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.45;
+}
+.choice .k{
+  width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);flex:none;
+}
+.choice.sel{border-color:var(--emerald);background:var(--emerald-soft)}
+.choice.sel .k{background:var(--emerald);border-color:var(--emerald);color:var(--sheet)}
+.choice.ok{border-color:var(--emerald);background:var(--emerald-soft)}
+.choice.no{border-color:var(--wrong);background:var(--wrong-soft)}
+
+/* ---------- feedback ---------- */
+.feedback{
+  margin-top:11px;border-radius:15px;padding:13px 14px;border:1px solid var(--line);background:var(--sheet);
+  animation:cardin .22s ease;
+}
+.feedback.ok{border-color:rgba(5,150,105,.42);background:var(--emerald-soft)}
+.feedback.no{border-color:rgba(180,67,27,.34);background:var(--wrong-soft)}
+.fb-head{display:flex;align-items:center;gap:8px;font-family:'Jua',sans-serif;font-size:16px}
+.fb-ico{
+  width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none;
+  background:var(--emerald);
+}
+.feedback.no .fb-ico{background:var(--wrong)}
+.fb-ans{margin-top:7px;font-size:13px;color:var(--ink-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fb-ans .v{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--ink)}
+.fb-note{margin-top:6px;font-size:12.5px;color:var(--wrong);line-height:1.5;font-weight:600}
+.fb-body{margin-top:8px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+.fb-body b{color:var(--emerald-ink)}
+
+/* ---------- result ---------- */
+.result-wrap{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+.result-head{display:flex;align-items:center;gap:14px}
+.stamp{
+  width:84px;height:84px;border-radius:50%;border:2.5px dashed var(--gold);color:var(--gold);
+  display:grid;place-content:center;text-align:center;font-family:'Jua',sans-serif;font-size:12.5px;line-height:1.25;
+  transform:rotate(-9deg);flex:none;animation:stamp .5s cubic-bezier(.2,1.5,.4,1) both;letter-spacing:.02em;
+}
+.score-block{min-width:0}
+.score-big{font-family:'Jua',sans-serif;font-size:52px;line-height:1;letter-spacing:-.02em}
+.score-big small{font-size:22px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-weight:700}
+.score-pct{margin-top:6px;font-size:12px;color:var(--muted)}
+.score-pct b{color:var(--emerald-ink);font-family:'JetBrains Mono',monospace;font-size:13px}
+.result-msg{
+  margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--sheet-2);border:1px solid var(--line);
+  font-size:13.5px;line-height:1.6;color:var(--ink-2);
+}
+.result-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.result-meta span{
+  font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px;
+}
+.result-meta .best{color:var(--gold);border-color:rgba(194,116,10,.35);background:var(--gold-soft);font-weight:700;animation:pop .4s ease both}
+.ox-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.ox{
+  width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;
+  font-family:'JetBrains Mono',monospace;
+}
+.ox.y{background:var(--emerald-soft);color:var(--emerald-ink)}
+.ox.n{background:var(--wrong-soft);color:var(--wrong)}
+.wrong-title{display:flex;align-items:baseline;gap:8px;margin:22px 0 8px}
+.wrong-title span{font-family:'Jua',sans-serif;font-size:15px}
+.wrong-title em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.wrong-card{
+  border:1px solid var(--line);border-left:3px solid var(--wrong);border-radius:11px;background:var(--sheet-2);
+  padding:11px 12px;margin-bottom:8px;
+}
+.wrong-card .wq{font-size:12.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.wrong-card .wa{
+  margin-top:6px;font-size:11.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.wrong-card .wa b{font-family:'JetBrains Mono',monospace;color:var(--ink-2);font-size:12px}
+.wrong-card .we{margin-top:6px;font-size:12px;line-height:1.6;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:6px}
+.wrong-card .we.note{color:var(--wrong);font-weight:600;border-top:0;padding-top:2px;margin-top:4px}
+.result-actions{display:flex;gap:8px;margin-top:20px}
+.btn{
+  flex:1;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);
+  font-family:'Jua',sans-serif;font-size:15px;cursor:pointer;
+}
+.btn.primary{background:var(--confirm-bg);color:var(--confirm-ink);border-color:transparent}
+.btn:active{transform:scale(.99)}
+.empty-note{font-size:12px;color:var(--muted);padding:14px;text-align:center;border:1px dashed var(--line);border-radius:11px}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@keyframes cardin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-9deg) scale(1.6)}60%{opacity:1;transform:rotate(-9deg) scale(.94)}100%{transform:rotate(-9deg) scale(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001s !important;transition-duration:.001s !important}}
+
+@media (min-width:700px){
+  body{padding:26px 0}
+  .app{max-width:900px;min-height:calc(100dvh - 52px);border-radius:24px;overflow:hidden}
+  body.quiz-mode .app{height:calc(100dvh - 52px)}
+  .cover{padding:26px 30px 18px}
+  .cover h1{font-size:42px}
+  .cover .ghost{font-size:180px;right:10px;top:-40px}
+  .unit-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 22px}
+  .section-label{padding:6px 26px 10px}
+  .foot-note{padding-bottom:24px}
+  .qscroll{padding:20px 26px 22px}
+  .qcard{max-width:640px;margin:0 auto;padding:20px 22px 22px}
+  .qtext{font-size:18px}
+  .feedback{max-width:640px;margin-left:auto;margin-right:auto}
+  .padbar{padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .key{height:50px}
+  .choices{max-width:640px}
+  .result-wrap{max-width:640px;margin:0 auto;width:100%}
+  .sheet{max-width:520px;border-radius:22px;margin-bottom:34px;padding-bottom:20px}
+  .sheet-wrap{align-items:center}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" id="brandHome">
+      <span class="mark">21</span>
+      <span class="txt"><b>21math</b><i>이원수학</i></span>
+    </div>
+    <button class="iconbtn" id="backBtn" hidden aria-label="뒤로">‹</button>
+    <div class="quiz-title" id="quizTitle" hidden><b>—</b><span>—</span></div>
+    <div class="spacer"></div>
+    <span class="chip" id="homeChip">6학년 1학기</span>
+    <span class="timer" id="timer" hidden>00:00</span>
+  </header>
+
+  <div class="screens">
+    <section class="screen" id="homeScreen">
+      <div class="cover">
+        <div class="ghost">21</div>
+        <div class="eyebrow"><span class="dot"></span>2022 개정 · 초등 수학 6-1</div>
+        <h1>수학 테스트<span class="amp">&amp;</span>복습</h1>
+        <p class="sub">선생님이 채점하는 동안, 딱 5~10분.</p>
+        <div class="rule"></div>
+        <div class="name-line"><span>이름</span><i class="blank"></i><span class="date" id="todayStr"></span></div>
+      </div>
+      <div class="section-label"><span>단원 선택</span><em>단원별 8문항 · 종합 12문항</em></div>
+      <div class="unit-list" id="unitList"></div>
+      <p class="foot-note">문제는 열 때마다 새로 나와요 · 점수는 이 기기에 저장돼요</p>
+    </section>
+
+    <section class="screen" id="quizScreen" hidden>
+      <div class="progress"><i id="progressBar"></i></div>
+      <div class="qscroll" id="qscroll">
+        <div class="qcard">
+          <div class="qhead">
+            <span class="qno" id="qno">Q1</span>
+            <span class="qtopic" id="qtopic"></span>
+            <span class="qcount" id="qcount"></span>
+          </div>
+          <div class="qtext" id="qtext"></div>
+          <div class="qfig" id="qfig" hidden></div>
+          <div class="answer-zone" id="answerZone"></div>
+        </div>
+        <div class="feedback" id="feedback" hidden></div>
+      </div>
+      <div class="padbar" id="padbar"></div>
+    </section>
+
+    <section class="screen" id="resultScreen" hidden>
+      <div class="result-wrap" id="resultWrap"></div>
+    </section>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="scrim" id="sheetScrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   1. helpers
+   ========================================================= */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=r[i];r[i]=r[j];r[j]=t;}return r;};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;};
+const reduce=(n,d)=>{const g=gcd(n,d);return [n/g,d/g];};
+const fmt=v=>String(Math.round(v*1e6)/1e6);
+const F=(n,d)=>d===1?`<b>${n}</b>`:`<span class="frac"><span class="fn">${n}</span><span class="fd">${d}</span></span>`;
+const M=(w,n,d)=>`${w}${F(n,d)}`;
+const KN={3:'삼',4:'사',5:'오',6:'육',7:'칠',8:'팔'};
+
+/* =========================================================
+   2. figures (inline SVG)
+   ========================================================= */
+const ELEV=30*Math.PI/180, AZ=12*Math.PI/180;
+function rotp(x,y){ return [x*Math.cos(AZ)-y*Math.sin(AZ), x*Math.sin(AZ)+y*Math.cos(AZ)]; }
+function proj(x,y,z){ const r=rotp(x,y); return {x:r[0], y:r[1]*Math.sin(ELEV)-z*Math.cos(ELEV)}; }
+
+function svgWrap(inner,vb){
+  return `<svg viewBox="${vb}" role="img" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+}
+function pathPoly(pts,fill,stroke){
+  const d=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+' Z';
+  return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linejoin="round"/>`;
+}
+function centerG(inner,pts,W,H,extra){
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs);
+  const y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+  const tx=W/2-(x0+x1)/2, ty=H/2-(y0+y1)/2;
+  return svgWrap(`<g transform="translate(${tx.toFixed(1)},${ty.toFixed(1)})">${inner}</g>`,`0 0 ${W} ${H}`);
+}
+
+function prismSVG(n){
+  const R=n<=4?62:56, Hh=76;
+  const base=[];
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+(i+0.5)*2*Math.PI/n;
+    base.push([R*Math.cos(a),R*Math.sin(a)]);
+  }
+  const faces=[]; const all=[];
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    const p=rotp(base[i][0],base[i][1]), q=rotp(base[j][0],base[j][1]);
+    const dx=q[0]-p[0], dy=q[1]-p[1];
+    const nx=dy, ny=-dx;
+    const len=Math.hypot(nx,ny)||1;
+    const t=ny/len;
+    if(t>0.1){
+      const fill=t>0.72?'var(--fig-1)':(t>0.4?'var(--fig-3)':'var(--fig-2)');
+      const pts=[proj(base[i][0],base[i][1],0),proj(base[j][0],base[j][1],0),proj(base[j][0],base[j][1],Hh),proj(base[i][0],base[i][1],Hh)];
+      pts.forEach(pt=>all.push(pt));
+      faces.push({depth:(p[1]+q[1])/2, el:pathPoly(pts,fill,'var(--fig-line)')});
+    }
+  }
+  faces.sort((a,b)=>a.depth-b.depth);
+  let inner=faces.map(f=>f.el).join('');
+  const top=base.map(p=>proj(p[0],p[1],Hh));
+  top.forEach(pt=>all.push(pt));
+  inner+=pathPoly(top,'var(--fig-top)','var(--fig-line)');
+  return centerG(inner,all,300,190);
+}
+
+function pyramidSVG(n){
+  const R=64, Hh=116;
+  const base=[];
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+(i+0.5)*2*Math.PI/n;
+    base.push([R*Math.cos(a),R*Math.sin(a)]);
+  }
+  const apex=proj(0,0,Hh);
+  const faces=[]; const all=[apex];
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    const p=rotp(base[i][0],base[i][1]), q=rotp(base[j][0],base[j][1]);
+    const dx=q[0]-p[0], dy=q[1]-p[1];
+    const nx=dy, ny=-dx;
+    const len=Math.hypot(nx,ny)||1;
+    const t=ny/len;
+    if(t>0.1){
+      const fill=t>0.72?'var(--fig-1)':(t>0.4?'var(--fig-3)':'var(--fig-2)');
+      const pts=[proj(base[i][0],base[i][1],0),proj(base[j][0],base[j][1],0),apex];
+      pts.forEach(pt=>all.push(pt));
+      faces.push({depth:(p[1]+q[1])/2, el:pathPoly(pts,fill,'var(--fig-line)')});
+    }
+  }
+  faces.sort((a,b)=>a.depth-b.depth);
+  const inner=faces.map(f=>f.el).join('');
+  return centerG(inner,all,300,190);
+}
+
+function cuboidSVG(a,b,c){
+  const s=Math.min(30, 244/(a+b*0.55), 132/(c+b*0.42));
+  const A=a*s, C=c*s, dx=b*s*0.55, dy=b*s*0.42;
+  const F1=[{x:0,y:0},{x:A,y:0},{x:A,y:C},{x:0,y:C}];
+  const T=[{x:0,y:0},{x:dx,y:-dy},{x:A+dx,y:-dy},{x:A,y:0}];
+  const Sd=[{x:A,y:0},{x:A+dx,y:-dy},{x:A+dx,y:-dy+C},{x:A,y:C}];
+  let inner=pathPoly(Sd,'var(--fig-2)','var(--fig-line)');
+  inner+=pathPoly(T,'var(--fig-top)','var(--fig-line)');
+  inner+=pathPoly(F1,'var(--fig-1)','var(--fig-line)');
+  inner+=`<text class="fig-num" x="${(A/2).toFixed(1)}" y="${(C+16).toFixed(1)}" text-anchor="middle">${a}cm</text>`;
+  inner+=`<path d="M0 ${C+4} L0 ${C+8} M${A} ${C+4} L${A} ${C+8}" stroke="var(--fig-line)" stroke-width="1.2"/>`;
+  inner+=`<text class="fig-num" transform="translate(-12,${(C/2).toFixed(1)}) rotate(-90)" text-anchor="middle">${c}cm</text>`;
+  inner+=`<path d="M-4 0 L-8 0 M-4 ${C} L-8 ${C}" stroke="var(--fig-line)" stroke-width="1.2"/>`;
+  const mx=A+dx/2+6, my=-dy/2-7;
+  inner+=`<text class="fig-num" x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle">${b}cm</text>`;
+  inner+=`<path d="M${A+2} ${-1} L${A+7} ${-5} M${A+dx-5} ${-dy+5} L${A+dx} ${-dy+1}" stroke="var(--fig-line)" stroke-width="1.2"/>`;
+  const all=F1.concat(T,Sd).concat([{x:-26,y:0},{x:0,y:C+20},{x:A+dx+26,y:-dy-18},{x:0,y:-dy-6}]);
+  return centerG(inner,all,300,190);
+}
+
+function prismNetSVG(n){
+  const s=Math.min(54, 236/n), hh=46;
+  const r=s/(2*Math.sin(Math.PI/n));
+  const ap=s/(2*Math.tan(Math.PI/n));
+  const poly=[];
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+Math.PI/n+i*2*Math.PI/n;
+    poly.push([r*Math.cos(a), -r*Math.sin(a)]);
+  }
+  const shift=(pts,tx,ty,rot)=>pts.map(p=>{
+    const x=rot?-p[0]:p[0], y=rot?-p[1]:p[1];
+    return {x:x+tx,y:y+ty};
+  });
+  const basePoly=shift(poly,s/2,-ap,false);
+  const topPoly=shift(poly,(n-1)*s+s/2,hh+ap,true);
+  let inner='';
+  inner+=`<rect x="0" y="0" width="${(n*s).toFixed(1)}" height="${hh}" fill="var(--fig-3)" stroke="var(--fig-line)" stroke-width="1.7"/>`;
+  for(let i=1;i<n;i++){
+    inner+=`<line x1="${(i*s).toFixed(1)}" y1="0" x2="${(i*s).toFixed(1)}" y2="${hh}" stroke="var(--fig-line)" stroke-width="1" stroke-dasharray="4 3" opacity=".5"/>`;
+  }
+  inner+=pathPoly(basePoly,'var(--fig-1)','var(--fig-line)');
+  inner+=pathPoly(topPoly,'var(--fig-top)','var(--fig-line)');
+  return svgWrap(inner,`-8 ${(-2*ap-8).toFixed(0)} ${(n*s+16).toFixed(0)} ${(hh+4*ap+16).toFixed(0)}`);
+}
+
+function pyramidNetSVG(n){
+  const s=Math.min(46, 176/n);
+  const r=s/(2*Math.sin(Math.PI/n));
+  const L=Math.min(64, r*1.35);
+  const poly=[];
+  for(let i=0;i<n;i++){
+    const a=-Math.PI/2+Math.PI/n+i*2*Math.PI/n;
+    poly.push([r*Math.cos(a), -r*Math.sin(a)]);
+  }
+  let inner='';
+  const tris=[];
+  for(let i=0;i<n;i++){
+    const p=poly[i], q=poly[(i+1)%n];
+    const mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2;
+    const len=Math.hypot(mx,my)||1;
+    const apex={x:mx+mx/len*L, y:my+my/len*L};
+    tris.push([{x:p[0],y:p[1]},{x:q[0],y:q[1]},apex]);
+  }
+  tris.forEach((t,i)=>{ inner+=pathPoly(t,i%2?'var(--fig-3)':'var(--fig-1)','var(--fig-line)'); });
+  inner+=pathPoly(poly.map(p=>({x:p[0],y:p[1]})),'var(--fig-top)','var(--fig-line)');
+  const all=[];
+  poly.forEach(p=>all.push({x:p[0],y:p[1]}));
+  tris.forEach(t=>all.push(t[2]));
+  const xs=all.map(p=>p.x), ys=all.map(p=>p.y);
+  const x0=Math.min.apply(null,xs)-8,x1=Math.max.apply(null,xs)+8;
+  const y0=Math.min.apply(null,ys)-8,y1=Math.max.apply(null,ys)+8;
+  return svgWrap(inner,`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}`);
+}
+
+function pieFig(g){
+  const S=182, R=72, cx=S/2, cy=S/2;
+  let a=-90, inner='';
+  g.pcts.forEach((p,i)=>{
+    const sweep=p*3.6, a1=a+sweep;
+    const p0={x:cx+R*Math.cos(a*Math.PI/180), y:cy+R*Math.sin(a*Math.PI/180)};
+    const p1={x:cx+R*Math.cos(a1*Math.PI/180), y:cy+R*Math.sin(a1*Math.PI/180)};
+    const large=sweep>180?1:0;
+    inner+=`<path d="M${cx},${cy} L${p0.x.toFixed(1)},${p0.y.toFixed(1)} A${R},${R} 0 ${large} 1 ${p1.x.toFixed(1)},${p1.y.toFixed(1)} Z" fill="var(--c${i+1})" stroke="var(--sheet)" stroke-width="2"/>`;
+    const mid=(a+a1)/2*Math.PI/180;
+    const lx=cx+R*0.6*Math.cos(mid), ly=cy+R*0.6*Math.sin(mid);
+    inner+=`<text class="fig-lbl" x="${lx.toFixed(1)}" y="${(ly+3.6).toFixed(1)}" text-anchor="middle">${p}%</text>`;
+    a=a1;
+  });
+  const svg=svgWrap(inner,`0 0 ${S} ${S}`);
+  const legend=g.names.map((nm,i)=>`<div class="lg"><i style="background:var(--c${i+1})"></i><span>${nm}</span><b>${g.pcts[i]}%</b></div>`).join('');
+  return `<div class="figflex">${svg}<div class="legend">${legend}</div></div>`;
+}
+
+function bandFig(g,hideIdx){
+  const W=300,H=66;
+  let x=0, inner='';
+  inner+=`<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="var(--fig-line)" stroke-width="1.6"/>`;
+  g.pcts.forEach((p,i)=>{
+    const w=p/100*W;
+    inner+=`<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${H}" fill="var(--c${i+1})" stroke="var(--fig-line)" stroke-width="1.2"/>`;
+    inner+=`<text class="fig-txt" x="${(x+w/2).toFixed(1)}" y="${(H/2-3).toFixed(1)}" text-anchor="middle" style="fill:#fff;font-weight:700">${g.names[i]}</text>`;
+    if(i===hideIdx){
+      inner+=`<text class="fig-lbl" x="${(x+w/2).toFixed(1)}" y="${(H/2+15).toFixed(1)}" text-anchor="middle" style="font-size:15px">?</text>`;
+    }else{
+      inner+=`<text class="fig-lbl" x="${(x+w/2).toFixed(1)}" y="${(H/2+15).toFixed(1)}" text-anchor="middle">${p}%</text>`;
+    }
+    x+=w;
+  });
+  return svgWrap(inner,`-4 -4 ${W+8} ${H+8}`);
+}
+
+/* =========================================================
+   3. question generators
+   ========================================================= */
+
+/* ---- unit 1 : 분수의 나눗셈 ---- */
+function g1_natNat(){
+  const b=rnd(2,9);
+  let a=rnd(2,Math.min(24,b*4));
+  if(a===b) a=b+1;
+  const rd=reduce(a,b), n=rd[0], d=rd[1];
+  let ex=`나누는 수 ${b}를 분모, 나누어지는 수 ${a}를 분자로 놓으면 ${F(a,b)}예요.`;
+  if(d===1) ex+=` ${F(a,b)}=${n}이므로 몫은 자연수 ${n}이에요.`;
+  else if(gcd(a,b)>1) ex+=` 분모와 분자를 최대공약수 ${gcd(a,b)}로 나누면 ${F(n,d)}.`;
+  else ex+=` 더 약분할 수 없으니 ${F(n,d)}가 답이에요.`;
+  return {
+    topic:'(자연수)÷(자연수)',
+    prompt:`${a} ÷ ${b} 의 몫을 기약분수로 나타내세요.`,
+    input:{type:'frac'},
+    answer:{type:'frac',n:n,d:d,mustReduce:true},
+    explain:ex
+  };
+}
+function g1_fracNat(){
+  const b=pick([3,4,5,6,7,8]);
+  const a=rnd(1,b-1);
+  const k=pick([2,3,4,5,6]);
+  const rd=reduce(a,b*k), n=rd[0], d=rd[1];
+  let ex=`(분수)÷(자연수)는 분모에 그 자연수를 곱해요. ${F(a,b)} ÷ ${k} = ${F(a,b*k)}`;
+  if(d!==b*k) ex+=` = ${F(n,d)}`;
+  ex+=`.`;
+  return {
+    topic:'(분수)÷(자연수)',
+    prompt:`${F(a,b)} ÷ ${k} 의 몫을 기약분수로 나타내세요.`,
+    input:{type:'frac'},
+    answer:{type:'frac',n:n,d:d,mustReduce:true},
+    explain:ex
+  };
+}
+function g1_mixedNat(){
+  const w=rnd(1,2);
+  const b=pick([2,3,4,5]);
+  const a=rnd(1,b-1);
+  const k=pick([2,3,4,5]);
+  const imp=w*b+a;
+  const rd=reduce(imp,b*k), n=rd[0], d=rd[1];
+  let ex=`대분수 ${M(w,a,b)}를 가분수로 바꾸면 ${F(imp,b)}예요. 분모에 ${k}를 곱하면 ${F(imp,b*k)}`;
+  if(d!==b*k) ex+=` = ${F(n,d)}`;
+  ex+=`.`;
+  return {
+    topic:'(대분수)÷(자연수)',
+    prompt:`${M(w,a,b)} ÷ ${k} 의 몫을 기약분수로 나타내세요.`,
+    input:{type:'frac'},
+    answer:{type:'frac',n:n,d:d,mustReduce:true},
+    explain:ex
+  };
+}
+function g1_word(){
+  const v=pick(['ribbon','juice','water']);
+  if(v==='ribbon'){
+    const b=pick([2,3,4]), a=rnd(1,b-1), k=pick([2,3]);
+    const rd=reduce(a,b*k);
+    return {
+      topic:'문장제',
+      prompt:`길이가 ${F(a,b)} m인 리본을 ${k}명이 똑같이 나누었어요. 한 명이 가지는 리본은 몇 m일까요?`,
+      input:{type:'frac',unit:'m'},
+      answer:{type:'frac',n:rd[0],d:rd[1],mustReduce:true},
+      explain:`${F(a,b)} ÷ ${k} = ${F(a,b*k)}${rd[1]!==b*k?' = '+F(rd[0],rd[1]):''} m`
+    };
+  }
+  if(v==='juice'){
+    const w=rnd(1,2), b=pick([2,3,4]), a=rnd(1,b-1), k=pick([2,3]);
+    const imp=w*b+a, rd=reduce(imp,b*k);
+    return {
+      topic:'문장제',
+      prompt:`주스 ${M(w,a,b)} L를 ${k}명이 똑같이 나누어 마셨어요. 한 명이 마신 주스는 몇 L일까요?`,
+      input:{type:'frac',unit:'L'},
+      answer:{type:'frac',n:rd[0],d:rd[1],mustReduce:true},
+      explain:`${M(w,a,b)} = ${F(imp,b)} 이므로, ${F(imp,b)} ÷ ${k} = ${F(imp,b*k)}${rd[1]!==b*k?' = '+F(rd[0],rd[1]):''} L`
+    };
+  }
+  const b=pick([3,4,5,6]), a=rnd(1,b-1), k=pick([2,3,4]);
+  const rd=reduce(a,b*k);
+  return {
+    topic:'문장제',
+    prompt:`물 ${F(a,b)} L를 ${k}개의 컵에 똑같이 나누어 담았어요. 한 컵에 담긴 물은 몇 L일까요?`,
+    input:{type:'frac',unit:'L'},
+    answer:{type:'frac',n:rd[0],d:rd[1],mustReduce:true},
+    explain:`${F(a,b)} ÷ ${k} = ${F(a,b*k)}${rd[1]!==b*k?' = '+F(rd[0],rd[1]):''} L`
+  };
+}
+
+/* ---- unit 2 : 각기둥과 각뿔 ---- */
+function g2_prismElems(){
+  const n=rnd(3,8);
+  const list=[
+    {name:'옆면',par:'은',v:n,how:`옆면의 수는 밑면의 변의 수와 같아요. (${n}개)`},
+    {name:'모서리',par:'는',v:3*n,how:`모서리는 밑면의 변의 수의 3배예요. ${n}×3=${3*n}(개)`},
+    {name:'꼭짓점',par:'은',v:2*n,how:`꼭짓점은 위·아래 밑면에 ${n}개씩 있어요. ${n}×2=${2*n}(개)`},
+    {name:'면',par:'은',v:n+2,how:`면은 밑면 2개와 옆면 ${n}개를 합한 것이에요. 2+${n}=${n+2}(개)`}
+  ];
+  const it=pick(list);
+  return {
+    topic:'각기둥의 구성 요소',
+    prompt:`밑면이 ${KN[n]}각형인 각기둥이에요. 이 각기둥의 <b>${it.name}</b>${it.par} 모두 몇 개일까요?`,
+    fig:prismSVG(n),
+    input:{type:'num',suffix:'개',int:true},
+    answer:{type:'num',value:it.v},
+    explain:it.how
+  };
+}
+function g2_pyramidElems(){
+  const n=rnd(3,7);
+  const list=[
+    {name:'옆면',par:'은',v:n,how:`각뿔의 옆면은 밑면의 변의 수와 같은 ${n}개예요.`},
+    {name:'모서리',par:'는',v:2*n,how:`모서리는 밑면의 변 ${n}개와 옆모서리 ${n}개를 합한 ${2*n}개예요.`},
+    {name:'꼭짓점',par:'은',v:n+1,how:`꼭짓점은 밑면에 ${n}개, 꼭대기에 1개 있어요. ${n}+1=${n+1}(개)`},
+    {name:'면',par:'은',v:n+1,how:`면은 밑면 1개와 옆면 ${n}개를 합한 ${n+1}개예요.`}
+  ];
+  const it=pick(list);
+  return {
+    topic:'각뿔의 구성 요소',
+    prompt:`밑면이 ${KN[n]}각형인 각뿔이에요. 이 각뿔의 <b>${it.name}</b>${it.par} 모두 몇 개일까요?`,
+    fig:pyramidSVG(n),
+    input:{type:'num',suffix:'개',int:true},
+    answer:{type:'num',value:it.v},
+    explain:it.how
+  };
+}
+function g2_nameSolid(){
+  const isP=Math.random()<0.5, n=rnd(3,6);
+  const correct=KN[n]+(isP?'기둥':'뿔');
+  const pool=['삼각기둥','사각기둥','오각기둥','육각기둥','삼각뿔','사각뿔','오각뿔','육각뿔'].filter(x=>x!==correct);
+  const opts=shuffle([correct].concat(shuffle(pool).slice(0,3)));
+  return {
+    topic:'도형 이름 맞히기',
+    prompt:'다음 입체도형의 이름은 무엇일까요?',
+    fig:isP?prismSVG(n):pyramidSVG(n),
+    input:{type:'choice',options:opts},
+    answer:{type:'choice',index:opts.indexOf(correct)},
+    explain:`밑면이 ${KN[n]}각형이고, 옆면이 ${isP?'직사각형':'삼각형'} ${n}개인 ${isP?'각기둥':'각뿔'}이에요. 그래서 ${correct}이에요.`
+  };
+}
+function g2_net(){
+  const isP=Math.random()<0.5, n=rnd(3,6);
+  const correct=KN[n]+(isP?'기둥':'뿔');
+  const pool=['삼각기둥','사각기둥','오각기둥','육각기둥','삼각뿔','사각뿔','오각뿔','육각뿔'].filter(x=>x!==correct);
+  const opts=shuffle([correct].concat(shuffle(pool).slice(0,3)));
+  return {
+    topic:'전개도',
+    prompt:'다음 전개도를 접어 만들 수 있는 입체도형은 무엇일까요?',
+    fig:isP?prismNetSVG(n):pyramidNetSVG(n),
+    input:{type:'choice',options:opts},
+    answer:{type:'choice',index:opts.indexOf(correct)},
+    explain:`옆면이 ${isP?'직사각형':'삼각형'} ${n}개이고, ${isP?'위아래에 같은 '+KN[n]+'각형이 두 개':'가운데에 '+KN[n]+'각형이 하나'} 있어요. 그래서 ${correct}이에요.`
+  };
+}
+function g2_concept(){
+  const items=[
+    {q:'각기둥의 옆면은 모두 합동인 무엇일까요?',a:'직사각형',d:['삼각형','사다리꼴','원'],e:'각기둥을 옆에서 감싸는 옆면은 모두 합동인 직사각형이에요.'},
+    {q:'각뿔의 옆면은 모두 어떤 모양일까요?',a:'삼각형',d:['직사각형','사다리꼴','오각형'],e:'각뿔의 옆면은 꼭대기에서 만나는 삼각형이에요.'},
+    {q:'각기둥에서 서로 평행하고 합동인 두 면을 무엇이라고 할까요?',a:'밑면',d:['옆면','모서리','꼭짓점'],e:'위아래에 나란히 있는 두 면이 밑면이에요.'},
+    {q:'각기둥에서 두 밑면을 잇는 옆면의 모서리를 무엇이라고 할까요?',a:'옆모서리',d:['밑모서리','대각선','높이'],e:'옆면에 있는 세로 모서리를 옆모서리라고 해요.'}
+  ];
+  const it=pick(items);
+  const opts=shuffle([it.a].concat(it.d));
+  return {
+    topic:'도형의 성질',
+    prompt:it.q,
+    input:{type:'choice',options:opts},
+    answer:{type:'choice',index:opts.indexOf(it.a)},
+    explain:it.e
+  };
+}
+
+/* ---- unit 3 : 소수의 나눗셈 ---- */
+function g3_decDivNat(){
+  const b=rnd(2,9);
+  const q=rnd(11,89)/10;
+  const a=Math.round(q*b*10)/10;
+  const a10=Math.round(a*10), q10=Math.round(q*10);
+  return {
+    topic:'(소수)÷(자연수)',
+    prompt:`${fmt(a)} ÷ ${b} 의 몫을 구하세요.`,
+    input:{type:'num',allowDecimal:true},
+    answer:{type:'num',value:q},
+    explain:`${fmt(a)}은 ${a10}을 10으로 나눈 수예요. ${a10} ÷ ${b} = ${q10} 이므로, 몫은 ${q10}을 10으로 나눈 ${fmt(q)}예요.`
+  };
+}
+function g3_natDivNat(){
+  const b=pick([2,4,5,8,4,8]);
+  let a=rnd(1,19);
+  if(a%b===0) a+=1;
+  const q=a/b;
+  return {
+    topic:'(자연수)÷(자연수)',
+    prompt:`${a} ÷ ${b} 의 몫을 소수로 나타내세요.`,
+    input:{type:'num',allowDecimal:true},
+    answer:{type:'num',value:q},
+    explain:`${a} ÷ ${b} = ${F(a,b)} 이고, 이것을 소수로 나타내면 ${fmt(q)}예요. 나누어떨어지지 않으면 소수점 아래에 0을 붙여 계속 계산해요.`
+  };
+}
+function g3_pointMC(){
+  let b, q, a, a10, guard=0;
+  do{
+    b=rnd(2,9); q=rnd(11,89)/10;
+    a=Math.round(q*b*10)/10;
+    a10=Math.round(a*10);
+    guard++;
+  }while(a10%b!==0 && guard<20);
+  const intq=a10/b;
+  const cand=[q,q/10,q*10,q/100].map(fmt);
+  const uniq=[]; cand.forEach(v=>{if(uniq.indexOf(v)<0)uniq.push(v);});
+  while(uniq.length<4){ const extra=fmt(q/1000); if(uniq.indexOf(extra)<0)uniq.push(extra); else break; }
+  const opts=shuffle(uniq);
+  return {
+    topic:'몫의 소수점 위치',
+    prompt:`${fmt(a)} ÷ ${b} 을 계산하려고 ${a10} ÷ ${b} = ${intq} 을 먼저 구했어요. 몫의 소수점은 어디에 찍어야 할까요?`,
+    input:{type:'choice',options:opts},
+    answer:{type:'choice',index:opts.indexOf(fmt(q))},
+    explain:`${fmt(a)}은 ${a10}을 10으로 나눈 수예요. 그래서 ${intq}을 10으로 나눈 ${fmt(q)}가 몫이에요.`
+  };
+}
+function g3_word(){
+  const t=pick(['juice','ribbon','water']);
+  const b=pick([2,4,5,6]);
+  const q=pick([0.4,0.5,0.8,0.9,1.2,1.5,2.5,3.5]);
+  const a=Math.round(q*b*10)/10;
+  const names={juice:['주스','L','한 명이 마신'],ribbon:['리본','m','한 도막의'],water:['물','L','한 병에 담은']};
+  const nm=names[t];
+  return {
+    topic:'(소수)÷(자연수) 문장제',
+    prompt:`${nm[0]} ${fmt(a)} ${nm[1]}를 ${b}${t==='ribbon'?'도막으로':'명이 똑같이'} 나누었어요. ${nm[2]} 양은 몇 ${nm[1]}일까요?`,
+    input:{type:'num',suffix:nm[1]},
+    answer:{type:'num',value:q},
+    explain:`${fmt(a)} ÷ ${b} = ${fmt(q)} ${nm[1]}. 소수점을 한 자리 옮겨 ${Math.round(a*10)} ÷ ${b} = ${Math.round(q*10)} 로 계산한 뒤, 소수점을 다시 왼쪽으로 한 자리 옮겨요.`
+  };
+}
+
+/* ---- unit 4 : 비와 비율 ---- */
+function g4_ratio(){
+  const pairs=[['사과','배'],['연필','지우개'],['빨간 구슬','파란 구슬'],['남학생','여학생']];
+  const nm=pick(pairs);
+  let a,b;
+  do{ a=rnd(2,9); b=rnd(2,9); }while(a===b||gcd(a,b)!==1);
+  return {
+    topic:'비 나타내기',
+    prompt:`${nm[0]}이 ${a}개, ${nm[1]}이 ${b}개 있어요. ${nm[0]} 수와 ${nm[1]} 수의 비를 □:□로 나타내세요.`,
+    input:{type:'ratio'},
+    answer:{type:'ratio',a:a,b:b},
+    explain:`${nm[0]} 수 ${a}를 앞에, ${nm[1]} 수 ${b}를 뒤에 써서 ${a}:${b}로 나타내요.`
+  };
+}
+function g4_ratioSimple(){
+  const base=pick([[2,3],[3,4],[2,5],[3,5],[4,5],[2,7]]);
+  const k=rnd(2,4);
+  const a=base[0]*k, b=base[1]*k;
+  return {
+    topic:'비를 간단히',
+    prompt:`${a}:${b}를 가장 간단한 자연수의 비로 나타내세요.`,
+    input:{type:'ratio'},
+    answer:{type:'ratio',a:base[0],b:base[1],mustSimplify:true},
+    explain:`${a}와 ${b}를 최대공약수 ${k}로 나누면 ${base[0]}:${base[1]}이에요.`
+  };
+}
+function g4_percentToFrac(){
+  const p=pick([5,10,15,20,25,30,35,40,45,60,75,80]);
+  const rd=reduce(p,100);
+  return {
+    topic:'백분율 → 분수',
+    prompt:`백분율 ${p}%를 기약분수로 나타내세요.`,
+    input:{type:'frac'},
+    answer:{type:'frac',n:rd[0],d:rd[1],mustReduce:true},
+    explain:`${p}% = ${F(p,100)} 이고, 분모와 분자를 최대공약수 ${gcd(p,100)}로 나누면 ${F(rd[0],rd[1])}이에요.`
+  };
+}
+function g4_fracToPercent(){
+  const pr=pick([[1,4],[1,5],[3,4],[3,5],[7,10],[9,20],[1,2],[2,5],[13,25],[4,5],[7,20],[11,20]]);
+  const v=pr[0]/pr[1]*100;
+  return {
+    topic:'비율 → 백분율',
+    prompt:`비율 ${F(pr[0],pr[1])}를 백분율로 나타내면 몇 %일까요?`,
+    input:{type:'num',suffix:'%',int:true},
+    answer:{type:'num',value:v},
+    explain:`비율 ${F(pr[0],pr[1])} = ${fmt(v/100)} 이고, 여기에 100을 곱하면 ${fmt(v)}%예요.`
+  };
+}
+function g4_discount(){
+  const orig=rnd(4,20)*1000;
+  const rate=pick([10,20,25,30,40]);
+  const sale=orig*(100-rate)/100;
+  const saved=orig-sale;
+  return {
+    topic:'할인율',
+    prompt:`정가 ${orig.toLocaleString('ko-KR')}원인 가방을 ${sale.toLocaleString('ko-KR')}원에 샀어요. 할인율은 몇 %일까요?`,
+    input:{type:'num',suffix:'%',int:true},
+    answer:{type:'num',value:rate},
+    explain:`할인한 금액은 ${orig.toLocaleString('ko-KR')}−${sale.toLocaleString('ko-KR')}=${saved.toLocaleString('ko-KR')}원이에요. 할인율 = 할인한 금액 ÷ 정가 = ${saved}÷${orig} = ${fmt(rate/100)} = ${rate}%`
+  };
+}
+function g4_accuracy(){
+  const total=pick([20,40]);
+  const rate=pick([60,70,75,80,85,90,95]);
+  const correct=total*rate/100;
+  return {
+    topic:'정답률',
+    prompt:`${total}문제 중 ${correct}문제를 맞혔어요. 정답률은 몇 %일까요?`,
+    input:{type:'num',suffix:'%',int:true},
+    answer:{type:'num',value:rate},
+    explain:`정답률 = 맞힌 문제 수 ÷ 전체 문제 수 = ${correct}÷${total} = ${fmt(rate/100)} = ${rate}%`
+  };
+}
+function g4_ratioDecimal(){
+  const pr=pick([[3,5,0.6],[1,4,0.25],[7,20,0.35],[2,5,0.4],[9,20,0.45],[1,8,0.125]]);
+  return {
+    topic:'비율을 소수로',
+    prompt:`비 ${pr[0]}:${pr[1]}의 비율을 소수로 나타내세요.`,
+    input:{type:'num',allowDecimal:true},
+    answer:{type:'num',value:pr[2]},
+    explain:`비율 = 비교하는 양 ÷ 기준량 = ${pr[0]}÷${pr[1]} = ${pr[2]}`
+  };
+}
+function g4_partFrac(){
+  const total=pick([20,40]);
+  const rate=pick([10,15,20,25,30,35,40]);
+  const part=total*rate/100;
+  const rd=reduce(part,total);
+  return {
+    topic:'비율을 분수로',
+    prompt:`전체 ${total}명 중 ${part}명이 안경을 썼어요. 안경을 쓴 학생의 비율을 기약분수로 나타내세요.`,
+    input:{type:'frac'},
+    answer:{type:'frac',n:rd[0],d:rd[1],mustReduce:true},
+    explain:`비율 = ${part}÷${total} = ${F(part,total)}${rd[1]!==total?' = '+F(rd[0],rd[1]):''}`
+  };
+}
+
+/* ---- unit 5 : 그래프 ---- */
+function graphData(){
+  const sets=[['사과','귤','포도','수박'],['축구','야구','농구','배구']];
+  let p, guard=0;
+  do{
+    p=[pick([10,15,20,25,30,35,40]),pick([10,15,20,25,30,35,40]),pick([10,15,20,25,30,35,40])];
+    p.push(100-p[0]-p[1]-p[2]);
+    guard++;
+  }while((p[3]<10||p[3]>45)&&guard<60);
+  if(p[3]<10||p[3]>45) p=[20,25,35,20];
+  return {names:pick(sets),pcts:p,total:pick([20,40])};
+}
+function g5_pieCount(){
+  const g=graphData();
+  const i=rnd(0,3);
+  const cnt=g.pcts[i]*g.total/100;
+  return {
+    topic:'원그래프 읽기',
+    prompt:`우리 반 학생 ${g.total}명이 좋아하는 것을 조사해 원그래프로 나타냈어요. <b>${g.names[i]}</b>을 좋아하는 학생은 몇 명일까요?`,
+    fig:pieFig(g),
+    input:{type:'num',suffix:'명',int:true},
+    answer:{type:'num',value:cnt},
+    explain:`${g.names[i]}은 전체의 ${g.pcts[i]}%예요. ${g.total}×${fmt(g.pcts[i]/100)} = ${cnt}(명)`
+  };
+}
+function g5_pieFrac(){
+  const g=graphData();
+  const i=rnd(0,3);
+  const rd=reduce(g.pcts[i],100);
+  return {
+    topic:'백분율 → 분수',
+    prompt:`원그래프에서 <b>${g.names[i]}</b>이 차지하는 백분율을 기약분수로 나타내세요.`,
+    fig:pieFig(g),
+    input:{type:'frac'},
+    answer:{type:'frac',n:rd[0],d:rd[1],mustReduce:true},
+    explain:`${g.names[i]}은 ${g.pcts[i]}%예요. ${g.pcts[i]}% = ${F(g.pcts[i],100)} 이고, 약분하면 ${F(rd[0],rd[1])}이에요.`
+  };
+}
+function g5_pieMost(){
+  let g, guard=0;
+  do{ g=graphData(); guard++; }while(guard<40 && g.pcts.filter(v=>v===Math.max.apply(null,g.pcts)).length>1);
+  const mx=Math.max.apply(null,g.pcts);
+  const idx=g.pcts.indexOf(mx);
+  const opts=shuffle(g.names.slice());
+  return {
+    topic:'그래프 비교',
+    prompt:'원그래프에서 <b>가장 많은</b> 학생이 좋아하는 것은 무엇일까요?',
+    fig:pieFig(g),
+    input:{type:'choice',options:opts},
+    answer:{type:'choice',index:opts.indexOf(g.names[idx])},
+    explain:`${g.names[idx]}이 ${mx}%로 가장 넓은 부분을 차지해요.`
+  };
+}
+function g5_bandMissing(){
+  const g=graphData();
+  const i=rnd(0,3);
+  return {
+    topic:'띠그래프 읽기',
+    prompt:`띠그래프에서 <b>?</b>에 들어갈 백분율은 몇 %일까요? (전체는 100%)`,
+    fig:bandFig(g,i),
+    input:{type:'num',suffix:'%',int:true},
+    answer:{type:'num',value:g.pcts[i]},
+    explain:`전체는 100%이므로 100에서 나머지 백분율을 빼요. 100−(${g.pcts.map((v,j)=>j===i?null:v).filter(v=>v!==null).join('+')}) = ${g.pcts[i]}%`
+  };
+}
+function g5_bandCount(){
+  const g=graphData();
+  const i=rnd(0,3);
+  const cnt=g.pcts[i]*g.total/100;
+  return {
+    topic:'띠그래프 읽기',
+    prompt:`띠그래프는 전체 ${g.total}명이 좋아하는 것을 나타낸 것이에요. <b>${g.names[i]}</b>을 좋아하는 학생은 몇 명일까요?`,
+    fig:bandFig(g,-1),
+    input:{type:'num',suffix:'명',int:true},
+    answer:{type:'num',value:cnt},
+    explain:`${g.names[i]}은 전체의 ${g.pcts[i]}%예요. ${g.total}×${fmt(g.pcts[i]/100)} = ${cnt}(명)`
+  };
+}
+
+/* ---- unit 6 : 직육면체의 겉넓이와 부피 ---- */
+function g6_cuboidSA(){
+  let a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
+  if(a===b&&b===c) c=c>2?c-1:c+1;
+  const sa=2*(a*b+b*c+c*a);
+  return {
+    topic:'직육면체의 겉넓이',
+    prompt:`가로 ${a}cm, 세로 ${b}cm, 높이 ${c}cm인 직육면체의 겉넓이는 몇 cm²일까요?`,
+    fig:cuboidSVG(a,b,c),
+    input:{type:'num',suffix:'cm²'},
+    answer:{type:'num',value:sa},
+    explain:`겉넓이 = (가로×세로 + 세로×높이 + 높이×가로) × 2 = (${a*b} + ${b*c} + ${c*a}) × 2 = ${sa}(cm²)`
+  };
+}
+function g6_cuboidV(){
+  const a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
+  const v=a*b*c;
+  return {
+    topic:'직육면체의 부피',
+    prompt:`가로 ${a}cm, 세로 ${b}cm, 높이 ${c}cm인 직육면체의 부피는 몇 cm³일까요?`,
+    fig:cuboidSVG(a,b,c),
+    input:{type:'num',suffix:'cm³'},
+    answer:{type:'num',value:v},
+    explain:`부피 = 가로×세로×높이 = ${a}×${b}×${c} = ${v}(cm³)`
+  };
+}
+function g6_cubeSA(){
+  const e=rnd(2,9);
+  const sa=6*e*e;
+  return {
+    topic:'정육면체의 겉넓이',
+    prompt:`한 모서리의 길이가 ${e}cm인 정육면체의 겉넓이는 몇 cm²일까요?`,
+    fig:cuboidSVG(e,e,e),
+    input:{type:'num',suffix:'cm²'},
+    answer:{type:'num',value:sa},
+    explain:`정육면체는 합동인 정사각형 6개로 둘러싸여 있어요. 한 면의 넓이는 ${e}×${e}=${e*e}(cm²)이고, ${e*e}×6=${sa}(cm²)`
+  };
+}
+function g6_cubeV(){
+  const e=rnd(2,9);
+  const v=e*e*e;
+  return {
+    topic:'정육면체의 부피',
+    prompt:`한 모서리의 길이가 ${e}cm인 정육면체의 부피는 몇 cm³일까요?`,
+    fig:cuboidSVG(e,e,e),
+    input:{type:'num',suffix:'cm³'},
+    answer:{type:'num',value:v},
+    explain:`부피 = 한 모서리×한 모서리×한 모서리 = ${e}×${e}×${e} = ${v}(cm³)`
+  };
+}
+function g6_cubeRelation(){
+  const opts=shuffle(['3배','4배','6배','12배']);
+  return {
+    topic:'정육면체의 성질',
+    prompt:'정육면체의 겉넓이는 한 면의 넓이의 몇 배일까요?',
+    input:{type:'choice',options:opts},
+    answer:{type:'choice',index:opts.indexOf('6배')},
+    explain:'정육면체는 합동인 정사각형 6개로 둘러싸여 있으므로, 겉넓이는 한 면의 넓이의 6배예요.'
+  };
+}
+
+/* =========================================================
+   4. units
+   ========================================================= */
+const ICONS={
+  u1:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none"/><path d="M4 12h16"/><circle cx="12" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>',
+  u2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg>',
+  u3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 15l4-9"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M10 17h11"/></svg>',
+  u4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/><path d="M18 5L6 19"/></svg>',
+  u5:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 12V4"/><path d="M12 12l6 4"/></svg>',
+  u6:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>',
+  mix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.6 5.7 6.2.7-4.6 4.2 1.3 6.1L12 16.8 6.5 19.7l1.3-6.1L3.2 9.4l6.2-.7z"/></svg>'
+};
+const MI={
+  quick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.5 3L5.5 13.5H11l-1 7.5 8.5-11H13z"/></svg>',
+  review:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6.6C10 4.7 6.6 4.1 3 4.6v13.2c3.6-.5 7 .1 9 2 2-1.9 5.4-2.5 9-2V4.6c-3.6-.5-7 .1-9 2z"/><path d="M12 6.6v13.2"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h10a2 2 0 012 2v8a2 2 0 01-2 2H9L3 12z"/><path d="M12.4 9.9l4.9 4.2M17.3 9.9l-4.9 4.2"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg>'
+};
+const UNITS=[
+  {key:'u1',no:'01',title:'분수의 나눗셈',desc:'자연수÷자연수 · 분수÷자연수 · 대분수÷자연수',icon:ICONS.u1,
+   gens:[g1_natNat,g1_fracNat,g1_mixedNat,g1_word]},
+  {key:'u2',no:'02',title:'각기둥과 각뿔',desc:'구성 요소 · 전개도 · 도형 이름',icon:ICONS.u2,
+   gens:[g2_prismElems,g2_pyramidElems,g2_nameSolid,g2_net,g2_concept]},
+  {key:'u3',no:'03',title:'소수의 나눗셈',desc:'소수÷자연수 · 몫의 소수점 · 자연수÷자연수',icon:ICONS.u3,
+   gens:[g3_decDivNat,g3_natDivNat,g3_pointMC,g3_word]},
+  {key:'u4',no:'04',title:'비와 비율',desc:'비 · 비율 · 백분율 · 할인율·정답률',icon:ICONS.u4,
+   gens:[g4_ratio,g4_ratioSimple,g4_percentToFrac,g4_fracToPercent,g4_discount,g4_accuracy,g4_ratioDecimal,g4_partFrac]},
+  {key:'u5',no:'05',title:'여러 가지 그래프',desc:'원그래프 · 띠그래프 읽기',icon:ICONS.u5,
+   gens:[g5_pieCount,g5_pieFrac,g5_pieMost,g5_bandMissing,g5_bandCount]},
+  {key:'u6',no:'06',title:'겉넓이와 부피',desc:'직육면체 · 정육면체의 겉넓이와 부피',icon:ICONS.u6,
+   gens:[g6_cuboidSA,g6_cuboidV,g6_cubeSA,g6_cubeV,g6_cubeRelation]},
+  {key:'mix',no:'07',title:'전 단원 종합',desc:'6개 단원에서 2문항씩 · 12문항',icon:ICONS.mix,mix:true,gens:[]}
+];
+const UNITMAP={};
+UNITS.forEach(u=>{UNITMAP[u.key]=u;});
+
+/* =========================================================
+   5. state & storage
+   ========================================================= */
+const state={key:null,mode:'quick',qs:[],idx:0,ans:[],t0:0,tick:null,locked:false};
+let cur={v:['',''],active:0,choice:null};
+let sheetKey=null;
+let els={};
+const $=id=>document.getElementById(id);
+const Q=n=>document.querySelector(n);
+const QA=n=>Array.prototype.slice.call(document.querySelectorAll(n));
+
+function loadRec(key){
+  try{
+    const raw=localStorage.getItem('g6_'+key);
+    if(!raw) return null;
+    const o=JSON.parse(raw);
+    if(!o||typeof o!=='object') return null;
+    return o;
+  }catch(e){ return null; }
+}
+function saveRecord(key,score,total){
+  const old=loadRec(key);
+  const pct=Math.round(score/total*100);
+  const prev=(old&&typeof old.best==='number')?old.best:0;
+  const isBest=pct>prev;
+  const rec={
+    best:Math.max(prev,pct),
+    bestScore:isBest?score:((old&&old.bestScore)||0),
+    bestTotal:isBest?total:((old&&old.bestTotal)||total),
+    recent:score,
+    recentTotal:total,
+    count:((old&&old.count)||0)+1,
+    last:Date.now()
+  };
+  try{ localStorage.setItem('g6_'+key,JSON.stringify(rec)); }catch(e){}
+  return {rec:rec,isBest:isBest,pct:pct};
+}
+
+/* =========================================================
+   6. screens
+   ========================================================= */
+function showScreen(name){
+  $('homeScreen').hidden = name!=='home';
+  $('quizScreen').hidden = name!=='quiz';
+  $('resultScreen').hidden = name!=='result';
+  $('brandHome').hidden = name!=='home';
+  $('backBtn').hidden = name==='home';
+  $('quizTitle').hidden = name!=='quiz';
+  $('timer').hidden = name!=='quiz';
+  $('homeChip').hidden = name!=='home';
+  document.body.classList.toggle('quiz-mode',name==='quiz');
+  if(name!=='quiz') window.scrollTo(0,0);
+}
+
+function renderHome(){
+  $('unitList').innerHTML=UNITS.map(u=>{
+    const rec=loadRec(u.key);
+    const stat=rec?`<b>${rec.best}점</b><i>${rec.count}회</i>`:'<b>—</b><i>기록 없음</i>';
+    return `<button class="unit-row ${u.mix?'mix':''}" data-unit="${u.key}">
+      <span class="ico">${u.icon}</span>
+      <span class="t-wrap" style="min-width:0"><span class="t"><em class="no">${u.no}</em>${u.title}</span><span class="d">${u.desc}</span></span>
+      <span class="stat">${stat}</span>
+    </button>`;
+  }).join('');
+}
+
+/* =========================================================
+   7. sheet
+   ========================================================= */
+function openSheet(html){
+  $('sheet').innerHTML=html;
+  $('sheetWrap').hidden=false;
+  document.body.classList.add('noscroll');
+}
+function closeSheet(){
+  $('sheetWrap').hidden=true;
+  document.body.classList.remove('noscroll');
+}
+function openUnit(key){
+  sheetKey=key;
+  const u=UNITMAP[key];
+  const rec=loadRec(key);
+  const count=u.mix?12:8;
+  openSheet(`
+    <div class="grab"></div>
+    <button class="sheet-x" data-close aria-label="닫기">✕</button>
+    <div class="sheet-head">
+      <span class="sheet-no">${u.no}</span>
+      <div><h2>${u.title}</h2><p>${u.desc}</p></div>
+    </div>
+    <div class="rec-box">
+      <div class="rec-t"><b>${rec?'최고 '+rec.best+'점 · '+rec.count+'회 풀었어요':'아직 기록이 없어요'}</b>
+      ${rec?'최근 '+rec.recent+'/'+rec.recentTotal+'점':'첫 도전을 기다리고 있어요'}</div>
+    </div>
+    <button class="mode quick" data-mode="quick">
+      <span class="mi">${MI.quick}</span>
+      <span><b>빠른 테스트</b><span>${count}문항 · 끝나고 한 번에 채점</span></span>
+      <span class="go">›</span>
+    </button>
+    <button class="mode review" data-mode="review">
+      <span class="mi">${MI.review}</span>
+      <span><b>바로 복습</b><span>${count}문항 · 한 문제마다 정답과 해설</span></span>
+      <span class="go">›</span>
+    </button>
+  `);
+}
+
+/* =========================================================
+   8. quiz flow
+   ========================================================= */
+function curQ(){ return state.qs[state.idx]; }
+
+function buildQuestions(key){
+  if(key==='mix'){
+    const out=[];
+    UNITS.forEach(u=>{
+      if(u.mix) return;
+      shuffle(u.gens).slice(0,2).forEach(g=>out.push(g()));
+    });
+    return shuffle(out);
+  }
+  const u=UNITMAP[key];
+  const gs=shuffle(u.gens);
+  const out=[];
+  for(let i=0;i<8;i++) out.push(gs[i%gs.length]());
+  return out;
+}
+
+function startQuiz(key,mode){
+  state.key=key;
+  state.mode=mode;
+  state.qs=buildQuestions(key);
+  state.idx=0;
+  state.ans=new Array(state.qs.length).fill(null);
+  state.locked=false;
+  cur={v:['',''],active:0,choice:null};
+  closeSheet();
+  $('quizTitle').innerHTML=`<b>${UNITMAP[key].title}</b><span>${mode==='quick'?'빠른 테스트':'바로 복습'}</span>`;
+  startTimer();
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function startTimer(){
+  stopTimer();
+  state.t0=Date.now();
+  updateTimer();
+  state.tick=setInterval(updateTimer,1000);
+}
+function stopTimer(){ if(state.tick){clearInterval(state.tick);state.tick=null;} }
+function elapsed(){ return Math.max(0,Math.floor((Date.now()-state.t0)/1000)); }
+function mmss(s){ const m=Math.floor(s/60), r=s%60; return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0'); }
+function updateTimer(){ $('timer').textContent=mmss(elapsed()); }
+
+function renderQuestion(){
+  const q=curQ();
+  state.locked=false;
+  cur={v:['',''],active:0,choice:null};
+  $('qno').textContent='Q'+(state.idx+1);
+  $('qtopic').textContent=q.topic;
+  $('qcount').textContent=(state.idx+1)+' / '+state.qs.length;
+  $('qtext').innerHTML=q.prompt;
+  if(q.fig){ $('qfig').innerHTML=q.fig; $('qfig').hidden=false; }
+  else { $('qfig').innerHTML=''; $('qfig').hidden=true; }
+  $('feedback').hidden=true;
+  $('feedback').innerHTML='';
+  renderAnswer();
+  renderPad();
+  $('progressBar').style.width=(state.idx/state.qs.length*100)+'%';
+  $('qscroll').scrollTop=0;
+}
+
+function hasInput(){
+  const qq=curQ(); if(!qq) return false;
+  const t=qq.input.type;
+  if(t==='choice') return cur.choice!==null;
+  if(t==='num') return cur.v[0]!=='' && cur.v[0]!=='.';
+  if(t==='ratio') return cur.v[0]!=='' && cur.v[1]!=='';
+  return cur.v[0]!=='';
+}
+
+function renderAnswer(){
+  const q=curQ(), t=q.input.type, az=$('answerZone');
+  az.classList.remove('shake');
+  if(t==='num'){
+    az.innerHTML=`<span class="ans-tag">답</span><div class="ans-big" id="ansBig"></div><span class="ans-suffix">${q.input.suffix||''}</span>`;
+    els={big:$('ansBig')};
+    paint();
+  }else if(t==='frac'){
+    az.innerHTML=`<span class="ans-tag">답</span>
+      <div class="frac-in">
+        <button class="fbox active" data-f="0" aria-label="분자"></button>
+        <div class="fbar"></div>
+        <button class="fbox" data-f="1" aria-label="분모"></button>
+      </div>
+      <span class="ans-suffix">${q.input.unit||''}</span>`;
+    els={boxes:QA('#answerZone .fbox')};
+    els.boxes.forEach((b,i)=>{ b.addEventListener('click',()=>{ cur.active=i; paint(); }); });
+    paint();
+  }else if(t==='ratio'){
+    az.innerHTML=`<span class="ans-tag">답</span>
+      <div class="ratio-in">
+        <button class="rbox active" data-f="0"><span class="ph">앞</span></button>
+        <span class="rcolon">:</span>
+        <button class="rbox" data-f="1"><span class="ph">뒤</span></button>
+      </div>`;
+    els={boxes:QA('#answerZone .rbox')};
+    els.boxes.forEach((b,i)=>{ b.addEventListener('click',()=>{ cur.active=i; paint(); }); });
+    paint();
+  }else{
+    az.innerHTML=`<span class="ans-tag">답</span><span class="zone-hint">아래 보기에서 알맞은 것을 고르세요.</span>`;
+    els={};
+    paint();
+  }
+}
+
+function paint(){
+  const qq=curQ(); if(!qq) return;
+  const t=qq.input.type;
+  if(t==='num'){
+    const v=cur.v[0];
+    els.big.innerHTML=(v||'<span class="ph">여기에 입력</span>')+(state.locked?'':'<span class="caret"></span>');
+  }else if(t==='frac'){
+    els.boxes.forEach((b,i)=>{
+      const v=cur.v[i];
+      b.innerHTML=v?v:`<span class="ph">${i?'분모':'분자'}</span>`;
+      b.classList.toggle('active',i===cur.active);
+    });
+  }else if(t==='ratio'){
+    els.boxes.forEach((b,i)=>{
+      const v=cur.v[i];
+      b.innerHTML=v?v:`<span class="ph">${i?'뒤':'앞'}</span>`;
+      b.classList.toggle('active',i===cur.active);
+    });
+  }else{
+    QA('.choice').forEach((c,i)=>c.classList.toggle('sel',i===cur.choice));
+  }
+  const btn=$('confirmBtn');
+  if(btn) btn.disabled=!hasInput();
+}
+
+function confirmLabel(){
+  const last=state.idx===state.qs.length-1;
+  if(state.mode==='quick') return last?'채점하기':'확인';
+  return last?'마지막 문제':'확인';
+}
+
+function renderPad(){
+  const q=curQ(), t=q.input.type;
+  if(t==='choice'){
+    $('padbar').innerHTML=`<div class="choices">${q.input.options.map((o,i)=>
+      `<button class="choice" data-c="${i}"><span class="k">${'①②③④⑤'[i]}</span><span>${o}</span></button>`).join('')}</div>
+      <button class="confirm" id="confirmBtn" disabled>${confirmLabel()}</button>`;
+    QA('.choice').forEach((c,i)=>{ c.addEventListener('click',()=>{ cur.choice=i; paint(); }); });
+  }else{
+    const alt=t==='num'?'.':(t==='frac'?'/':':');
+    const dis=(t==='num'&&q.input.int)?' dis':'';
+    $('padbar').innerHTML=`
+      <div class="keypad">
+        <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+        <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+        <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+        <button class="key alt${dis}" data-k="dot">${alt}</button>
+        <button class="key" data-k="0">0</button>
+        <button class="key" data-k="back" aria-label="지우기">${MI.back}</button>
+      </div>
+      <button class="confirm" id="confirmBtn" disabled>${confirmLabel()}</button>`;
+    QA('.key').forEach(b=>b.addEventListener('click',()=>pressKey(b.getAttribute('data-k'))));
+  }
+  $('confirmBtn').addEventListener('click',submit);
+  paint();
+}
+
+function pressKey(k){
+  if(state.locked) return;
+  const qq=curQ(); if(!qq) return;
+  const t=qq.input.type;
+  if(k==='back'){
+    let i=cur.active;
+    if(cur.v[i]){ cur.v[i]=cur.v[i].slice(0,-1); }
+    else if(i>0){ cur.active=i-1; cur.v[cur.active]=cur.v[cur.active].slice(0,-1); }
+  }else if(k==='dot'){
+    if(t==='num'){
+      if(!cur.v[0].includes('.')) cur.v[0]=(cur.v[0]||'0')+'.';
+    }else{
+      cur.active=cur.active===0?1:0;
+    }
+  }else{
+    const i=cur.active;
+    let s=cur.v[i];
+    if(s.length>=7) return;
+    if(s==='0') s='';
+    cur.v[i]=s+k;
+  }
+  paint();
+}
+
+function checkAnswer(q,u){
+  const a=q.answer;
+  if(a.type==='choice'){
+    if(u.choice===null||u.choice===undefined) return {empty:true};
+    return {ok:u.choice===a.index};
+  }
+  if(a.type==='num'){
+    const raw=u.v[0];
+    if(raw===''||raw==='.') return {empty:true};
+    const val=parseFloat(raw);
+    if(!isFinite(val)) return {empty:true};
+    if(Math.abs(val-a.value)<1e-9) return {ok:true};
+    if(Math.abs(val-a.value*10)<1e-9||Math.abs(val-a.value/10)<1e-9||Math.abs(val-a.value*100)<1e-9||Math.abs(val-a.value/100)<1e-9){
+      return {ok:false,note:'소수점 위치를 다시 확인해 보세요.'};
+    }
+    return {ok:false};
+  }
+  if(a.type==='frac'){
+    if(u.v[0]==='') return {empty:true};
+    const n=parseInt(u.v[0],10);
+    const d=u.v[1]===''?1:parseInt(u.v[1],10);
+    if(!d) return {ok:false,note:'분모는 0이 될 수 없어요.'};
+    if(Math.abs(n/d-a.n/a.d)<1e-9){
+      if(a.mustReduce&&gcd(n,d)!==1) return {ok:false,note:'값은 맞아요! 다만 기약분수로 나타내야 해요. 분자와 분모를 최대공약수로 나눠 보세요.'};
+      return {ok:true};
+    }
+    if(Math.abs(n/d-a.n/a.d)<1e-9) return {ok:true};
+    return {ok:false};
+  }
+  if(a.type==='ratio'){
+    if(u.v[0]===''||u.v[1]==='') return {empty:true};
+    const x=parseInt(u.v[0],10), y=parseInt(u.v[1],10);
+    if(x===a.a&&y===a.b) return {ok:true};
+    if(a.mustSimplify&&x*a.b===y*a.a) return {ok:false,note:'비의 값은 같아요. 가장 간단한 자연수의 비로 나타내 보세요.'};
+    return {ok:false};
+  }
+  return {ok:false};
+}
+
+function answerHTML(q){
+  const a=q.answer;
+  if(a.type==='frac') return F(a.n,a.d)+(q.input.unit||'');
+  if(a.type==='num') return fmt(a.value)+(q.input.suffix||'');
+  if(a.type==='ratio') return `${a.a} : ${a.b}`;
+  return q.input.options[a.index];
+}
+function userHTML(q,u){
+  if(!u) return '—';
+  if(q.input.type==='frac'){
+    const n=u.v[0]||'?', d=u.v[1];
+    return d?F(n,d):String(n);
+  }
+  if(q.input.type==='ratio') return `${u.v[0]||'?'} : ${u.v[1]||'?'}`;
+  if(q.input.type==='choice') return u.choice===null?'—':q.input.options[u.choice];
+  return (u.v[0]||'—')+(q.input.suffix||'');
+}
+
+function submit(){
+  if(state.locked) return;
+  const q=curQ(); if(!q) return;
+  const res=checkAnswer(q,cur);
+  if(res.empty){
+    const az=$('answerZone');
+    az.classList.remove('shake');
+    void az.offsetWidth;
+    az.classList.add('shake');
+    return;
+  }
+  state.ans[state.idx]={q:q,u:{v:[cur.v[0],cur.v[1]],choice:cur.choice},ok:!!res.ok,note:res.note||null};
+  if(state.mode==='review'){ showFeedback(res); }
+  else{ next(); }
+}
+
+function showFeedback(res){
+  state.locked=true;
+  paint();
+  const q=curQ();
+  if(q.input.type==='choice'){
+    QA('.choice').forEach((c,i)=>{
+      c.classList.remove('sel');
+      if(i===q.answer.index) c.classList.add('ok');
+      if(i===cur.choice&&!res.ok) c.classList.add('no');
+    });
+  }
+  const fb=$('feedback');
+  fb.className='feedback '+(res.ok?'ok':'no');
+  fb.innerHTML=`
+    <div class="fb-head"><span class="fb-ico">${res.ok?'✓':'✕'}</span>${res.ok?'정답이에요!':'아쉬워요'}</div>
+    <div class="fb-ans">정답 <span class="v">${answerHTML(q)}</span></div>
+    ${res.note?`<div class="fb-note">${res.note}</div>`:''}
+    <div class="fb-body">${q.explain}</div>`;
+  fb.hidden=false;
+  const last=state.idx===state.qs.length-1;
+  $('padbar').innerHTML=`<button class="confirm" id="nextBtn">${last?'결과 보기':'다음 문제 →'}</button>`;
+  $('nextBtn').addEventListener('click',()=>{ state.locked=false; next(); });
+  setTimeout(()=>{ try{ fb.scrollIntoView({block:'nearest',behavior:'smooth'}); }catch(e){} },60);
+}
+
+function next(){
+  state.idx++;
+  if(state.idx>=state.qs.length){ finish(); return; }
+  renderQuestion();
+}
+
+function finish(){
+  if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+  const secs=elapsed();
+  stopTimer();
+  const total=state.qs.length;
+  let score=0;
+  state.ans.forEach(a=>{ if(a&&a.ok) score++; });
+  const saved=saveRecord(state.key,score,total);
+  renderResult(score,total,saved,secs);
+  showScreen('result');
+}
+
+function resultMsg(pct){
+  if(pct===100) return '완벽해요! 오늘도 21math답게 깔끔하게 끝냈어요.';
+  if(pct>=80) return '아주 잘했어요. 틀린 문제의 해설만 다시 보면 끝이에요.';
+  if(pct>=60) return '좋아요. 틀린 문제 풀이를 읽고 한 번 더 풀어 보면 금방 올라가요.';
+  return '괜찮아요. 해설을 하나씩 읽어 보면 다음번엔 훨씬 수월해요.';
+}
+
+function renderResult(score,total,saved,secs){
+  const pct=saved.pct;
+  const u=UNITMAP[state.key];
+  const modeLabel=state.mode==='quick'?'빠른 테스트':'바로 복습';
+  const ox=state.ans.map(a=>`<span class="ox ${a&&a.ok?'y':'n'}">${a&&a.ok?'✓':'✗'}</span>`).join('');
+  const wrong=[];
+  state.ans.forEach((a,i)=>{ if(a&&!a.ok) wrong.push({i:i,a:a}); });
+  const wrongHTML=wrong.length?wrong.map(w=>`
+    <div class="wrong-card">
+      <div class="wq">Q${w.i+1}. ${w.a.q.prompt}</div>
+      <div class="wa"><span>내 답 <b>${userHTML(w.a.q,w.a.u)}</b></span><span>정답 <b>${answerHTML(w.a.q)}</b></span></div>
+      ${w.a.note?`<div class="we note">${w.a.note}</div>`:''}
+      <div class="we">${w.a.q.explain}</div>
+    </div>`).join(''):'<div class="empty-note">틀린 문제가 없어요. 완벽합니다!</div>';
+
+  $('resultWrap').innerHTML=`
+    <div class="result-head">
+      <div class="stamp">채점<br>완료</div>
+      <div class="score-block">
+        <div class="score-big">${score}<small>/${total}</small></div>
+        <div class="score-pct"><b>${pct}점</b> · ${mmss(secs)}</div>
+      </div>
+    </div>
+    <div class="result-msg">${resultMsg(pct)}</div>
+    <div class="result-meta">
+      <span>${u.title}</span><span>${modeLabel}</span><span>최고 ${saved.rec.best}점</span><span>${saved.rec.count}회째</span>
+      ${saved.isBest?'<span class="best">BEST 갱신</span>':''}
+    </div>
+    <div class="ox-strip">${ox}</div>
+    <div class="wrong-title"><span>${wrong.length?'틀린 문제':'오답 노트'}</span><em>${wrong.length?wrong.length+'개':'없음'}</em></div>
+    ${wrongHTML}
+    <div class="result-actions">
+      <button class="btn primary" data-act="again">다시 풀기</button>
+      <button class="btn" data-act="home">단원 선택</button>
+    </div>`;
+}
+
+/* =========================================================
+   9. events
+   ========================================================= */
+document.addEventListener('click',function(e){
+  const t=e.target;
+  const unitBtn=t.closest?t.closest('[data-unit]'):null;
+  if(unitBtn){ openUnit(unitBtn.getAttribute('data-unit')); return; }
+  const closeBtn=t.closest?t.closest('[data-close]'):null;
+  if(closeBtn){ closeSheet(); return; }
+  if(t.id==='sheetScrim'){ closeSheet(); return; }
+  const modeBtn=t.closest?t.closest('[data-mode]'):null;
+  if(modeBtn){ startQuiz(sheetKey,modeBtn.getAttribute('data-mode')); return; }
+  const leaveBtn=t.closest?t.closest('[data-leave]'):null;
+  if(leaveBtn){
+    if(leaveBtn.getAttribute('data-leave')==='yes'){
+      closeSheet(); stopTimer(); showScreen('home'); renderHome();
+    }else{ closeSheet(); }
+    return;
+  }
+  const act=t.closest?t.closest('[data-act]'):null;
+  if(act){
+    const a=act.getAttribute('data-act');
+    if(a==='again'){ startQuiz(state.key,state.mode); }
+    else if(a==='home'){ showScreen('home'); renderHome(); }
+    return;
+  }
+});
+
+$('backBtn').addEventListener('click',function(){
+  if(!$('resultScreen').hidden){ showScreen('home'); renderHome(); return; }
+  openSheet(`
+    <div class="grab"></div>
+    <div class="sheet-head" style="grid-template-columns:1fr">
+      <div><h2>그만 풀까요?</h2><p>지금 나가면 이번 풀이는 기록에 남지 않아요.</p></div>
+    </div>
+    <button class="mode quick" data-leave="no"><span class="mi">${MI.back}</span><span><b>계속 풀기</b><span>하던 문제로 돌아가요</span></span><span class="go">›</span></button>
+    <button class="mode review" data-leave="yes"><span class="mi">${MI.out}</span><span><b>나가기</b><span>단원 선택으로 돌아가요</span></span><span class="go">›</span></button>
+  `);
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ if(!$('sheetWrap').hidden) closeSheet(); return; }
+  if($('quizScreen').hidden||state.locked) return;
+  if(/^[0-9]$/.test(e.key)){ pressKey(e.key); e.preventDefault(); }
+  else if(e.key==='.'||e.key==='/'){ pressKey('dot'); e.preventDefault(); }
+  else if(e.key==='Backspace'){ pressKey('back'); e.preventDefault(); }
+  else if(e.key==='Enter'){
+    const b=$('confirmBtn'); if(b&&!b.disabled) b.click();
+  }
+});
+
+/* =========================================================
+   10. init
+   ========================================================= */
+(function init(){
+  const d=new Date();
+  $('todayStr').textContent=`${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}.`;
+  renderHome();
+  showScreen('home');
+  if(location.search.indexOf('test')>=0){
+    window.__g6={state:state,getQ:function(){return curQ();},getCur:function(){return cur;},answerHTML:answerHTML,checkAnswer:checkAnswer,
+      fig:{prism:prismSVG,pyramid:pyramidSVG,cuboid:cuboidSVG,pnet:prismNetSVG,ynet:pyramidNetSVG,pie:pieFig,band:bandFig}};
+  }
+})();
+
+})();
+</script>
+</body>
+</html>
