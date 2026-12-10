@@ -571,6 +571,7 @@ h1{font-family:"Jua",sans-serif;font-weight:400;font-size:25px;line-height:1.15;
   </div>
 </section>
 
+<script src="/assets/21math-record.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1089,6 +1090,20 @@ function finishRound(){
   rec.clears = rec.clears + 1;
   rec.best = Math.max(rec.best, c);
   lsSet(recKey(S.player, S.stage), JSON.stringify(rec));
+  try {
+    if (window.MathRecord) {
+      MathRecord.submit({
+        grade: '초3',
+        app: '분수 마스터',
+        unit: 'STAGE ' + S.stage + ' · ' + STAGE_INFO[S.stage - 1].name + (S.level === 'challenge' ? ' · 심화' : ' · 기본'),
+        score: c,
+        total: 10,
+        wrong: S.wrong.length ? S.wrong.map(function(w){ return w.label; }).join(' · ') : '없음',
+        student: PLAYERS[S.player] || '',
+        askName: false
+      });
+    }
+  } catch (e) {}
   renderResult(c, stars);
   showScreen('result');
 }

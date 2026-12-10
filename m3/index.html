@@ -481,6 +481,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
   <footer class="foot">21math 이원수학 · 중3-1 제곱근 개념 강의</footer>
 </div>
 
+<script src="/assets/21math-record.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1041,6 +1042,22 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
     done[l.id] = true;
     scores[l.id] = score;
     renderProgress();
+
+    /* 21math 기록 전송 — 확인 퀴즈를 마치면 선생님 구글 시트에 남깁니다 */
+    try {
+      if (window.MathRecord) {
+        var wrongList = [];
+        run.quiz.forEach(function(s, i){ if (s.firstOk !== true) wrongList.push((i + 1) + '번'); });
+        MathRecord.submit({
+          grade: '중3',
+          app: '중3-1 제곱근 개념',
+          unit: l.id + '강 · ' + l.title,
+          score: okCount,
+          total: total,
+          wrong: wrongList.length ? wrongList.join(' · ') : '없음'
+        });
+      }
+    } catch (e) {}
     var f = $('#finish');
     if (f.dataset.shown === '1') return;
     f.dataset.shown = '1';

@@ -493,6 +493,7 @@ body.quiz-mode .app{height:100dvh;overflow:hidden}
   <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 </div>
 
+<script src="/assets/21math-record.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1621,6 +1622,21 @@ function finish(){
   let score=0;
   state.ans.forEach(a=>{ if(a&&a.ok) score++; });
   const saved=saveRecord(state.key,score,total);
+  try{
+    if(window.MathRecord){
+      const uu=UNITMAP[state.key]||{title:state.key};
+      const wrongNos=[];
+      state.ans.forEach((a,i)=>{ if(a&&!a.ok) wrongNos.push('Q'+(i+1)); });
+      MathRecord.submit({
+        grade:'초6',
+        app:'초6-1 수학 테스트',
+        unit:uu.title+(state.mode==='review'?' · 바로 복습':' · 빠른 테스트'),
+        score:score,
+        total:total,
+        wrong:wrongNos.length?wrongNos.join(' · '):'없음'
+      });
+    }
+  }catch(e){}
   renderResult(score,total,saved,secs);
   showScreen('result');
 }

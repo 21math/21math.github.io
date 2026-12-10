@@ -856,6 +856,7 @@ body::before{
 </div>
 <div id="toast"></div>
 
+<script src="/assets/21math-record.js"></script>
 <script>
 /* =====================================================================
    21math 초4 연산 대모험 — pastel storybook edition
@@ -2147,6 +2148,26 @@ function endGame() {
     lsSet(K.ta(App.player, App.stage), JSON.stringify(ta));
   }
   App.result = { cleared: cleared, stars: stars, rec: rec, ta: ta, isNew: isNew, timeUp: App.msLeft <= 0 && App.mode === 'time' };
+
+  /* 21math 기록 전송 — 학습을 마치면 선생님 구글 시트에 한 줄 남깁니다 */
+  try {
+    if (window.MathRecord) {
+      var myName = (lsGet(K.name(App.player)) || '').trim();
+      MathRecord.submit({
+        grade: '초4',
+        app: '초4 연산 대모험',
+        unit: 'STAGE ' + App.stage + ' · ' + (STAGE[App.stage] || STAGE[1]).name + (App.mode === 'time' ? ' · 타임어택' : ' · 탐험'),
+        score: App.correct,
+        total: App.mode === 'time' ? (App.correct + App.wrong) : App.qs.length,
+        wrong: App.roundWrong.length
+          ? App.roundWrong.map(function (w) { return (w.q && w.q.label) || '문항'; }).join(' · ')
+          : '없음',
+        student: myName,
+        defaultName: myName
+      });
+    }
+  } catch (e) {}
+
   if (App.mode !== 'time' && stars > 0) sfx('win'); else if (App.mode === 'time' && App.correct > 0) sfx('win'); else sfx('lose');
   renderResult();
   show('result');
