@@ -181,7 +181,7 @@
     var acts = el('div', 'm21-acts');
     var ok = el('button', 'm21-ok', opts.okLabel || '저장하고 보내기');
     ok.type = 'button';
-    var no = el('button', 'm21-no', opts.noLabel || '이번만 건너뛰기');
+    var no = el('button', 'm21-no', opts.noLabel || (opts.onSkip ? '이번만 건너뛰기' : '닫기'));
     no.type = 'button';
     acts.appendChild(ok);
     acts.appendChild(no);
@@ -218,7 +218,7 @@
           kind: 'ok',
           glyph: '✓',
           text: '기록 저장 완료 · ' + payload.student,
-          hideAfter: 5200,
+          hideAfter: 10000,
           actions: [{
             label: '이름 ✎',
             onClick: function () {
