@@ -1042,6 +1042,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
     done[l.id] = true;
     scores[l.id] = score;
     renderProgress();
+    var f = $('#finish');
+    if (f.dataset.shown === '1') return;
+    f.dataset.shown = '1';
 
     /* 21math 기록 전송 — 확인 퀴즈를 마치면 선생님 구글 시트에 남깁니다 */
     try {
@@ -1058,9 +1061,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
         });
       }
     } catch (e) {}
-    var f = $('#finish');
-    if (f.dataset.shown === '1') return;
-    f.dataset.shown = '1';
     f.hidden = false;
     f.innerHTML = '<div class="stamp" aria-hidden="true"><span>확인 완료</span><b>' + l.id + '강</b></div>' +
       '<div class="fin-body">' +
