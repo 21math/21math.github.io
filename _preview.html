@@ -8,6 +8,20 @@ const q = new URLSearchParams(location.search);
 const w = Number(q.get('w') || 390), y = Number(q.get('y') || 0), h = Number(q.get('h') || 900);
 const f = document.getElementById('f');
 f.style.width = w + 'px'; f.style.height = h + 'px';
-f.addEventListener('load', () => { try { f.contentWindow.scrollTo(0, y); } catch (e) {} });
+f.addEventListener('load', () => {
+  try {
+    const d = f.contentDocument;
+    if (q.get('fresh')) {
+      const stamp = Date.now();
+      ['styles', 'brand', 'classroom', 'home'].forEach(n => {
+        const l = d.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = '/assets/home/' + n + '.css?f=' + stamp;
+        d.head.appendChild(l);
+      });
+    }
+    f.contentWindow.scrollTo(0, y);
+  } catch (e) {}
+});
 </script>
 </body></html>
