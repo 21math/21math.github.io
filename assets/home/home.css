@@ -42,13 +42,12 @@
 .contact-note .map-button{text-decoration:none;color:#FFF9E9}
 .contact-note .map-button.sub{color:#3A4856}
 .contact-note dd a{white-space:nowrap}
-@media(max-width:760px){
-  .contact-note{max-width:none}
-  .contact-note dl>div{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:baseline}
-  .contact-note dt{width:auto}
-  .map-actions{gap:8px}
-}
 @media(max-width:540px){
+  /* 기본 모바일 규칙은 연락처 표를 2단으로 두는데, 이 폭에서는 전화번호가 잘려 1단으로 둔다. */
+  .contact-note{max-width:none}
+  .contact-note dl{grid-template-columns:1fr;gap:6px}
+  .contact-note dl>div{display:flex;gap:10px;margin:0}
+  .contact-note dt{width:auto;min-width:46px}
   .form-row{grid-template-columns:1fr;gap:0}
   .form-panel{padding:20px 16px}
   .field input,.field select,.field textarea{font-size:15px}
