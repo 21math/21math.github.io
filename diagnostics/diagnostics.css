@@ -1,0 +1,8 @@
+.diagnostic-header{max-width:920px;margin:auto;padding:18px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:13px}.diagnostic-header a{color:#7A5A0C;text-decoration:none}.diagnostic-brand{display:flex;gap:10px;align-items:center}.diagnostic-brand img{object-fit:contain}.diagnostic-brand strong{color:#17222E;font-size:19px}.diagnostic-brand small{font-size:11px;font-weight:500;color:#5E5A50}.action-link{display:inline-flex;align-items:center;text-decoration:none;border-radius:11px;padding:13px 18px;font:inherit;font-weight:750;background:#B9860A;color:#17222E;line-height:1.5}.action-link:focus-visible{outline:3px solid #8A6108;outline-offset:3px}pre#consult-summary{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.8;background:#faf7f1;padding:16px}.consultation-result h2{line-height:1.6}.consultation-result .muted{font-size:13px}.consultation-result{border-top:3px solid #B9860A!important}@media(max-width:540px){.diagnostic-header{font-size:12px}.diagnostic-brand strong{font-size:17px}.action-link{width:100%;justify-content:center;font-size:14px}.diagnostic-header{gap:12px}}
+
+.inline-confirmation{background:#FCF5DF;border:1px solid #D6BE84;border-radius:12px;padding:16px;margin-top:20px;line-height:1.7}.inline-confirmation[hidden]{display:none!important}.inline-confirmation .actions{margin-top:12px}
+
+/* 오답 해설: 먼저 스스로에게 묻고, 그다음 실마리를 읽도록 */
+.review .think{background:#FAF6EC;border-left:3px solid #B9860A;padding:11px 14px;margin:12px 0;font-size:14px;line-height:1.75;color:#3A4856}
+.review .think span{display:block;font-size:11px;font-weight:800;letter-spacing:.04em;color:#8A6108;margin-bottom:4px}
+@media print{.review .think{background:none;border-left:2px solid #999}}
