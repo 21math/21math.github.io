@@ -656,6 +656,6 @@ small{font-size:12.5px;}
   .btns{display:none !important;}
   .lead,.body p,.card ul li,.check label{font-size:10.5pt;color:#222;}
   a{color:#16202E !important;text-decoration:none;}
-  .foot{border-top:1px solid #999;}
-  .foot .links a{border-bottom:0;}
+  .foot{border-top:1px solid #999;break-inside:avoid;}
+  .foot .links{display:none;}
 }
