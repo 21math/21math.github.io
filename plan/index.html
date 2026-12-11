@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF5E9">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="21math 계획표">
+<title>오늘의 공부 계획표 | 21math 이원수학</title>
+<meta name="description" content="21math 이원수학 학생용 오늘의 공부 계획표. 기본 루틴 체크, 오늘 목표 1줄, 한 줄 메모를 적고 제출하면 선생님 기록장에 쌓입니다.">
+<link rel="canonical" href="https://21math.github.io/plan/">
+<style>
+  :root{
+    --paper:#FBF5E9; --paper-2:#F3E9D6; --sheet:#FFFDF6;
+    --ink:#2A2440; --ink-2:#4E4763; --muted:#8A8398;
+    --line:rgba(42,36,64,.12); --line-2:rgba(42,36,64,.2);
+    --gold:#8A6108; --gold-soft:#FBEFC6;
+    --mint:#2E9E82; --mint-soft:#DCF3EA;
+    --lav:#7B62D8; --lav-soft:#EBE4FD;
+    --peach:#D97A2B; --peach-soft:#FDEBD8;
+    --rose:#C75B7F; --rose-soft:#FCE4EC;
+    --navy:#232C3B;
+    --shadow:0 16px 34px -26px rgba(42,36,64,.5);
+    --tap:52px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 70% at 50% -12%, #FFFDF6 0%, var(--paper) 48%, var(--paper-2) 100%),
+      var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.58; letter-spacing:-.01em;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom))}
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  [hidden]{display:none !important}
+
+  /* ---------- header ---------- */
+  .head{text-align:center;padding:4px 0 2px}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;
+    background:linear-gradient(158deg,#2B3446,#1A2230);color:#FBF3DC;font-weight:800;font-size:14px;letter-spacing:-.03em;
+    box-shadow:0 12px 22px -14px rgba(35,44,59,.7), inset 0 1px 0 rgba(255,255,255,.16)}
+  .eyebrow{margin:13px 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
+  h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.32}
+  h1 .thin{font-weight:600;color:var(--ink-2)}
+  .today-pill{display:inline-flex;align-items:center;gap:8px;margin-top:11px;padding:7px 15px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow)}
+  .today-pill b{color:var(--ink);font-weight:800}
+  .today-pill .dot{width:5px;height:5px;border-radius:50%;background:var(--peach)}
+
+  /* ---------- week stamp board ---------- */
+  .board{margin-top:14px;background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+  .board-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .board-top h2{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .streak{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--peach);
+    background:var(--peach-soft);border-radius:999px;padding:4px 10px}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .day{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+  .day .dw{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:0}
+  .day .dw.sun{color:#C0537A}
+  .day .dw.sat{color:#4A6DB0}
+  .stamp{position:relative;width:100%;aspect-ratio:1/1;max-width:44px;min-width:0;border-radius:50%;display:grid;place-items:center;
+    border:1.5px dashed var(--line-2);background:#FFFCF3;font-size:16px;color:transparent;transition:transform .18s ease}
+  .day.on .stamp{border:0;background:linear-gradient(160deg,#FFE9A8,#F8CE6B);color:#7A4E06;
+    box-shadow:0 4px 0 #E7B84C, 0 8px 14px -10px rgba(122,78,6,.5);font-weight:800;animation:stampIn .4s cubic-bezier(.2,1.5,.4,1) both}
+  .day.today .stamp{border-color:var(--peach);background:#FFF6E4}
+  .day.today.on .stamp{border:0}
+  .day.today .dw{color:var(--peach)}
+  @keyframes stampIn{0%{transform:scale(.55) rotate(-14deg);opacity:.2}70%{transform:scale(1.06) rotate(3deg)}100%{transform:none;opacity:1}}
+
+  /* ---------- cards ---------- */
+  .card{margin-top:13px;background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:16px 15px;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .num{flex:0 0 auto;display:inline-grid;place-items:center;width:21px;height:21px;border-radius:7px;
+    background:var(--lav-soft);color:var(--lav);font-size:11.5px;font-weight:800;align-self:center}
+  .card h2{font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+  .card .sub{margin:2px 0 12px 29px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .req{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:800;color:var(--rose);background:var(--rose-soft);
+    border-radius:999px;padding:3px 8px;align-self:center}
+
+  /* ---------- student ---------- */
+  .field-row{display:grid;grid-template-columns:1fr 118px;gap:9px}
+  .field{display:block}
+  .field > span{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em;margin-bottom:5px}
+  input[type=text],select,textarea{
+    width:100%;box-sizing:border-box;padding:13px 13px;border-radius:13px;border:1.5px solid #E4DAC6;
+    background:#fff;color:var(--ink);font-size:16px;line-height:1.35;font-family:inherit;outline:none;
+    -webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease}
+  input[type=text]:focus,select:focus,textarea:focus{border-color:#9A87DB;box-shadow:0 0 0 3px rgba(123,98,216,.14)}
+  input::placeholder,textarea::placeholder{color:#B3ABBE}
+  select{background-image:linear-gradient(45deg,transparent 50%,#8A8398 50%),linear-gradient(135deg,#8A8398 50%,transparent 50%);
+    background-position:calc(100% - 17px) 21px, calc(100% - 12px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  .hint{display:block;margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .saved{color:var(--mint);font-weight:700}
+
+  /* ---------- routine tiles ---------- */
+  .routines{display:grid;gap:8px}
+  .tile{display:flex;align-items:center;gap:11px;width:100%;min-height:var(--tap);padding:11px 13px;border-radius:15px;
+    border:1.5px solid #E7DDCA;background:#FFFDF7;text-align:left;transition:transform .1s ease,background .15s ease,border-color .15s ease}
+  .tile:active{transform:scale(.99)}
+  .tile .box{flex:0 0 auto;width:24px;height:24px;border-radius:8px;border:1.8px solid #CDBFA6;background:#fff;
+    display:grid;place-items:center;font-size:14px;color:#fff;font-weight:800;transition:all .15s ease}
+  .tile .emo{font-size:16px;line-height:1;flex:0 0 auto}
+  .tile .tx{flex:1 1 auto;min-width:0}
+  .tile .t{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .tile .d{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+  .tile[aria-pressed="true"]{border-color:#9FD9C6;background:var(--mint-soft)}
+  .tile[aria-pressed="true"] .box{border-color:var(--mint);background:var(--mint);color:#fff}
+  .tile[aria-pressed="true"] .t{color:#1F6E5B}
+  .tile.goal[aria-pressed="true"]{border-color:#C6B6F7;background:var(--lav-soft)}
+  .tile.goal[aria-pressed="true"] .box{border-color:var(--lav);background:var(--lav)}
+  .tile.goal[aria-pressed="true"] .t{color:#4C37A0}
+
+  details.task{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+  details.task summary{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+    list-style:none;cursor:pointer;min-height:34px}
+  details.task summary::-webkit-details-marker{display:none}
+  details.task summary .caret{font-size:10px;color:var(--muted);transition:transform .18s ease}
+  details.task[open] summary .caret{transform:rotate(180deg)}
+  details.task .body{padding-top:8px}
+
+  /* ---------- goal ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 10px}
+  .chip{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:1px solid transparent;
+    border-radius:999px;padding:7px 11px;white-space:nowrap}
+  .chip:active{background:#E8DCC2}
+
+  /* ---------- memo ---------- */
+  .memo-wrap{position:relative}
+  textarea{min-height:96px;resize:vertical;line-height:1.55;padding-bottom:26px}
+  .count{position:absolute;right:12px;bottom:9px;font-size:11px;font-weight:700;color:#B3ABBE;font-variant-numeric:tabular-nums}
+  .count.ok{color:var(--mint)}
+  .memo-hint{margin-top:9px}
+  .memo-hint summary{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--lav);
+    list-style:none;cursor:pointer;min-height:30px}
+  .memo-hint summary::-webkit-details-marker{display:none}
+  .memo-hint .ex{margin-top:4px;background:var(--lav-soft);border-radius:13px;padding:11px 13px;font-size:12.5px;
+    color:#4C37A0;line-height:1.6;word-break:keep-all}
+  .memo-hint .ex b{font-weight:800}
+
+  /* ---------- submit ---------- */
+  .submit-wrap{margin-top:15px}
+  .submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;
+    background:linear-gradient(168deg,#2E3A4F,#1C2432);color:#FFF8E6;font-size:16px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 5px 0 #121821, 0 14px 26px -16px rgba(28,36,50,.9), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .1s ease,box-shadow .1s ease}
+  .submit:active{transform:translateY(4px);box-shadow:0 1px 0 #121821, 0 6px 14px -10px rgba(28,36,50,.9)}
+  .submit[disabled]{background:#DCD4C5;color:#8E8578;box-shadow:0 4px 0 #C7BEAE;cursor:default}
+  .submit-note{margin-top:9px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .submit-note.warn{color:var(--rose);font-weight:700}
+
+  /* ---------- result ---------- */
+  .result{margin-top:13px;border-radius:20px;padding:18px 16px 15px;border:1.5px solid #BFE5D8;
+    background:linear-gradient(170deg,#F0FBF6,#E5F6EF);box-shadow:var(--shadow)}
+  .result .big{display:flex;align-items:center;gap:10px}
+  .result .badge{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(160deg,#FFE9A8,#F8CE6B);box-shadow:0 3px 0 #E7B84C}
+  .result h3{font-size:16px;font-weight:800;letter-spacing:-.03em;color:#1F6E5B;line-height:1.35}
+  .result .meta{font-size:12px;font-weight:700;color:#4E8B7A;margin-top:2px}
+  .result p.tip{margin-top:11px;font-size:12.5px;color:#3D6E60;line-height:1.6;word-break:keep-all}
+  .result .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .result .acts button{flex:1 1 auto;min-height:44px;border-radius:12px;font-size:13px;font-weight:800;
+    background:#fff;border:1px solid #BFE5D8;color:#2A6E5C}
+  .result .acts button.ghost{background:transparent;border-color:transparent;color:#4E8B7A;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- history ---------- */
+  .hist{margin-top:12px}
+  .hist-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;
+    padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .hist-toggle .caret{font-size:10px;color:var(--muted);transition:transform .18s ease}
+  .hist-toggle[aria-expanded="true"] .caret{transform:rotate(180deg)}
+  .hist-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .hist-list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:13px;padding:10px 12px;font-size:12.5px;color:var(--ink-2)}
+  .hist-list .d{flex:0 0 48px;font-weight:800;color:var(--ink);font-size:12px}
+  .hist-list .c{flex:1 1 auto;min-width:0;word-break:keep-all}
+  .hist-list .c b{font-weight:800;color:var(--ink)}
+  .hist-list .c small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.45}
+  .hist-list .s{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--mint)}
+  .hist-empty{font-size:12.5px;color:var(--muted);padding:12px 4px}
+
+  /* ---------- print + footer ---------- */
+  .print-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin-top:9px;
+    border-radius:14px;border:1px dashed var(--line-2);background:transparent;font-size:13px;font-weight:700;color:var(--ink-2)}
+  footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.85}
+  footer a{color:var(--gold);font-weight:700;text-decoration:none}
+
+  #printSheet{display:none}
+
+  @media (max-width:359px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .field-row{grid-template-columns:1fr 104px}
+    .tile .d{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{size:A4 portrait;margin:14mm 12mm}
+    body{background:#fff !important;color:#1B1B1B}
+    .wrap,.m21-scrim,#m21rec-chip,.m21-scrim{display:none !important}
+    #printSheet{display:block !important;font-size:11pt;color:#1B1B1B;
+      font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+    #printSheet .p-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+      border-bottom:2px solid #1B1B1B;padding-bottom:6px;margin-bottom:12px}
+    #printSheet .p-head h1{font-size:16pt;font-weight:800;letter-spacing:-.02em}
+    #printSheet .p-head .p-meta{font-size:10pt;text-align:right;line-height:1.5}
+    #printSheet table{width:100%;border-collapse:collapse}
+    #printSheet th,#printSheet td{border:1px solid #555;padding:7px 6px;vertical-align:top;font-size:9.5pt;line-height:1.45}
+    #printSheet th{background:#F0EDE6;font-weight:800;font-size:9pt}
+    #printSheet td.d{white-space:nowrap;font-weight:700;width:15%}
+    #printSheet td.c{width:24%;text-align:center}
+    #printSheet td.g{width:26%}
+    #printSheet td.m{width:35%}
+    #printSheet .marks{display:flex;gap:6px;justify-content:center;font-size:9pt}
+    #printSheet .marks span{white-space:nowrap}
+    #printSheet .p-foot{margin-top:9px;font-size:8.5pt;color:#444;line-height:1.6}
+    #printSheet .p-note{margin-top:10px;border:1px dashed #666;border-radius:4px;padding:7px 9px;font-size:9pt;line-height:1.55}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <header class="head">
+    <div class="mark" aria-hidden="true">21m</div>
+    <p class="eyebrow">오늘의 공부 계획표</p>
+    <h1>21math <span class="thin">이원수학</span></h1>
+    <p class="today-pill"><span class="dot" aria-hidden="true"></span><b id="todayLabel">오늘</b></p>
+  </header>
+
+  <section class="board" aria-labelledby="boardTitle">
+    <div class="board-top">
+      <h2 id="boardTitle">이번 주 도장판</h2>
+      <span class="streak" id="streak">연속 0일</span>
+    </div>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="num" aria-hidden="true">나</span><h2>누구의 계획표인가요?</h2></div>
+    <p class="sub">한 번 적으면 이 기기에 기억돼요. 다음부터는 그대로 나와요.</p>
+    <div class="field-row">
+      <label class="field"><span>이름</span>
+        <input type="text" id="name" maxlength="12" autocomplete="name" enterkeyhint="done" placeholder="예: 김하을">
+      </label>
+      <label class="field"><span>학년</span>
+        <select id="grade">
+          <option value="">선택</option>
+          <option>초4</option><option>초5</option><option>초6</option>
+          <option>중1</option><option>중2</option><option>중3</option>
+          <option>고1</option><option>고2</option><option>고3</option>
+        </select>
+      </label>
+    </div>
+    <span class="hint" id="nameHint">이름·학년은 이 기기에만 저장되고, 제출할 때 선생님 기록장으로 함께 보내요.</span>
+  </section>
+
+  <section class="card" aria-labelledby="routineTitle">
+    <div class="card-head"><span class="num" aria-hidden="true">1</span><h2 id="routineTitle">오늘의 기본 루틴</h2></div>
+    <p class="sub">학원에서 정한 세 가지예요. 한 것만 눌러 주세요.</p>
+    <div class="routines">
+      <button type="button" class="tile" data-id="concept" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span><span class="emo" aria-hidden="true">📘</span>
+        <span class="tx"><span class="t">오늘 배운 개념 복습</span><span class="d">수업 노트 5분 훑어보기</span></span>
+      </button>
+      <button type="button" class="tile" data-id="wrong" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span><span class="emo" aria-hidden="true">✏️</span>
+        <span class="tx"><span class="t">틀린 문제 다시 풀기</span><span class="d">오답은 풀이까지 다시 한 번</span></span>
+      </button>
+      <button type="button" class="tile" data-id="app" aria-pressed="false">
+        <span class="box" aria-hidden="true">✓</span><span class="emo" aria-hidden="true">📱</span>
+        <span class="tx"><span class="t">학습 앱 단원 연습</span><span class="d">보내 드린 링크로 10문제</span></span>
+      </button>
+    </div>
+    <details class="task">
+      <summary>학원 과제 메모 <span class="caret" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <input type="text" id="taskMemo" maxlength="60" placeholder="예: p.58 유형 3~7번">
+        <span class="hint">선생님이 짚어 준 과제가 있으면 적어 두세요. (선택)</span>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="goalTitle">
+    <div class="card-head"><span class="num" aria-hidden="true">2</span><h2 id="goalTitle">오늘 나의 목표 1줄</h2></div>
+    <p class="sub">오늘 꼭 끝낼 분량을 내 말로 직접 적어 보세요.</p>
+    <input type="text" id="goal" maxlength="60" placeholder="예: 쎈 수학 24~27쪽">
+    <div class="chips" id="chips">
+      <button type="button" class="chip" data-tpl="쎈 수학 __쪽">쎈 수학 __쪽</button>
+      <button type="button" class="chip" data-tpl="오답 노트 __문제">오답 노트 __문제</button>
+      <button type="button" class="chip" data-tpl="개념 노트 1장 정리">개념 노트 1장</button>
+    </div>
+    <button type="button" class="tile goal" data-id="goalDone" aria-pressed="false">
+      <span class="box" aria-hidden="true">✓</span><span class="emo" aria-hidden="true">🎯</span>
+      <span class="tx"><span class="t">목표한 분량 끝냈어요</span><span class="d">다 못 했으면 비워 두고 제출해도 돼요</span></span>
+    </button>
+  </section>
+
+  <section class="card" aria-labelledby="memoTitle">
+    <div class="card-head"><span class="num" aria-hidden="true">3</span><h2 id="memoTitle">선생님께 한 줄</h2><span class="req">필수</span></div>
+    <p class="sub">체크만 누르고 끝나지 않게, 딱 한 줄만 적어요.</p>
+    <p class="hint" style="margin:0 0 8px;color:var(--ink-2);font-weight:700;font-size:12.5px">오늘 가장 헷갈렸던 문제 1개, 또는 오늘 배운 개념을 내 말로 1줄</p>
+    <div class="memo-wrap">
+      <textarea id="memo" maxlength="300" placeholder="예: 3/4 + 1/2에서 통분해야 하는 건 알겠는데, 분모를 8로 맞추는 이유를 설명하라고 하면 막혀요."></textarea>
+      <span class="count" id="count">0 / 300</span>
+    </div>
+    <details class="memo-hint">
+      <summary>이렇게 쓰면 좋아요 <span aria-hidden="true">＋</span></summary>
+      <div class="ex">
+        <b>어디서 막혔는지</b>를 쓰면 선생님이 바로 짚어 줄 수 있어요.<br>
+        “<b>왜</b> 그런지 모르겠어요”도 좋은 한 줄이에요. 틀린 문제 번호만 적어도 괜찮아요.
+      </div>
+    </details>
+  </section>
+
+  <div class="result" id="result" hidden>
+    <div class="big">
+      <span class="badge" aria-hidden="true">★</span>
+      <div>
+        <h3 id="resultTitle">오늘 몫 끝!</h3>
+        <p class="meta" id="resultMeta">4개 중 4개 완료 · 도장 찍었어요</p>
+      </div>
+    </div>
+    <p class="tip" id="resultTip">선생님이 한 줄 메모를 읽고 다음 수업에서 짚어 드려요.</p>
+    <div class="acts">
+      <button type="button" id="editBtn">기록 고쳐서 다시 보내기</button>
+      <button type="button" class="ghost" id="resultHistBtn">이번 주 기록</button>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button type="button" class="submit" id="submitBtn">오늘 계획표 제출하기 <span aria-hidden="true">→</span></button>
+    <p class="submit-note" id="submitNote">제출하면 선생님 기록장에 오늘 날짜로 쌓여요.</p>
+  </div>
+
+  <div class="hist">
+    <button type="button" class="hist-toggle" id="histBtn" aria-expanded="false" aria-controls="histList">
+      이번 주 내 기록 보기 <span class="caret" aria-hidden="true">▾</span>
+    </button>
+    <ul class="hist-list" id="histList" hidden></ul>
+  </div>
+
+  <button type="button" class="print-btn" id="printBtn">이번 주 계획표 인쇄하기 <span aria-hidden="true">🖨</span></button>
+
+  <footer>
+    <a href="/study/">학습 링크 모아 보기</a> · <a href="/">학원 홈페이지</a><br>
+    21math 이원수학 · 부산 남구 용호동 · 051-612-8489
+  </footer>
+</div>
+
+<!-- 인쇄용 주간 계획표 -->
+<section id="printSheet" aria-hidden="true">
+  <div class="p-head">
+    <h1>21math 이원수학 · 주간 공부 계획표</h1>
+    <div class="p-meta" id="printMeta">학생 · 학년<br>기간</div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>요일</th><th>기본 루틴 (한 것에 ○)</th><th>오늘 목표</th><th>한 줄 메모 · 도장</th></tr>
+    </thead>
+    <tbody id="printBody"></tbody>
+  </table>
+  <p class="p-note">매일 저녁, 폰으로 <b>21math.github.io/plan</b>을 열어 오늘 계획표를 제출합니다. 빈 칸은 손으로 적어도 됩니다.</p>
+  <p class="p-foot">기본 루틴: 개념 복습 · 오답 다시 풀기 · 학습 앱 단원 연습 &nbsp;|&nbsp; 21math 이원수학 · 051-612-8489</p>
+</section>
+
+<script src="/assets/21math-record.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ================== 상수 ================== */
+  var KEY_GRADE = 'm21.student.grade';
+  var KEY_LOG   = 'm21.plan.log';       // { 'YYYY-MM-DD': {goal, memo, done:[], score, total, at, task} }
+  var KEY_DRAFT = 'm21.plan.draft';     // { date, name, grade, goal, memo, done:[], task }
+  var APP_NAME  = '공부 계획표';
+  var MIN_MEMO  = 8;
+  var DOW_KO    = ['일','월','화','수','목','금','토'];
+
+  var ITEMS = ['concept','wrong','app'];
+  var TOTAL = ITEMS.length + 1; // 기본 루틴 3 + 오늘 목표
+
+  function $(id){ return document.getElementById(id); }
+  function store(kind){ // localStorage helper
+    var s = null;
+    try { s = window[kind + 'Storage']; } catch(e) { s = null; }
+    return {
+      get: function(k){ try { return s ? s.getItem(k) : null; } catch(e){ return null; } },
+      set: function(k,v){ try { if(s) s.setItem(k,v); } catch(e){} },
+      del: function(k){ try { if(s) s.removeItem(k); } catch(e){} }
+    };
+  }
+  var LS = store('local');
+
+  function readJSON(k){
+    var raw = LS.get(k); if(!raw) return null;
+    try { return JSON.parse(raw); } catch(e){ return null; }
+  }
+  function writeJSON(k,v){ LS.set(k, JSON.stringify(v)); }
+  function trim(v){ return (v==null?'' : String(v)).replace(/\s+/g,' ').trim(); }
+
+  /* ================== 날짜 ================== */
+  function ymd(d){
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function mondayOf(base){
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    d.setDate(d.getDate() - ((d.getDay()+6)%7));
+    return d;
+  }
+  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()+n); return x; }
+  var TODAY = new Date();
+  var TODAY_KEY = ymd(TODAY);
+  var WEEK_START = mondayOf(TODAY);
+  var WEEK_KEYS = [];
+  for (var i=0;i<7;i++) WEEK_KEYS.push(ymd(addDays(WEEK_START, i)));
+
+  function fmtToday(d){
+    return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + DOW_KO[d.getDay()] + '요일';
+  }
+  function fmtShort(key){
+    var p = key.split('-');
+    return Number(p[1]) + '/' + Number(p[2]);
+  }
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var h = d.getHours(), m = String(d.getMinutes()).padStart(2,'0');
+    var ap = h < 12 ? '오전' : '오후';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return ap + ' ' + hh + ':' + m;
+  }
+
+  /* ================== 상태 ================== */
+  var log = readJSON(KEY_LOG) || {};
+  var done = {};           // { itemId: true }
+  ITEMS.forEach(function(id){ done[id] = false; });
+  var goalDone = false;
+  var submitting = false;
+
+  /* ================== 상단 ================== */
+  $('todayLabel').textContent = fmtToday(TODAY);
+
+  function renderWeek(animateLast){
+    var wrap = $('week');
+    wrap.innerHTML = '';
+    WEEK_KEYS.forEach(function(key, idx){
+      var d = addDays(WEEK_START, idx);
+      var cell = document.createElement('div');
+      cell.className = 'day';
+      if (key === TODAY_KEY) cell.className += ' today';
+      var entry = log[key];
+      if (entry) cell.className += ' on';
+      var dw = document.createElement('span');
+      dw.className = 'dw' + (d.getDay()===0?' sun':d.getDay()===6?' sat':'');
+      dw.textContent = DOW_KO[d.getDay()];
+      var st = document.createElement('span');
+      st.className = 'stamp';
+      st.textContent = '✓';
+      st.title = fmtShort(key) + (entry ? ' 제출 완료' : ' 아직');
+      if (entry) st.setAttribute('aria-label', fmtShort(key) + ' 제출 완료');
+      else st.setAttribute('aria-label', fmtShort(key) + ' 미제출');
+      cell.appendChild(dw); cell.appendChild(st);
+      wrap.appendChild(cell);
+    });
+  }
+
+  function renderStreak(){
+    var n = 0;
+    var cursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+    if (!log[ymd(cursor)]) cursor = addDays(cursor, -1); // 오늘 전이면 어제까지의 연속
+    while (log[ymd(cursor)]) { n++; cursor = addDays(cursor, -1); }
+    var el = $('streak');
+    if (n <= 0) { el.textContent = '오늘부터 시작!'; return; }
+    var todayIn = !!log[TODAY_KEY];
+    el.textContent = '연속 ' + n + '일' + (todayIn ? ' 🔥' : ' · 오늘도 찍기!');
+  }
+
+  /* ================== 저장 ================== */
+  function grade(){ return $('grade').value || ''; }
+  function name(){ return trim($('name').value); }
+
+  function saveWho(){
+    LS.set(KEY_GRADE, grade());
+    if (name()) {
+      if (window.MathRecord && MathRecord.setName) MathRecord.setName(name());
+      else LS.set('m21.student.name', name());
+    }
+  }
+
+  function saveDraft(){
+    writeJSON(KEY_DRAFT, {
+      date: TODAY_KEY, name: name(), grade: grade(),
+      goal: trim($('goal').value), memo: $('memo').value,
+      task: trim($('taskMemo').value),
+      done: Object.keys(done).filter(function(k){ return done[k]; }).concat(goalDone ? ['goalDone'] : [])
+    });
+  }
+
+  /* ================== 입력 복원 ================== */
+  function restore(){
+    // 이름: 공용 기록 스크립트와 같은 키(m21.student.name)를 쓴다
+    var nm = (window.MathRecord && MathRecord.name && MathRecord.name()) || LS.get('m21.student.name') || '';
+    var gr = LS.get(KEY_GRADE) || '';
+    var draft = readJSON(KEY_DRAFT);
+    var entry = log[TODAY_KEY];
+
+    $('name').value = nm || (draft && draft.date === TODAY_KEY ? draft.name : '') || '';
+    $('grade').value = gr || (draft && draft.date === TODAY_KEY ? draft.grade : '') || '';
+    if (!$('grade').value) $('grade').value = '';
+
+    if (entry) {
+      $('goal').value = entry.goal || '';
+      $('memo').value = entry.memo || '';
+      $('taskMemo').value = entry.task || '';
+      (entry.done || []).forEach(function(id){
+        if (id === 'goalDone') goalDone = true; else if (done.hasOwnProperty(id)) done[id] = true;
+      });
+      showResult(entry, true);
+    } else if (draft && draft.date === TODAY_KEY) {
+      $('goal').value = draft.goal || '';
+      $('memo').value = draft.memo || '';
+      $('taskMemo').value = draft.task || '';
+      (draft.done || []).forEach(function(id){
+        if (id === 'goalDone') goalDone = true; else if (done.hasOwnProperty(id)) done[id] = true;
+      });
+    }
+    syncTiles();
+    updateCount();
+  }
+
+  /* ================== 타일 ================== */
+  function syncTiles(){
+    document.querySelectorAll('.tile[data-id]').forEach(function(btn){
+      var id = btn.getAttribute('data-id');
+      var on = id === 'goalDone' ? goalDone : !!done[id];
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function toggle(id){
+    if (id === 'goalDone') goalDone = !goalDone;
+    else if (done.hasOwnProperty(id)) done[id] = !done[id];
+    syncTiles();
+    saveDraft();
+    updateSubmitState();
+  }
+
+  function score(){
+    var n = ITEMS.reduce(function(a,id){ return a + (done[id] ? 1 : 0); }, 0);
+    return n + (goalDone ? 1 : 0);
+  }
+
+  /* ================== 메모 카운트 ================== */
+  function updateCount(){
+    var v = $('memo').value;
+    var c = $('count');
+    c.textContent = v.length + ' / 300';
+    c.className = 'count' + (trim(v).length >= MIN_MEMO ? ' ok' : '');
+  }
+
+  function updateSubmitState(){
+    var note = $('submitNote');
+    var g = trim($('goal').value);
+    var m = trim($('memo').value);
+    if (!g) {
+      note.className = 'submit-note';
+      note.textContent = '오늘 목표를 한 줄 적으면 제출할 수 있어요.';
+      return;
+    }
+    if (m.length < MIN_MEMO) {
+      note.className = 'submit-note';
+      note.textContent = '한 줄 메모를 ' + MIN_MEMO + '자 이상 적으면 제출할 수 있어요. (' + m.length + '자)';
+      return;
+    }
+    note.className = 'submit-note';
+    note.textContent = '제출하면 선생님 기록장에 오늘 날짜로 쌓여요.';
+  }
+
+  /* ================== 제출 ================== */
+  function showResult(entry, isRepeat){
+    $('result').hidden = false;
+    $('resultTitle').textContent = isRepeat ? '오늘 이미 제출했어요' : '오늘 몫 끝!';
+    $('resultMeta').textContent = entry.total + '개 중 ' + entry.score + '개 완료 · ' + fmtTime(entry.at) + ' 제출 · 도장 찍었어요';
+    $('resultTip').textContent = isRepeat
+      ? '고칠 내용이 있으면 아래에서 고쳐서 다시 보내 주세요. 선생님 기록장에는 마지막 기록이 남아요.'
+      : '선생님이 한 줄 메모를 읽고 다음 수업에서 짚어 드려요.';
+    $('result').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function submit(){
+    if (submitting) return;
+    var g = trim($('goal').value);
+    var m = trim($('memo').value);
+    var nm = name();
+
+    if (!nm) { $('name').focus(); $('nameHint').textContent = '이름을 먼저 적어 주세요.'; $('nameHint').className = 'hint warn'; $('nameHint').style.color = 'var(--rose)'; $('nameHint').style.fontWeight = '700'; return; }
+    if (!g) { $('goal').focus(); updateSubmitState(); return; }
+    if (m.length < MIN_MEMO) { $('memo').focus(); updateSubmitState(); return; }
+    if (!grade()) { $('grade').focus(); return; }
+
+    submitting = true;
+    var s = score();
+    var entry = {
+      goal: g, memo: m, task: trim($('taskMemo').value),
+      score: s, total: TOTAL, at: new Date().toISOString(),
+      done: Object.keys(done).filter(function(k){ return done[k]; }).concat(goalDone ? ['goalDone'] : [])
+    };
+
+    saveWho();
+
+    if (window.MathRecord && MathRecord.submit) {
+      MathRecord.submit({
+        grade: grade(),
+        student: nm,
+        app: APP_NAME,
+        unit: g,          // 단원/모드 칸 = 오늘 목표 1줄
+        score: s,         // 완료한 항목 수
+        total: TOTAL,     // 전체 항목 수
+        wrong: m          // 오답내역 칸 = 선생님께 한 줄 메모
+      });
+    }
+
+    log[TODAY_KEY] = entry;
+    writeJSON(KEY_LOG, log);
+    LS.del(KEY_DRAFT);
+
+    renderWeek(true);
+    renderStreak();
+    renderHistory();
+    showResult(entry, false);
+
+    submitting = false;
+    updateSubmitState();
+  }
+
+  /* ================== 기록 ================== */
+  function renderHistory(){
+    var list = $('histList');
+    list.innerHTML = '';
+    var any = false;
+    for (var i = WEEK_KEYS.length - 1; i >= 0; i--) {
+      var key = WEEK_KEYS[i];
+      var e = log[key];
+      if (!e) continue;
+      any = true;
+      var d = new Date(key + 'T12:00:00');
+      var li = document.createElement('li');
+      var dd = document.createElement('span'); dd.className = 'd'; dd.textContent = fmtShort(key) + ' (' + DOW_KO[d.getDay()] + ')';
+      var cc = document.createElement('span'); cc.className = 'c';
+      var gb = document.createElement('b'); gb.textContent = e.goal || '목표 없음';
+      cc.appendChild(gb);
+      if (e.memo) { var sm = document.createElement('small'); sm.textContent = e.memo; cc.appendChild(sm); }
+      var ss = document.createElement('span'); ss.className = 's'; ss.textContent = e.score + '/' + (e.total||TOTAL);
+      li.appendChild(dd); li.appendChild(cc); li.appendChild(ss);
+      list.appendChild(li);
+    }
+    if (!any) {
+      var li2 = document.createElement('li');
+      li2.className = 'hist-empty';
+      li2.textContent = '이번 주 기록이 아직 없어요. 오늘 한 번 제출해 볼까요?';
+      list.appendChild(li2);
+    }
+  }
+
+  /* ================== 인쇄용 ================== */
+  function renderPrint(){
+    var nm = name() || '이름';
+    var gr = grade() || '학년';
+    $('printMeta').innerHTML = nm + ' · ' + gr + '<br>' +
+      (WEEK_START.getMonth()+1) + '월 ' + WEEK_START.getDate() + '일 ~ ' +
+      (addDays(WEEK_START,6).getMonth()+1) + '월 ' + addDays(WEEK_START,6).getDate() + '일';
+
+    var body = $('printBody');
+    body.innerHTML = '';
+    WEEK_KEYS.forEach(function(key, idx){
+      var d = addDays(WEEK_START, idx);
+      var e = log[key] || (key === TODAY_KEY ? {
+        goal: trim($('goal').value), memo: trim($('memo').value),
+        score: score(), total: TOTAL,
+        done: Object.keys(done).filter(function(k){ return done[k]; }).concat(goalDone ? ['goalDone'] : [])
+      } : null);
+
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.className = 'd';
+      td1.textContent = DOW_KO[d.getDay()] + ' ' + (d.getMonth()+1) + '/' + d.getDate();
+      tr.appendChild(td1);
+
+      var td2 = document.createElement('td'); td2.className = 'c';
+      if (e && e.done && e.done.length) {
+        var marks = document.createElement('div'); marks.className = 'marks';
+        [['concept','개념'],['wrong','오답'],['app','앱']].forEach(function(pair){
+          var sp = document.createElement('span');
+          sp.textContent = (e.done.indexOf(pair[0]) >= 0 ? '● ' : '○ ') + pair[1];
+          marks.appendChild(sp);
+        });
+        td2.appendChild(marks);
+      } else {
+        td2.innerHTML = '<div class="marks"><span>○ 개념</span><span>○ 오답</span><span>○ 앱</span></div>';
+      }
+      tr.appendChild(td2);
+
+      var td3 = document.createElement('td'); td3.className = 'g';
+      td3.textContent = e && e.goal ? e.goal : '';
+      tr.appendChild(td3);
+
+      var td4 = document.createElement('td'); td4.className = 'm';
+      td4.textContent = e && e.memo ? e.memo : '';
+      if (e) { var st = document.createElement('div'); st.style.marginTop='4px'; st.style.fontWeight='800';
+        st.textContent = '도장 ' + (e.done && e.done.indexOf('goalDone')>=0 ? '★' : '☆'); td4.appendChild(st); }
+      tr.appendChild(td4);
+
+      body.appendChild(tr);
+    });
+  }
+
+  /* ================== 이벤트 ================== */
+  document.querySelectorAll('.tile[data-id]').forEach(function(btn){
+    btn.addEventListener('click', function(){ toggle(btn.getAttribute('data-id')); });
+  });
+
+  $('chips').addEventListener('click', function(ev){
+    var chip = ev.target.closest('.chip');
+    if (!chip) return;
+    var tpl = chip.getAttribute('data-tpl');
+    var input = $('goal');
+    input.value = tpl;
+    input.focus();
+    var pos = tpl.indexOf('__');
+    if (pos >= 0) { try { input.setSelectionRange(pos, pos+2); } catch(e){} }
+    saveDraft(); updateSubmitState();
+  });
+
+  $('name').addEventListener('change', function(){
+    saveWho(); saveDraft();
+    $('nameHint').textContent = name() ? '이름은 이 기기에 기억돼요. 선생님 기록장에 이 이름으로 쌓입니다.' : '이름·학년은 이 기기에만 저장되고, 제출할 때 선생님 기록장으로 함께 보내요.';
+    $('nameHint').style.color = ''; $('nameHint').style.fontWeight = '';
+  });
+  $('grade').addEventListener('change', function(){ saveWho(); saveDraft(); });
+  $('goal').addEventListener('input', function(){ saveDraft(); updateSubmitState(); });
+  $('taskMemo').addEventListener('input', saveDraft);
+  $('memo').addEventListener('input', function(){ saveDraft(); updateCount(); updateSubmitState(); });
+
+  $('submitBtn').addEventListener('click', submit);
+
+  $('editBtn').addEventListener('click', function(){
+    $('result').hidden = true;
+    $('goal').focus();
+    window.scrollTo({top: 0, behavior:'smooth'});
+  });
+
+  $('histBtn').addEventListener('click', function(){
+    var open = $('histBtn').getAttribute('aria-expanded') === 'true';
+    $('histBtn').setAttribute('aria-expanded', open ? 'false' : 'true');
+    $('histList').hidden = open;
+    if (!open) renderHistory();
+  });
+  $('resultHistBtn').addEventListener('click', function(){
+    $('histBtn').setAttribute('aria-expanded','true');
+    $('histList').hidden = false;
+    renderHistory();
+    $('histBtn').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  $('printBtn').addEventListener('click', function(){
+    renderPrint();
+    setTimeout(function(){ window.print(); }, 60);
+  });
+
+  /* ================== 시작 ================== */
+  restore();
+  renderWeek();
+  renderStreak();
+  updateSubmitState();
+})();
+</script>
+</body>
+</html>
