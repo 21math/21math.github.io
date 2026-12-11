@@ -39,8 +39,8 @@
 .form-status.error .form-fallback a{color:#8a2828}
 
 /* ---------- 390px에서 연락처·폼이 뭉개지지 않게 ---------- */
-.contact-note .map-button{text-decoration:none;color:#FFF9E9}
-.contact-note .map-button.sub{color:#3A4856}
+.contact-note .map-button{text-decoration:none}
+.contact-note .map-button:not(.sub){color:#FFF9E9}
 .contact-note dd a{white-space:nowrap}
 @media(max-width:540px){
   /* 기본 모바일 규칙은 연락처 표를 2단으로 두는데, 이 폭에서는 전화번호가 잘려 1단으로 둔다. */
