@@ -596,6 +596,15 @@
   }
 
   /* ================== 제출 ================== */
+  function setSubmitLabel(txt){
+    var b = $('submitBtn');
+    b.textContent = txt + ' ';
+    var sp = document.createElement('span');
+    sp.setAttribute('aria-hidden','true');
+    sp.textContent = '→';
+    b.appendChild(sp);
+  }
+
   function showResult(entry, isRepeat){
     $('result').hidden = false;
     $('resultTitle').textContent = isRepeat ? '오늘 이미 제출했어요' : '오늘 몫 끝!';
@@ -603,6 +612,7 @@
     $('resultTip').textContent = isRepeat
       ? '고칠 내용이 있으면 아래에서 고쳐서 다시 보내 주세요. 선생님 기록장에는 마지막 기록이 남아요.'
       : '선생님이 한 줄 메모를 읽고 다음 수업에서 짚어 드려요.';
+    setSubmitLabel(isRepeat ? '오늘 기록 다시 보내기' : '오늘 계획표 다시 보내기');
     $('result').scrollIntoView({behavior:'smooth', block:'center'});
   }
 
