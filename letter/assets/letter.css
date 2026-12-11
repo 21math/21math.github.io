@@ -156,12 +156,12 @@ small{font-size:12.5px;}
 }
 .cover h1{
   margin:10px 0 0;
-  font-size:30px;line-height:1.34;letter-spacing:-0.045em;font-weight:800;
+  font-size:27px;line-height:1.38;letter-spacing:-0.045em;font-weight:800;
   word-break:keep-all;
 }
 .cover h1 em{
   font-style:normal;
-  background:linear-gradient(transparent 62%, var(--theme-soft) 62%);
+  background:linear-gradient(transparent 66%, var(--theme-soft) 66%);
   padding:0 2px;
 }
 .cover .sub{
@@ -299,8 +299,8 @@ small{font-size:12.5px;}
   padding:13px 15px;box-shadow:var(--shadow-soft);
 }
 .change .fig{
-  flex:0 0 auto;min-width:56px;text-align:center;
-  font-family: var(--serif);font-size:17px;font-weight:700;color:var(--theme-ink);
+  flex:0 0 54px;text-align:center;white-space:nowrap;
+  font-family: var(--serif);font-size:15.5px;font-weight:700;color:var(--theme-ink);
   letter-spacing:-0.02em;font-variant-numeric:tabular-nums;
 }
 .change .txt{flex:1 1 auto;font-size:13.4px;color:var(--ink-2);line-height:1.62;}
