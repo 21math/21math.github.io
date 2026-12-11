@@ -342,7 +342,7 @@
 
   <div class="submit-wrap">
     <button type="button" class="submit" id="submitBtn">오늘 계획표 제출하기 <span aria-hidden="true">→</span></button>
-    <p class="submit-note" id="submitNote">제출하면 선생님 기록장에 오늘 날짜로 쌓여요.</p>
+    <p class="submit-note" id="submitNote" role="status" aria-live="polite">제출하면 선생님 기록장에 오늘 날짜로 쌓여요.</p>
   </div>
 
   <div class="hist">
@@ -573,20 +573,26 @@
 
   function updateSubmitState(){
     var note = $('submitNote');
+    var nm = name(), gr = grade();
     var g = trim($('goal').value);
     var m = trim($('memo').value);
-    if (!g) {
-      note.className = 'submit-note';
-      note.textContent = '오늘 목표를 한 줄 적으면 제출할 수 있어요.';
-      return;
-    }
+    note.className = 'submit-note';
+    if (!nm) { note.textContent = '이름을 적으면 제출할 수 있어요.'; return; }
+    if (!gr) { note.textContent = '학년을 고르면 제출할 수 있어요.'; return; }
+    if (!g) { note.textContent = '오늘 목표를 한 줄 적으면 제출할 수 있어요.'; return; }
     if (m.length < MIN_MEMO) {
-      note.className = 'submit-note';
       note.textContent = '한 줄 메모를 ' + MIN_MEMO + '자 이상 적으면 제출할 수 있어요. (' + m.length + '자)';
       return;
     }
-    note.className = 'submit-note';
     note.textContent = '제출하면 선생님 기록장에 오늘 날짜로 쌓여요.';
+  }
+
+  function blockNote(msg, focusEl){
+    var note = $('submitNote');
+    note.className = 'submit-note warn';
+    note.textContent = msg;
+    if (focusEl) { try { focusEl.focus(); } catch(e){} }
+    note.scrollIntoView({behavior:'smooth', block:'center'});
   }
 
   /* ================== 제출 ================== */
@@ -606,10 +612,10 @@
     var m = trim($('memo').value);
     var nm = name();
 
-    if (!nm) { $('name').focus(); $('nameHint').textContent = '이름을 먼저 적어 주세요.'; $('nameHint').className = 'hint warn'; $('nameHint').style.color = 'var(--rose)'; $('nameHint').style.fontWeight = '700'; return; }
-    if (!g) { $('goal').focus(); updateSubmitState(); return; }
-    if (m.length < MIN_MEMO) { $('memo').focus(); updateSubmitState(); return; }
-    if (!grade()) { $('grade').focus(); return; }
+    if (!nm) { blockNote('이름을 먼저 적어 주세요.', $('name')); return; }
+    if (!grade()) { blockNote('학년을 골라 주세요.', $('grade')); return; }
+    if (!g) { blockNote('오늘 목표를 한 줄 적어 주세요.', $('goal')); return; }
+    if (m.length < MIN_MEMO) { blockNote('한 줄 메모를 ' + MIN_MEMO + '자 이상 적어 주세요. (' + m.length + '자)', $('memo')); return; }
 
     submitting = true;
     var s = score();
@@ -744,11 +750,11 @@
   });
 
   $('name').addEventListener('change', function(){
-    saveWho(); saveDraft();
+    saveWho(); saveDraft(); updateSubmitState();
     $('nameHint').textContent = name() ? '이름은 이 기기에 기억돼요. 선생님 기록장에 이 이름으로 쌓입니다.' : '이름·학년은 이 기기에만 저장되고, 제출할 때 선생님 기록장으로 함께 보내요.';
     $('nameHint').style.color = ''; $('nameHint').style.fontWeight = '';
   });
-  $('grade').addEventListener('change', function(){ saveWho(); saveDraft(); });
+  $('grade').addEventListener('change', function(){ saveWho(); saveDraft(); updateSubmitState(); });
   $('goal').addEventListener('input', function(){ saveDraft(); updateSubmitState(); });
   $('taskMemo').addEventListener('input', saveDraft);
   $('memo').addEventListener('input', function(){ saveDraft(); updateCount(); updateSubmitState(); });
