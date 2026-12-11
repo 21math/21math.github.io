@@ -37,3 +37,20 @@
 .form-fallback{font-size:11px;line-height:1.9;margin-top:8px;color:#3A4856}
 .form-fallback a{color:#8A6108;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .form-status.error .form-fallback a{color:#8a2828}
+
+/* ---------- 390px에서 연락처·폼이 뭉개지지 않게 ---------- */
+.contact-note .map-button{text-decoration:none;color:#FFF9E9}
+.contact-note .map-button.sub{color:#3A4856}
+.contact-note dd a{white-space:nowrap}
+@media(max-width:760px){
+  .contact-note{max-width:none}
+  .contact-note dl>div{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:baseline}
+  .contact-note dt{width:auto}
+  .map-actions{gap:8px}
+}
+@media(max-width:540px){
+  .form-row{grid-template-columns:1fr;gap:0}
+  .form-panel{padding:20px 16px}
+  .field input,.field select,.field textarea{font-size:15px}
+  .demo-banner{padding:13px}
+}
