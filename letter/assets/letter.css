@@ -336,7 +336,7 @@ small{font-size:12.5px;}
   margin-bottom:10px;
 }
 .tip h3{font-size:16px;font-weight:800;letter-spacing:-0.03em;line-height:1.5;color:#FFF9E9;}
-.tip p{margin-top:8px;font-size:13.4px;line-height:1.8;color:rgba(247,241,225,.82);}
+.tip p{margin-top:8px;font-size:13.4px;line-height:1.8;color:rgba(247,241,225,.88);}
 .tip p b{color:#FFF9E9;font-weight:800;}
 .tip .big{
   display:block;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);
@@ -364,7 +364,7 @@ small{font-size:12.5px;}
 .mom p{margin-top:10px;font-size:14px;color:#22463C;line-height:1.85;}
 .mom p:first-of-type{margin-top:12px;}
 .mom .q{
-  margin-top:14px;padding:11px 13px;background:rgba(255,255,255,.6);border-radius:10px;
+  margin:14px 0 0;padding:11px 13px;background:rgba(255,255,255,.6);border-radius:10px;
   font-size:13.2px;color:#0B5340;font-weight:700;line-height:1.7;
 }
 
@@ -431,6 +431,93 @@ small{font-size:12.5px;}
   font-size:11.8px;color:var(--muted);line-height:1.6;
 }
 
+/* ---- 11-b. 바로가기 칩 -------------------------------------------------- */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.chips a{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:800;letter-spacing:-0.02em;
+  color:var(--ink-2);background:var(--sheet);border:1px solid var(--line);
+  border-radius:999px;padding:6px 11px;box-shadow:var(--shadow-soft);
+}
+.chips a .no{
+  font-family:var(--serif);font-style:italic;font-size:12.5px;
+  color:var(--theme);font-variant-numeric:tabular-nums;
+}
+
+/* ---- 11-c. 접이식 카드(details) ----------------------------------------- */
+.fold{
+  margin-top:16px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);overflow:hidden;
+}
+.fold > summary{
+  list-style:none;cursor:pointer;position:relative;
+  display:grid;gap:3px;padding:15px 44px 14px 17px;
+  -webkit-tap-highlight-color:transparent;
+}
+.fold > summary::-webkit-details-marker{display:none;}
+.fold > summary::marker{content:"";}
+.fold > summary::after{
+  content:"";position:absolute;right:18px;top:50%;
+  width:8px;height:8px;margin-top:-6px;
+  border-right:2px solid var(--theme);border-bottom:2px solid var(--theme);
+  transform:rotate(45deg);transition:transform .18s ease, margin-top .18s ease;
+}
+.fold[open] > summary::after{transform:rotate(225deg);margin-top:-2px;}
+.fold > summary:focus-visible{outline:2px solid var(--theme);outline-offset:-2px;border-radius:var(--radius);}
+.fold .f-lbl{
+  font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--theme-ink);
+}
+.fold .f-tt{
+  font-size:16px;font-weight:800;letter-spacing:-0.03em;line-height:1.45;color:var(--ink);
+}
+.fold .f-sub{font-size:12.5px;font-weight:600;color:var(--ink-3);line-height:1.55;}
+.fold .f-body{
+  padding:14px 17px 16px;border-top:1px dashed var(--line);
+}
+.fold .f-body p{font-size:14px;color:var(--ink-2);line-height:1.82;}
+.fold .f-body p + p{margin-top:8px;}
+.fold .f-body .tip{margin-top:14px;}
+.fold .f-body .qa{margin-top:0;}
+.fold .f-body .check{margin-top:0;box-shadow:none;border:0;background:transparent;padding:0;}
+.fold .f-body .check .hd{padding:0 0 2px;}
+.fold .f-body .bub p{font-size:14px;}
+
+/* 엄마 이야기(민트) 변형 */
+.fold.mint{
+  background:var(--mint-soft);border-color:rgba(13,110,82,.18);border-left:4px solid var(--mint);
+}
+.fold.mint .f-lbl{color:var(--mint);}
+.fold.mint .f-tt{color:#0B5340;}
+.fold.mint .f-sub{color:#3C6255;}
+.fold.mint > summary::after{border-color:var(--mint);}
+.fold.mint .f-body{border-top-color:rgba(13,110,82,.22);}
+.fold.mint .f-body p{color:#22463C;}
+.fold.mint .f-body .q{
+  margin:10px 0 0;padding:11px 13px;background:rgba(255,255,255,.66);border-radius:10px;
+  font-size:13.2px;color:#0B5340;font-weight:700;line-height:1.7;
+}
+.fold.mint .f-body .q + p{margin-top:12px;}
+
+/* ---- 11-d. 이유 목록 / 소제목 ------------------------------------------- */
+.mini-h{
+  margin-top:24px;font-size:16.5px;font-weight:800;
+  letter-spacing:-0.03em;line-height:1.5;
+}
+.mini-h span{color:var(--gold-ink);}
+.reasons{counter-reset:r;display:grid;gap:8px;margin-top:12px;}
+.reasons li{
+  counter-increment:r;position:relative;padding-left:27px;
+  font-size:13.6px;color:var(--ink-2);line-height:1.66;
+}
+.reasons li::before{
+  content:counter(r);position:absolute;left:0;top:1px;
+  width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold-ink);font-size:10.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.reasons li b{color:var(--ink);font-weight:800;margin-right:4px;}
+
 /* ---- 12. 인용 / 마무리 -------------------------------------------------- */
 .pull{
   margin:26px 0 0;padding:18px 20px;
@@ -476,7 +563,7 @@ small{font-size:12.5px;}
 /* ---- 14. 이전/다음 호 --------------------------------------------------- */
 .pager{display:grid;gap:10px;margin-top:34px;}
 @media (min-width:520px){ .pager{grid-template-columns:1fr 1fr;} }
-.pager a,.pager span{
+.pager a,.pager > span{
   display:block;padding:14px 16px;border-radius:14px;
   background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow-soft);
 }
@@ -655,6 +742,14 @@ small{font-size:12.5px;}
   .cta .rows div{border-top-color:#ccc;color:#16202E !important;}
   .btns{display:none !important;}
   .lead,.body p,.card ul li,.check label{font-size:10.5pt;color:#222;}
+  /* 접이식 카드는 인쇄할 때 모두 펼쳐서 나옵니다 */
+  .fold{break-inside:auto;}
+  details > summary{list-style:none;break-after:avoid;}
+  details > summary::-webkit-details-marker{display:none;}
+  details::details-content{content-visibility:visible !important;display:block !important;}
+  details > summary::after{display:none !important;}
+  .fold.mint{background:var(--mint-soft) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .chips{display:none !important;}
   a{color:#16202E !important;text-decoration:none;}
   .foot{border-top:1px solid #999;break-inside:avoid;}
   .foot .links{display:none;}
