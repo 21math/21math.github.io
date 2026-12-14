@@ -751,6 +751,11 @@ small{font-size:12.5px;}
   .fold.mint{background:var(--mint-soft) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .chips{display:none !important;}
   a{color:#16202E !important;text-decoration:none;}
-  .foot{border-top:1px solid #999;break-inside:avoid;}
+  .foot{border-top:1px solid #999;break-inside:avoid;margin-top:6mm;padding-top:3mm;display:block;font-size:9.5pt;line-height:1.6;}
+  .foot div,.foot .fine{display:inline;}
+  .foot br{display:none;}
+  .foot b::after{content:" · ";}
+  .foot .fine::before{content:" · ";}
   .foot .links{display:none;}
+  .cta{padding:14pt 14pt 12pt;}
 }
