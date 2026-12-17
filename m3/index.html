@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2ECDE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070C13" media="(prefers-color-scheme: dark)">
-<title>21math 중3-1 제곱근 개념 강의</title>
+<title>21math 중3-1 개념 강의</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
@@ -434,6 +434,34 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
+/* ---------- unit tabs ---------- */
+.utabs{display:flex;gap:7px;padding:14px 12px 2px}
+.utab{flex:1 1 0;min-width:0;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:9px 11px 10px;border-radius:12px;border:1px solid var(--line);background:var(--sheet-3);text-align:left;
+  transition:border-color .16s,background .16s,box-shadow .16s}
+.utab .ut-no{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.utab .ut-name{font-family:'Jua',sans-serif;font-weight:400;font-size:12.5px;line-height:1.35;color:var(--ink-2);word-break:keep-all}
+.utab .ut-p{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;color:var(--muted);letter-spacing:.02em}
+.utab.on{border-color:var(--accent);background:var(--accent-bg);box-shadow:inset 0 -2px 0 var(--accent)}
+.utab.on .ut-no{color:var(--accent)}
+.utab.on .ut-name{color:var(--ink)}
+.hero h1{word-break:keep-all}
+.hero h1 .hl{white-space:nowrap}
+.hero-formula .fx.sm{font-size:clamp(17px,4.8vw,22px);letter-spacing:0}
+/* ---------- socratic ask ---------- */
+details.ask{margin:0 0 10px;border-radius:10px;border:1.4px solid rgba(159,202,243,.4);background:rgba(159,202,243,.07);
+  font-size:12.4px;line-height:1.72;color:var(--chalk-2)}
+details.ask summary{cursor:pointer;list-style:none;padding:10px 24px 10px 30px;position:relative;word-break:keep-all}
+details.ask summary::-webkit-details-marker{display:none}
+details.ask summary::before{content:'?';position:absolute;left:10px;top:9px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:12px;color:var(--sky)}
+details.ask summary::after{content:'+';position:absolute;right:10px;top:7px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--sky);opacity:.85}
+details.ask[open] summary::after{content:'\2212'}
+details.ask summary b{color:var(--chalk)}
+details.ask .ask-a{margin:2px 11px 11px 29px;padding-top:8px;border-top:1px dashed rgba(159,202,243,.3);color:var(--chalk-2)}
+details.ask .ask-a b{color:var(--mint)}
+@media (min-Width:820px){
+  .utabs{padding:18px 18px 2px}
+}
 </style>
 </head>
 <body>
@@ -441,31 +469,33 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
   <header class="topbar">
     <button class="brand" id="brandBtn" type="button" aria-label="강의 목록으로">
       <span class="mark" aria-hidden="true">21</span>
-      <span class="txt"><b>21math 이원수학</b><i>중3-1 제곱근 개념 강의</i></span>
+      <span class="txt"><b>21math 이원수학</b><i>중3-1 개념 강의</i></span>
     </button>
     <span class="spacer"></span>
     <div class="prog">
       <div class="prog-txt"><b id="progNum">0/5</b>강 완료</div>
-      <div class="prog-bar" id="progBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="prog-bar" id="progBar" aria-hidden="true"></div>
     </div>
   </header>
 
   <main class="screen" id="home">
     <section class="board hero" aria-labelledby="heroTitle">
       <div class="hero-in">
-        <p class="eyebrow">중3 · 1학기 · 1단원</p>
+        <p class="eyebrow" id="heroEyebrow">중3 · 1학기 · 1단원</p>
         <h1 id="heroTitle">제곱근과 <span class="hl">실수</span></h1>
-        <p class="hero-sub">리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 스스로 눌러 보는 개념 강의</p>
+        <p class="hero-sub" id="heroSub">리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 스스로 눌러 보는 개념 강의</p>
         <p class="hero-note">핵심 개념 → 대표 예제 → 확인 퀴즈 순서로 한 강씩</p>
       </div>
-      <div class="hero-formula" aria-hidden="true">
+      <div class="hero-formula" id="heroFormula" aria-hidden="true">
         <span class="fx">√<span class="vin">a²</span> = |a|</span>
         <svg class="scrawl" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 40 2, 90 11, 130 4 S 176 2, 198 7"/></svg>
       </div>
     </section>
 
+    <div class="utabs" id="unitTabs" role="tablist" aria-label="단원 선택"></div>
+
     <div class="list-head">
-      <h2>강의 목록</h2>
+      <h2 id="listTitle">1단원 강의 목록</h2>
       <span class="list-meta" id="listMeta">5강 중 0강 완료</span>
     </div>
     <ol class="lec-grid" id="lecGrid"></ol>
@@ -478,7 +508,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
 
   <main class="screen" id="lecture" hidden></main>
 
-  <footer class="foot">21math 이원수학 · 중3-1 제곱근 개념 강의</footer>
+  <footer class="foot">21math 이원수학 · 중3-1 개념 강의</footer>
 </div>
 
 <script src="/assets/21math-record.js"></script>
@@ -491,7 +521,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
 
   var LECTURES = [
     {
-      id:1, title:'제곱근의 뜻과 표현', short:'"9의 제곱근"과 "제곱근 9"는 다릅니다', tag:'제곱근의 정의',
+      id:1, unit:1, no:1, title:'제곱근의 뜻과 표현', short:'"9의 제곱근"과 "제곱근 9"는 다릅니다', tag:'제곱근의 정의',
       intro:'넓이에서 출발해 √ 기호가 왜 생겼는지, 제곱근이 몇 개인지 정리합니다.',
       concepts:[
         { k:'WHY', t:'√2라는 기호는 왜 만들었을까?', h:
@@ -558,7 +588,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       ]
     },
     {
-      id:2, title:'제곱근의 성질과 ' + '√(a²) = |a|', short:'근호 밖으로 나올 때 부호를 조심!', tag:'제곱근의 성질',
+      id:2, unit:1, no:2, title:'제곱근의 성질과 ' + '√(a²) = |a|', short:'근호 밖으로 나올 때 부호를 조심!', tag:'제곱근의 성질',
       intro:'제곱근의 성질을 익히고, 학생들이 가장 많이 틀리는 √(a²) 부호 판별을 잡습니다.',
       concepts:[
         { k:'WHY', t:'√((-5)²)은 왜 -5가 아닐까?', h:
@@ -627,7 +657,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       ]
     },
     {
-      id:3, title:'제곱근의 대소 비교와 무리수·실수', short:'√2를 수직선에 정확히 올려 보기', tag:'무리수와 실수',
+      id:3, unit:1, no:3, title:'제곱근의 대소 비교와 무리수·실수', short:'√2를 수직선에 정확히 올려 보기', tag:'무리수와 실수',
       intro:'근호 안으로 수를 넣어 크기를 비교하고, 무리수와 실수를 수직선으로 이해합니다.',
       concepts:[
         { k:'WHY', t:'√2는 수직선 어디에 있을까?', h:
@@ -691,7 +721,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       ]
     },
     {
-      id:4, title:'근호를 포함한 식의 곱셈·나눗셈과 분모의 유리화', short:'계수는 계수끼리, 근호는 근호끼리', tag:'근호의 계산',
+      id:4, unit:1, no:4, title:'근호를 포함한 식의 곱셈·나눗셈과 분모의 유리화', short:'계수는 계수끼리, 근호는 근호끼리', tag:'근호의 계산',
       intro:'근호의 곱셈·나눗셈 규칙과 분모의 유리화를 단계별로 익힙니다.',
       concepts:[
         { k:'WHY', t:'√2 × √3은 왜 √6일까?', h:
@@ -736,7 +766,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       ]
     },
     {
-      id:5, title:'근호를 포함한 식의 덧셈·뺄셈과 제곱근의 값 어림하기', short:'같은 근호끼리만 더하고 뺍니다', tag:'근호의 계산',
+      id:5, unit:1, no:5, title:'근호를 포함한 식의 덧셈·뺄셈과 제곱근의 값 어림하기', short:'같은 근호끼리만 더하고 뺍니다', tag:'근호의 계산',
       intro:'동류근호를 찾아 정리하고, 제곱근의 정수 부분과 소수 부분을 구합니다.',
       concepts:[
         { k:'WHY', t:'√8 + √18은 √26이 아닙니다', h:
@@ -797,13 +827,336 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
           why:'3² = 9 &lt; 11 &lt; 16 = 4²이므로 3 &lt; ' + R('11') + ' &lt; 4 입니다. 정수 부분은 3이고 소수 부분은 ' + R('11') + ' - 3이에요.' }
       ]
     }
+,
+    {
+      id:6, unit:2, no:1, title:'다항식의 곱셈', short:'(a+b)(c+d)는 왜 네 번 곱할까?', tag:'전개',
+      intro:'분배법칙으로 모든 항을 빠짐없이 곱하고, 지수법칙으로 정리해 전개를 끝냅니다.',
+      concepts:[
+        { k:'WHY', t:'(a+b)(c+d)는 왜 네 번 곱할까?', h:
+          '<p class="lead">가로가 a+b, 세로가 c+d인 직사각형이 있습니다. 이 직사각형의 넓이는 몇 조각으로 나눌 수 있을까요?</p>' +
+          '<svg class="fig" viewBox="0 0 300 170" role="img" aria-label="가로 a 더하기 b, 세로 c 더하기 d인 직사각형을 네 조각 ac, ad, bc, bd로 나눈 그림">' +
+            '<rect x="58" y="34" width="84" height="52" class="fill-mint" stroke="rgba(130,217,179,.7)" stroke-width="1.4"/>' +
+            '<rect x="142" y="34" width="56" height="52" class="fill-gold" stroke="rgba(241,198,101,.7)" stroke-width="1.4"/>' +
+            '<rect x="58" y="86" width="84" height="56" class="fill-gold" stroke="rgba(241,198,101,.7)" stroke-width="1.4"/>' +
+            '<rect x="142" y="86" width="56" height="56" class="fill-mint" stroke="rgba(130,217,179,.7)" stroke-width="1.4"/>' +
+            '<text x="100" y="66" text-anchor="middle" class="f-key">ac</text>' +
+            '<text x="170" y="66" text-anchor="middle" class="f-key">ad</text>' +
+            '<text x="100" y="120" text-anchor="middle" class="f-key">bc</text>' +
+            '<text x="170" y="120" text-anchor="middle" class="f-key">bd</text>' +
+            '<text x="100" y="26" text-anchor="middle" class="f-cap">a</text>' +
+            '<text x="170" y="26" text-anchor="middle" class="f-cap">b</text>' +
+            '<text x="48" y="66" text-anchor="middle" class="f-cap">c</text>' +
+            '<text x="48" y="120" text-anchor="middle" class="f-cap">d</text>' +
+            '<text x="222" y="80" text-anchor="middle" class="f-cap">넓이</text>' +
+            '<text x="222" y="98" text-anchor="middle" class="f-cap">(a+b)(c+d)</text>' +
+          '</svg>' +
+          '<p>넓이는 <b>ac + ad + bc + bd</b>. 앞의 a, b 각각에 뒤의 c, d를 <b>모두</b> 곱한 것과 같습니다.</p>' +
+          '<div class="fbox">(a+b)(c+d) = ac + ad + bc + bd</div>' +
+          '<details class="ask"><summary>그럼 (x+2)(x+3)에서 <b>x²</b> 항은 어디서 나올까요?</summary>' +
+          '<div class="ask-a">x·x, 즉 첫째 항끼리 곱한 <b>한 곳</b>에서만 나옵니다. 상수항 6은 2·3에서, 가운데 x항은 x·3 + 2·x = 5x에서 나와요. 그래서 전개는 <b>네 번 곱한 뒤 동류항 정리</b>로 끝납니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 지수법칙과 전개 순서', h:
+          '<p class="lead">전개는 <b>분배법칙</b>일 뿐, 새로운 규칙이 아닙니다. 다만 문자끼리 곱할 때 <b>지수법칙</b>이 쓰여요.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>규칙</span><span>예</span><span>기억할 점</span></div>' +
+            '<div class="tr"><span>같은 문자끼리 곱하면 지수를 <b>더한다</b></span><span class="val">x²·x³ = x⁵</span><span>2+3</span></div>' +
+            '<div class="tr"><span>괄호의 지수는 <b>곱한다</b></span><span class="val">(x²)³ = x⁶</span><span>2×3</span></div>' +
+            '<div class="tr"><span>계수도 함께 제곱</span><span class="val">(2x)³ = 8x³</span><span>2³=8</span></div>' +
+            '<div class="tr"><span>나누면 지수를 <b>뺀다</b></span><span class="val">x⁵÷x² = x³</span><span>5-2</span></div>' +
+          '</div>' +
+          '<div class="fbox">계수는 계수끼리, 문자는 문자끼리<br>2x² · 3x³ = <b>6x⁵</b></div>' +
+          '<p>전개는 <b>앞의 항 하나씩 × 뒤의 항 전부</b> 순서로 하면 빠뜨리지 않습니다.</p>' +
+          '<div class="fbox">(x+2)(x+3) = x²+3x+2x+6 = <b>x²+5x+6</b><br>(2x-1)(3x+4) = 6x²+8x-3x-4 = <b>6x²+5x-4</b></div>' +
+          '<p>네 항이 나온 뒤 <b>동류항</b>(문자와 지수가 모두 같은 항)을 정리해야 전개가 끝납니다.</p>'
+        },
+        { k:'TRAP', t:'함정 — 지수와 부호에서 새는 점수', h:
+          '<p class="lead">전개는 규칙이 단순한 대신 <b>한 글자</b>에서 틀립니다. 아래 네 곳을 먼저 의심하세요.</p>' +
+          '<ul class="traps">' +
+            '<li><b>x²·x³ = x⁶</b> ✗ → 지수는 더해야 하므로 <b>x⁵</b></li>' +
+            '<li><b>(x²)³ = x⁵</b> ✗ → 괄호 밖 지수는 곱해야 하므로 <b>x⁶</b></li>' +
+            '<li><b>2x·3x = 6x</b> ✗ → 계수도 곱해지므로 <b>6x²</b></li>' +
+            '<li><b>-(x-3) = -x-3</b> ✗ → 괄호를 풀면 <b>-x+3</b></li>' +
+          '</ul>' +
+          '<details class="ask"><summary>(x-2)(x+5)에서 x의 계수는 왜 +3일까요?</summary>' +
+          '<div class="ask-a">(-2)·x + x·(+5) = -2x + 5x = <b>+3x</b>입니다. 두 수의 <b>곱</b>이 아니라 <b>합</b>이 x의 계수가 된다는 점이 (x+a)(x+b) 공식의 뿌리예요.</div></details>'
+        }
+      ],
+      example:{
+        q:'(2x+3)(3x-4)를 전개하시오.',
+        steps:[
+          '앞의 <b>2x</b>를 뒤의 두 항에 곱합니다 → 2x·3x + 2x·(-4) = 6x² - 8x',
+          '앞의 <b>3</b>을 뒤의 두 항에 곱합니다 → 3·3x + 3·(-4) = 9x - 12',
+          '이어 붙이면 6x² - 8x + 9x - 12 → 동류항 -8x + 9x = <b>+x</b>',
+          '따라서 (2x+3)(3x-4) = <b>6x² + x - 12</b>'
+        ],
+        concl:'<b>앞의 항 하나씩, 뒤의 항 전부</b> 순서로 곱하고 마지막에 동류항을 정리합니다. 부호는 곱하는 두 수의 부호를 그대로 따라갑니다.'
+      },
+      quiz:[
+        { t:'mc', q:'(x+4)(x-2)를 전개한 것은?', o:['x²+2x-8','x²-2x-8','x²+2x+8','x²-6x-8'], a:0, card:1,
+          why:'x·x + x·(-2) + 4·x + 4·(-2) = x² - 2x + 4x - 8 = x² + 2x - 8 입니다. 가운데 항은 -2와 +4의 합인 +2x예요.' },
+        { t:'mc', q:'2x² · (-3x³)을 간단히 한 것은?', o:['-6x⁵','-6x⁶','6x⁵','-5x⁵'], a:0, card:2,
+          why:'계수는 2×(-3) = -6, 문자는 x²·x³ = x⁵ 입니다. 지수는 곱하지 않고 더합니다.' },
+        { t:'pad', q:'(x+3)(x+5)를 전개했을 때 x의 계수는?', a:'8', card:2,
+          why:'3·x + x·5 = 8x 이므로 x의 계수는 8입니다. (x+a)(x+b)에서 x의 계수는 a+b, 상수항은 ab예요.' }
+      ]
+    },
+    {
+      id:7, unit:2, no:2, title:'곱셈 공식', short:'(a+b)²은 a²+b²이 아닙니다', tag:'기본 공식',
+      intro:'곱셈 공식 세 개를 넓이에서 이해하고, 계수가 붙은 식에 그대로 적용합니다.',
+      concepts:[
+        { k:'WHY', t:'(a+b)²은 왜 a²+b²이 아닐까?', h:
+          '<p class="lead">a=3, b=2를 넣어 확인해 봅시다. (3+2)² = 25인데 3²+2² = 9+4 = 13입니다. 무엇이 빠진 걸까요?</p>' +
+          '<svg class="fig" viewBox="0 0 300 180" role="img" aria-label="한 변이 a 더하기 b인 정사각형을 a제곱, ab 두 개, b제곱 네 조각으로 나눈 그림">' +
+            '<rect x="66" y="26" width="84" height="84" class="fill-mint" stroke="rgba(130,217,179,.7)" stroke-width="1.4"/>' +
+            '<rect x="150" y="26" width="56" height="84" class="fill-gold" stroke="rgba(241,198,101,.7)" stroke-width="1.4"/>' +
+            '<rect x="66" y="110" width="84" height="56" class="fill-gold" stroke="rgba(241,198,101,.7)" stroke-width="1.4"/>' +
+            '<rect x="150" y="110" width="56" height="56" class="fill-mint" stroke="rgba(130,217,179,.7)" stroke-width="1.4"/>' +
+            '<text x="108" y="72" text-anchor="middle" class="f-key">a²</text>' +
+            '<text x="178" y="72" text-anchor="middle" class="f-key">ab</text>' +
+            '<text x="108" y="142" text-anchor="middle" class="f-key">ab</text>' +
+            '<text x="178" y="142" text-anchor="middle" class="f-key">b²</text>' +
+            '<text x="108" y="18" text-anchor="middle" class="f-cap">a</text>' +
+            '<text x="178" y="18" text-anchor="middle" class="f-cap">b</text>' +
+            '<text x="56" y="72" text-anchor="middle" class="f-cap">a</text>' +
+            '<text x="56" y="142" text-anchor="middle" class="f-cap">b</text>' +
+          '</svg>' +
+          '<p>한 변이 a+b인 정사각형은 <b>a², ab, ab, b²</b> 네 조각입니다. ab가 <b>두 번</b> 나오죠.</p>' +
+          '<div class="fbox big">(a+b)² = a² + 2ab + b²</div>' +
+          '<details class="ask"><summary>a=3, b=2에서 빠진 12는 어디서 왔을까요?</summary>' +
+          '<div class="ask-a">2ab = 2×3×2 = 12입니다. 25 - 13 = 12, 정확히 가운데 두 조각(3×2가 두 개)이에요. 그림의 노란 칸 두 개를 떠올리면 잊히지 않습니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 공식 — 세 가지를 한 몸으로', h:
+          '<p class="lead">중3 곱셈 공식의 뼈대는 세 개입니다. 나머지는 모두 이 셋의 변형이에요.</p>' +
+          '<div class="fbox big">(a+b)² = a² + 2ab + b²<br>(a-b)² = a² - 2ab + b²<br>(a+b)(a-b) = a² - b²</div>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>식</span><span>a, b에 넣기</span><span>결과</span></div>' +
+            '<div class="tr"><span>(x+3)²</span><span class="val">a=x, b=3</span><span class="val">x²+6x+9</span></div>' +
+            '<div class="tr"><span>(2x-3y)²</span><span class="val">a=2x, b=3y</span><span class="val">4x²-12xy+9y²</span></div>' +
+            '<div class="tr"><span>(x+5)(x-5)</span><span class="val">a=x, b=5</span><span class="val">x²-25</span></div>' +
+          '</div>' +
+          '<p>계수가 있으면 <b>a 자리에 통째로</b> 넣습니다. (2x-3y)²에서 가운데 항은 2·(2x)·(3y) = <b>12xy</b>예요.</p>' +
+          '<div class="fbox">(2x)² = <b>4x²</b> — 계수도 함께 제곱합니다</div>'
+        },
+        { k:'TRAP', t:'함정 — 가운데 항과 부호', h:
+          '<p class="lead">곱셈 공식에서 실점의 대부분은 이 네 곳에서 나옵니다.</p>' +
+          '<ul class="traps">' +
+            '<li><b>(a+b)² = a²+b²</b> ✗ → 가운데 <b>2ab</b>가 빠졌습니다</li>' +
+            '<li><b>(a-b)² = a²-b²</b> ✗ → 양 끝은 모두 <b>+b²</b>, 가운데만 -2ab</li>' +
+            '<li><b>(2x+3)² = 2x²+12x+9</b> ✗ → (2x)² = <b>4x²</b></li>' +
+            '<li><b>(3+b)(3-b) = b²-9</b> ✗ → 3²-b² = <b>9-b²</b> (앞의 수를 먼저 제곱)</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>(a+b)²과 (a-b)²은 얼마나 다를까요?</summary>' +
+          '<div class="ask-a">(a+b)² - (a-b)² = 4ab 입니다. 가운데 항의 부호만 다른데, 빼면 2ab가 두 번 남아 4ab가 돼요. 이 관계가 3강의 변형 공식으로 이어집니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'(3x-2y)²을 전개하시오.',
+        steps:[
+          '빼는 꼴이므로 <b>(a-b)² = a² - 2ab + b²</b>를 고르고 a=3x, b=2y로 봅니다',
+          '앞뒤를 제곱합니다 → a² = (3x)² = 9x², b² = (2y)² = 4y²',
+          '가운데는 두 수의 곱의 2배 → 2·(3x)·(2y) = <b>12xy</b>',
+          '따라서 (3x-2y)² = <b>9x² - 12xy + 4y²</b>'
+        ],
+        concl:'<b>앞 제곱 → 가운데 두 배 곱 → 뒤 제곱</b> 순서로 세 칸을 채웁니다. 계수는 괄호째 제곱하는 것을 잊지 마세요.'
+      },
+      quiz:[
+        { t:'mc', q:'(x+5)²을 전개한 것은?', o:['x²+10x+25','x²+25','x²+5x+25','x²+10x+5'], a:0, card:1,
+          why:'a=x, b=5로 보고 a²+2ab+b²에 넣으면 x²+10x+25입니다. 가운데 2ab = 2·x·5 = 10x가 빠지면 x²+25가 되어 틀려요.' },
+        { t:'mc', q:'(2x-3)(2x+3)을 전개한 것은?', o:['4x²-9','4x²+9','2x²-9','4x²-12x-9'], a:0, card:2,
+          why:'(a+b)(a-b) = a²-b² 에서 a=2x, b=3입니다. (2x)² - 3² = 4x² - 9 예요.' },
+        { t:'pad', q:'(x-4)²을 전개했을 때 x의 계수는?', a:'-8', card:2,
+          why:'가운데 항이 -2·x·4 = -8x 이므로 x의 계수는 -8입니다. (x-4)² = x²-8x+16 입니다.' }
+      ]
+    },
+    {
+      id:8, unit:2, no:3, title:'곱셈 공식의 활용과 변형', short:'아는 값으로 구하는 값을 만든다', tag:'공식의 변형',
+      intro:'(x+a)(x+b), 세 항의 제곱, 그리고 a+b와 ab만으로 다른 값을 구하는 변형 공식을 익힙니다.',
+      concepts:[
+        { k:'WHY', t:'a+b와 ab만으로 a²+b²을 구할 수 있을까?', h:
+          '<p class="lead">a+b = 7, ab = 10일 때 a²+b²은 얼마일까요? a, b를 하나씩 구하지 않고도 알 수 있습니다.</p>' +
+          '<p>(a+b)² = a²+2ab+b² — 이 공식 안에 <b>아는 것</b>과 <b>구할 것</b>이 함께 들어 있습니다.</p>' +
+          '<details class="ask"><summary>아는 값 7과 10을 어디에 넣으면 될까요?</summary>' +
+          '<div class="ask-a">(a+b)² = 49 이고 그 안에 2ab = 20이 들어 있습니다. 그래서 a²+b² = 49 - 20 = <b>29</b>. 실제로 a=2, b=5이므로 4+25=29로 확인됩니다. 공식을 <b>구하는 식에 맞게 옮겨 쓰는 것</b>이 변형입니다.</div></details>' +
+          '<div class="fbox">a² + b² = (a+b)² - 2ab</div>'
+        },
+        { k:'CORE', t:'핵심 — (x+a)(x+b)와 변형 공식', h:
+          '<p><b>① (x+a)(x+b) = x² + (a+b)x + ab</b> — 곱해서 상수, 더해서 x의 계수</p>' +
+          '<div class="fbox">(x+2)(x+5) = x² + 7x + 10 &nbsp;|&nbsp; (x-3)(x+4) = x² + x - 12</div>' +
+          '<p><b>② (a+b+c)² = a²+b²+c²+2ab+2bc+2ca</b> — 세 쌍의 곱이 모두 들어갑니다</p>' +
+          '<div class="fbox">(x+y+3)² = x²+y²+9+2xy+6y+6x</div>' +
+          '<div class="rule"></div>' +
+          '<p><b>③ 변형 공식</b> — 위의 공식을 구하는 식에 맞게 옮긴 것</p>' +
+          '<div class="fbox">a²+b² = (a+b)² - 2ab = (a-b)² + 2ab<br>(a-b)² = (a+b)² - 4ab<br>(a+b)² + (a-b)² = 2(a²+b²)</div>' +
+          '<p>도형에서는 <b>늘어난 넓이</b>를 (a+b)² - a² 처럼 <b>차이</b>로 잡으면 공식 하나로 정리됩니다.</p>'
+        },
+        { k:'TRAP', t:'함정 — 계수 2와 4, 그리고 세 쌍', h:
+          '<ul class="traps">' +
+            '<li><b>(x+3)(x+5) = x²+15</b> ✗ → 가운데 (3+5)x = <b>8x</b>가 빠졌습니다</li>' +
+            '<li><b>a²+b² = (a+b)² - ab</b> ✗ → <b>2ab</b>를 빼야 합니다</li>' +
+            '<li><b>(a-b)² = (a+b)² - 2ab</b> ✗ → <b>4ab</b>를 빼야 합니다</li>' +
+            '<li><b>(a+b+c)²에서 2ab만 쓰기</b> ✗ → 2bc, 2ca까지 <b>세 쌍</b>이 필요합니다</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>왜 (a-b)²은 (a+b)²에서 4ab를 뺄까요?</summary>' +
+          '<div class="ask-a">(a+b)² = a²+2ab+b², (a-b)² = a²-2ab+b² 이므로 차이는 2ab - (-2ab) = 4ab입니다. 가운데 항이 2ab에서 -2ab로 바뀌니 차이가 두 배가 되는 거예요.</div></details>'
+        }
+      ],
+      example:{
+        q:'a+b = 7, ab = 10일 때 a²+b²의 값을 구하시오.',
+        steps:[
+          '구하는 식 a²+b²을 품고 있는 공식을 고릅니다 → (a+b)² = a²+2ab+b²',
+          '구하는 쪽으로 옮겨 씁니다 → a²+b² = (a+b)² - 2ab',
+          '아는 값을 넣습니다 → 7² - 2·10 = 49 - 20',
+          '따라서 a²+b² = <b>29</b> &nbsp;(확인: a=2, b=5이면 4+25=29)'
+        ],
+        concl:'변형 공식은 외우는 것이 아니라 <b>(a±b)²에서 출발해 옮겨 쓰는 것</b>입니다. 무엇을 아는지, 무엇을 구하는지 먼저 적어 두세요.'
+      },
+      quiz:[
+        { t:'mc', q:'(x+2)(x+6)을 전개한 것은?', o:['x²+8x+12','x²+12x+8','x²+8x+8','x²+12'], a:0, card:1,
+          why:'x의 계수는 2+6 = 8, 상수항은 2·6 = 12입니다. 가운데 항을 빠뜨려 x²+12로 쓰는 실수가 가장 많아요.' },
+        { t:'mc', q:'a+b = 6, ab = 5일 때 a²+b²의 값은?', o:['26','36','46','31'], a:0, card:2,
+          why:'a²+b² = (a+b)² - 2ab = 36 - 10 = 26 입니다. 확인: a=1, b=5이면 1+25=26.' },
+        { t:'pad', q:'a-b = 3, ab = 4일 때 a²+b²의 값은?', a:'17', card:2,
+          why:'a²+b² = (a-b)² + 2ab = 9 + 8 = 17 입니다. (a-b)² 쪽에서 출발하면 2ab를 더해야 해요. 확인: a=4, b=1이면 16+1=17.' }
+      ]
+    },
+    {
+      id:9, unit:2, no:4, title:'인수분해 (1) — 공통인수와 곱셈 공식의 역', short:'곱으로 바꾸면 계산이 쉬워진다', tag:'인수분해',
+      intro:'전개의 반대인 인수분해를 공통인수, 완전제곱식, 합차 공식의 세 가지 도구로 시작합니다.',
+      concepts:[
+        { k:'WHY', t:'전개의 반대 — 왜 곱으로 바꿀까?', h:
+          '<p class="lead">99² + 99를 계산해 봅시다. 9801 + 99 = 9900. 그런데 <b>99로 묶으면</b> 99(99+1) = 99×100 = 9900으로 한 번에 나옵니다.</p>' +
+          '<p>이렇게 <b>합의 꼴을 곱의 꼴로 바꾸는 것</b>이 인수분해입니다. 전개가 곱→합이라면 인수분해는 합→곱이에요.</p>' +
+          '<div class="fbox">전개 : (x+2)(x+3) → x²+5x+6<br>인수분해 : x²+5x+6 → (x+2)(x+3)</div>' +
+          '<details class="ask"><summary>인수분해를 하면 무엇이 좋아질까요?</summary>' +
+          '<div class="ask-a">① 큰 수의 계산이 쉬워지고 ② 분수식을 약분할 수 있고 ③ <b>방정식</b>을 풀 수 있습니다. (x-2)(x-3) = 0 이면 곱이 0이 되는 값 x=2 또는 x=3을 바로 읽어요. 3단원 이차방정식의 준비입니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 공통인수 · 완전제곱식 · 합차', h:
+          '<p><b>① 공통인수로 묶기</b> — 항마다 똑같이 들어 있는 것을 괄호 밖으로</p>' +
+          '<div class="fbox">ma+mb = m(a+b) &nbsp;|&nbsp; 6x²-9x = <b>3x(2x-3)</b></div>' +
+          '<p><b>② 곱셈 공식의 역</b> — 모양을 보고 공식을 거꾸로 읽습니다</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>모양</span><span>공식</span><span>예</span></div>' +
+            '<div class="tr"><span>항 3개, 양 끝이 제곱</span><span class="val">a²+2ab+b² = (a+b)²</span><span class="val">x²+6x+9 = (x+3)²</span></div>' +
+            '<div class="tr"><span>가운데가 음수</span><span class="val">a²-2ab+b² = (a-b)²</span><span class="val">x²-6x+9 = (x-3)²</span></div>' +
+            '<div class="tr"><span>항 2개, 제곱의 차</span><span class="val">a²-b² = (a+b)(a-b)</span><span class="val">x²-9 = (x+3)(x-3)</span></div>' +
+          '</div>' +
+          '<p>순서는 언제나 <b>① 공통인수 먼저 ② 남은 식의 모양 보기 ③ 더 이상 안 될 때까지</b></p>'
+        },
+        { k:'TRAP', t:'함정 — 끝까지, 그리고 되는 것과 안 되는 것', h:
+          '<ul class="traps">' +
+            '<li><b>2x²-8 = 2(x²-4)</b>에서 멈춤 ✗ → <b>2(x+2)(x-2)</b>까지 가야 합니다</li>' +
+            '<li><b>x²+4 = (x+2)(x+2)</b> ✗ → a²+b² 꼴은 인수분해되지 않아요. 되는 것은 <b>차</b> x²-4</li>' +
+            '<li><b>x²-6x+9 = (x+3)²</b> ✗ → 가운데가 -6x이므로 <b>(x-3)²</b></li>' +
+            '<li><b>4x²-9 = (4x+3)(4x-3)</b> ✗ → 4x² = (2x)² 이므로 <b>(2x+3)(2x-3)</b></li>' +
+          '</ul>' +
+          '<details class="ask"><summary>x²-6x+9 = (x-3)²이 맞는지 30초에 확인하는 방법은?</summary>' +
+          '<div class="ask-a">전개해서 되돌아오는지 봅니다. (x-3)² = x²-6x+9 → 같습니다. 인수분해는 <b>전개로 검산</b>할 수 있는 몇 안 되는 계산이에요.</div></details>'
+        }
+      ],
+      example:{
+        q:'3x²-12를 인수분해하시오.',
+        steps:[
+          '항이 두 개이고 공통인수 3이 보입니다 → 3(x²-4)',
+          '괄호 안 x²-4는 (x)² - (2)², <b>제곱의 차</b>입니다 → (x+2)(x-2)',
+          '따라서 3x²-12 = <b>3(x+2)(x-2)</b>',
+          '(검산) 3(x+2)(x-2) = 3(x²-4) = 3x²-12 ✓'
+        ],
+        concl:'공통인수 → 공식의 역 → 끝까지. 마지막에 전개해서 원래 식으로 돌아오는지 확인하면 실수가 남지 않습니다.'
+      },
+      quiz:[
+        { t:'mc', q:'x²-9를 인수분해한 것은?', o:['(x+3)(x-3)','(x-3)²','(x+9)(x-1)','인수분해되지 않는다'], a:0, card:1,
+          why:'x²-9 = x²-3² 이므로 (x+3)(x-3)입니다. (x-3)² = x²-6x+9라서 다른 식이에요.' },
+        { t:'mc', q:'2x²-8x+8을 인수분해한 것은?', o:['2(x-2)²','2(x+2)²','2(x-4)²','2(x-2)(x+2)'], a:0, card:2,
+          why:'먼저 공통인수 2로 묶으면 2(x²-4x+4), 괄호 안이 (x-2)²입니다. 공통인수를 빼먹지 않는 것이 핵심이에요.' },
+        { t:'pad', q:'x²-10x+25 = (x-a)² 일 때 a의 값은?', a:'5', card:2,
+          why:'가운데 항 -10x = -2·x·5 이므로 a=5입니다. x²-10x+25 = (x-5)²이에요.' }
+      ]
+    },
+    {
+      id:10, unit:2, no:5, title:'인수분해 (2) — 복잡한 식과 활용', short:'덩어리는 문자로 바꿔서', tag:'치환과 활용',
+      intro:'같은 덩어리가 겹친 식을 치환으로 정리하고, 인수분해를 수의 계산과 도형에 활용합니다.',
+      concepts:[
+        { k:'WHY', t:'(x+1)²-4(x+1)+3 — 같은 덩어리가 두 번 보이면?', h:
+          '<p class="lead">이 식은 전개해서 풀 수도 있지만 훨씬 쉬운 길이 있습니다. <b>(x+1)이 두 번</b> 나오는 점을 보세요.</p>' +
+          '<p>(x+1)을 한 덩어리 A로 놓으면 A²-4A+3 — 우리가 아는 모양입니다.</p>' +
+          '<div class="fbox">A² - 4A + 3 = (A-1)(A-3)</div>' +
+          '<details class="ask"><summary>A를 다시 x+1로 되돌리면?</summary>' +
+          '<div class="ask-a">(A-1)(A-3) = (x+1-1)(x+1-3) = <b>x(x-2)</b>입니다. 되돌리는 것을 잊고 A로 끝내면 답이 되지 않아요.</div></details>' +
+          '<div class="fbox">덩어리를 문자 하나로 바꾸는 것 = <b>치환</b></div>'
+        },
+        { k:'CORE', t:'핵심 — x²+(a+b)x+ab 꼴과 치환·활용', h:
+          '<p><b>① 곱해서 상수, 더해서 x의 계수</b> — 두 수를 찾는 것이 시작입니다</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>식</span><span>곱·합</span><span>인수분해</span></div>' +
+            '<div class="tr"><span class="val">x²+5x+6</span><span>2·3=6, 2+3=5</span><span class="val">(x+2)(x+3)</span></div>' +
+            '<div class="tr"><span class="val">x²-5x+6</span><span>-2·(-3)=6, -2-3=-5</span><span class="val">(x-2)(x-3)</span></div>' +
+            '<div class="tr"><span class="val">x²+x-6</span><span>3·(-2)=-6, 3-2=1</span><span class="val">(x+3)(x-2)</span></div>' +
+          '</div>' +
+          '<p><b>② 치환</b> — 공통부분을 A로 놓고 인수분해한 뒤 <b>반드시 되돌리기</b></p>' +
+          '<div class="fbox">(x+y)² + 3(x+y) - 10 &nbsp;→&nbsp; A = x+y<br>A²+3A-10 = (A+5)(A-2) → <b>(x+y+5)(x+y-2)</b></div>' +
+          '<p><b>③ 활용</b> — 수의 계산과 도형</p>' +
+          '<div class="fbox">101² - 99² = (101+99)(101-99) = 200×2 = <b>400</b><br>37² + 2·37·13 + 13² = (37+13)² = <b>2500</b></div>'
+        },
+        { k:'TRAP', t:'함정 — 부호 조합과 되돌리기', h:
+          '<ul class="traps">' +
+            '<li><b>x²+x-6 = (x+3)(x+2)</b> ✗ → 전개하면 x²+5x+6. 곱이 -6이 되려면 부호가 달라야 하므로 <b>(x+3)(x-2)</b></li>' +
+            '<li><b>치환한 A로 끝내기</b> ✗ → A를 원래 식으로 <b>되돌려야</b> 답입니다</li>' +
+            '<li><b>3x²-6x = x(3x-6)</b> ✗ → 공통인수 3을 빼먹었습니다. <b>3x(x-2)</b></li>' +
+            '<li><b>101²-99² = 2² = 4</b> ✗ → (101+99)(101-99) = 200×2 = <b>400</b></li>' +
+          '</ul>' +
+          '<details class="ask"><summary>곱과 합이 둘 다 맞는지 30초에 확인하는 방법은?</summary>' +
+          '<div class="ask-a">찾은 두 수로 <b>곱해서 상수항</b>, <b>더해서 x의 계수</b>를 한 번에 확인합니다. 둘 중 하나만 맞으면 부호가 틀린 것이에요.</div></details>'
+        }
+      ],
+      example:{
+        q:'(x+y)² + 3(x+y) - 10을 인수분해하시오.',
+        steps:[
+          '공통부분을 찾아 A = x+y로 놓습니다 → A² + 3A - 10',
+          '곱해서 -10, 더해서 3인 두 수는 5와 -2 → (A+5)(A-2)',
+          'A를 x+y로 되돌립니다 → <b>(x+y+5)(x+y-2)</b>',
+          '(검산) A=1을 넣으면 왼쪽 1+3-10 = -6, 오른쪽 (6)(-1) = -6 ✓'
+        ],
+        concl:'겹쳐 보이는 덩어리는 문자로 바꾸고, 마지막에 되돌립니다. 검산은 A에 아무 수나 넣어 양변을 비교하면 됩니다.'
+      },
+      quiz:[
+        { t:'mc', q:'x²+x-12를 인수분해한 것은?', o:['(x+4)(x-3)','(x-4)(x+3)','(x+6)(x-2)','(x-6)(x+2)'], a:0, card:1,
+          why:'곱해서 -12, 더해서 1인 두 수는 4와 -3입니다. (x+4)(x-3) = x²+x-12 로 확인할 수 있어요.' },
+        { t:'mc', q:'101²-99²의 값은?', o:['400','200','20','800'], a:0, card:2,
+          why:'(101+99)(101-99) = 200×2 = 400 입니다. 제곱의 차를 인수분해하면 곱셈 두 번으로 끝납니다.' },
+        { t:'pad', q:'(a+b)²-4(a+b)+3 = (a+b-1)(a+b-c) 일 때 c의 값은?', a:'3', card:2,
+          why:'A = a+b로 놓으면 A²-4A+3 = (A-1)(A-3)입니다. 따라서 c = 3 이고, (a+b-1)(a+b-3)이에요.' }
+      ]
+    }
+  ];
+  var UNITS = [
+    { id:1, no:'1단원', name:'제곱근과 실수', h1:'제곱근과 <span class="hl">실수</span>',
+      sub:'리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 스스로 눌러 보는 개념 강의',
+      fx:'<span class="fx">√<span class="vin">a²</span> = |a|</span>' },
+    { id:2, no:'2단원', name:'다항식의 곱셈과 인수분해', h1:'다항식의 곱셈과 <span class="hl">인수분해</span>',
+      sub:'리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 전개에서 인수분해까지',
+      fx:'<span class="fx sm">(a+b)² = a² + 2ab + b²</span>' }
   ];
 
-  var TOTAL = LECTURES.length;
   var done = {}, scores = {};
 
   function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
   function lsSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+  function ssGet(k){ try { return window.sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k,v){ try { window.sessionStorage.setItem(k,v); } catch(e){} }
+
+  function unitById(id){
+    for (var i=0;i<UNITS.length;i++) if (UNITS[i].id === id) return UNITS[i];
+    return UNITS[0];
+  }
+  function lecturesOf(uid){
+    return LECTURES.filter(function(l){ return l.unit === uid; });
+  }
+  function lectureById(id){
+    for (var i=0;i<LECTURES.length;i++) if (LECTURES[i].id === id) return LECTURES[i];
+    return null;
+  }
+
+  var curUnit = unitById(Number(ssGet('m3.unit'))).id;
 
   function readProgress(){
     LECTURES.forEach(function(l){
@@ -811,29 +1164,49 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       scores[l.id] = lsGet('g3.lec.q' + l.id) || '';
     });
   }
-  function doneCount(){
-    return LECTURES.filter(function(l){ return done[l.id]; }).length;
+  function unitDone(uid){
+    return lecturesOf(uid).filter(function(l){ return done[l.id]; }).length;
   }
   function renderProgress(){
-    var n = doneCount();
-    $('#progNum').textContent = n + '/' + TOTAL;
-    var bars = $('#progBar').children;
-    for (var i=0;i<bars.length;i++){
-      bars[i].className = done[LECTURES[i].id] ? 'on' : '';
+    var ls = lecturesOf(curUnit), n = unitDone(curUnit);
+    $('#progNum').textContent = n + '/' + ls.length;
+    var bar = $('#progBar'), html = '';
+    for (var i=0;i<ls.length;i++){
+      html += '<i class="' + (done[ls[i].id] ? 'on' : '') + '"></i>';
     }
-    $('#listMeta').textContent = TOTAL + '강 중 ' + n + '강 완료';
+    bar.innerHTML = html;
+    $('#listMeta').textContent = ls.length + '강 중 ' + n + '강 완료';
+    $('#listTitle').textContent = unitById(curUnit).no + ' 강의 목록';
+  }
+  function renderUnit(){
+    var u = unitById(curUnit);
+    $('#heroEyebrow').textContent = '중3 · 1학기 · ' + u.no;
+    $('#heroTitle').innerHTML = u.h1;
+    $('#heroSub').textContent = u.sub;
+    $('#heroFormula').innerHTML = u.fx +
+      '<svg class="scrawl" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 90 11, 130 4 S 176 2, 198 7"/></svg>';
+    $('#unitTabs').innerHTML = UNITS.map(function(v){
+      var ls = lecturesOf(v.id), n = unitDone(v.id);
+      return '<button class="utab' + (v.id === curUnit ? ' on' : '') + '" type="button" role="tab" aria-selected="' +
+          (v.id === curUnit ? 'true' : 'false') + '" data-unit="' + v.id + '">' +
+          '<span class="ut-no">' + v.no + '</span>' +
+          '<span class="ut-name">' + v.name + '</span>' +
+          '<span class="ut-p">' + n + '/' + ls.length + '강 완료</span>' +
+        '</button>';
+    }).join('');
   }
   function renderHome(){
     readProgress();
+    renderUnit();
     renderProgress();
-    $('#lecGrid').innerHTML = LECTURES.map(function(l){
+    $('#lecGrid').innerHTML = lecturesOf(curUnit).map(function(l){
       var isDone = done[l.id];
       return '<li class="lec-card' + (isDone ? ' done' : '') + '">' +
         '<button class="lec-btn" type="button" data-id="' + l.id + '">' +
-          '<span class="lec-no" aria-hidden="true">' + (isDone ? '✓' : l.id) + '</span>' +
+          '<span class="lec-no" aria-hidden="true">' + (isDone ? '✓' : l.no) + '</span>' +
           '<span class="lec-main">' +
             '<span class="lec-tag">' + l.tag + '</span>' +
-            '<span class="lec-title">' + l.id + '강. ' + l.title + '</span>' +
+            '<span class="lec-title">' + l.no + '강. ' + l.title + '</span>' +
             '<span class="lec-short">' + l.short + '</span>' +
           '</span>' +
           '<span class="lec-right">' +
@@ -855,16 +1228,31 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
   /* ---------------- lecture ---------------- */
   var run = null;
 
+  function nextTarget(l){
+    var ls = lecturesOf(l.unit), i = -1;
+    for (var k=0;k<ls.length;k++) if (ls[k].id === l.id) i = k;
+    if (i >= 0 && ls[i+1]) return { lec: ls[i+1], label: ls[i+1].no + '강 보기 →' };
+    var ui = -1;
+    for (var m=0;m<UNITS.length;m++) if (UNITS[m].id === l.unit) ui = m;
+    if (ui >= 0 && UNITS[ui+1]){
+      var nx = lecturesOf(UNITS[ui+1].id)[0];
+      if (nx) return { lec: nx, label: UNITS[ui+1].no + ' 1강 보기 →' };
+    }
+    return null;
+  }
+
   function lectureHTML(l){
+    var unit = unitById(l.unit), ls = lecturesOf(l.unit), nx = nextTarget(l);
     return '' +
       '<div class="lec-top">' +
         '<button class="back" id="backBtn" type="button">← 강의 목록</button>' +
-        '<span class="lec-crumb">LECTURE ' + (l.id<10?'0':'') + l.id + ' / 0' + TOTAL + '</span>' +
+        '<span class="lec-crumb">' + unit.no + ' · LECTURE ' + (l.no<10?'0':'') + l.no + ' / 0' + ls.length + '</span>' +
       '</div>' +
       '<div class="lec-head">' +
-        '<h1>' + l.id + '강. ' + l.title + '</h1>' +
+        '<h1>' + l.no + '강. ' + l.title + '</h1>' +
         '<p>' + l.intro + '</p>' +
         '<div class="lec-chips">' +
+          '<span class="chip">' + unit.no + '</span>' +
           '<span class="chip">핵심 개념 ' + l.concepts.length + '</span>' +
           '<span class="chip">대표 예제 1</span>' +
           '<span class="chip">확인 퀴즈 ' + l.quiz.length + '</span>' +
@@ -906,7 +1294,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       '</section>' +
       '<div class="lec-foot">' +
         '<button class="btn line" id="backBtn2" type="button">← 강의 목록</button>' +
-        (l.id < TOTAL ? '<button class="btn dark" id="nextLec" type="button">' + (l.id+1) + '강 보기 →</button>' : '') +
+        (nx ? '<button class="btn dark" id="nextLec" type="button" data-next="' + nx.lec.id + '">' + nx.label + '</button>' : '') +
       '</div>';
   }
 
@@ -1053,16 +1441,17 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
         run.quiz.forEach(function(s, i){ if (s.firstOk !== true) wrongList.push((i + 1) + '번'); });
         MathRecord.submit({
           grade: '중3',
-          app: '중3-1 제곱근 개념',
-          unit: l.id + '강 · ' + l.title,
+          app: '중3-1 개념 강의',
+          unit: unitById(l.unit).no + ' ' + l.no + '강 · ' + l.title,
           score: okCount,
           total: total,
           wrong: wrongList.length ? wrongList.join(' · ') : '없음'
         });
       }
     } catch (e) {}
+    var nx = nextTarget(l);
     f.hidden = false;
-    f.innerHTML = '<div class="stamp" aria-hidden="true"><span>확인 완료</span><b>' + l.id + '강</b></div>' +
+    f.innerHTML = '<div class="stamp" aria-hidden="true"><span>확인 완료</span><b>' + l.no + '강</b></div>' +
       '<div class="fin-body">' +
         '<p class="fin-t">' + (wasDone ? '다시 마쳤어요' : '이 강을 마쳤어요') + '</p>' +
         '<p class="fin-s">확인 퀴즈 ' + score + ' 정답 (첫 시도 기준)<br>' +
@@ -1070,7 +1459,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
           '<br>진행도가 저장되어 다음에 열어도 그대로 남습니다.</p>' +
         '<div class="fin-btns">' +
           '<button class="btn line" type="button" data-go="home">강의 목록</button>' +
-          (l.id < TOTAL ? '<button class="btn dark" type="button" data-go="next">' + (l.id+1) + '강 →</button>' : '') +
+          (nx ? '<button class="btn dark" type="button" data-go="next" data-next="' + nx.lec.id + '">' + nx.label + '</button>' : '') +
         '</div>' +
       '</div>';
     setTimeout(function(){ f.scrollIntoView({ block:'center', behavior:'smooth' }); }, 120);
@@ -1095,7 +1484,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
     var l = run.l;
     $('#backBtn').addEventListener('click', showHome);
     var b2 = $('#backBtn2'); if (b2) b2.addEventListener('click', showHome);
-    var nx = $('#nextLec'); if (nx) nx.addEventListener('click', function(){ openLecture(l.id + 1); });
+    var nx = $('#nextLec');
+    if (nx) nx.addEventListener('click', function(){ openLecture(Number(nx.getAttribute('data-next'))); });
 
     /* concept cards */
     var heads = document.querySelectorAll('.cc-head');
@@ -1140,14 +1530,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
         if (box){ box.textContent = '?'; box.classList.remove('filled'); run.quiz[qi].val = ''; }
       } else if (t.hasAttribute('data-go')){
         if (t.getAttribute('data-go') === 'home') showHome();
-        else openLecture(l.id + 1);
+        else openLecture(Number(t.getAttribute('data-next')));
       }
     });
   }
 
   function openLecture(id){
-    var l = LECTURES.filter(function(v){ return v.id === id; })[0];
+    var l = lectureById(id);
     if (!l) return;
+    if (l.unit !== curUnit){ curUnit = l.unit; ssSet('m3.unit', String(l.unit)); }
     readProgress();
     run = {
       l: l, step: 0,
@@ -1168,6 +1559,15 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
       if (!b) return;
       openLecture(Number(b.getAttribute('data-id')));
     });
+    $('#unitTabs').addEventListener('click', function(ev){
+      var b = ev.target.closest ? ev.target.closest('.utab') : null;
+      if (!b) return;
+      var id = Number(b.getAttribute('data-unit'));
+      if (id === curUnit) return;
+      curUnit = unitById(id).id;
+      ssSet('m3.unit', String(curUnit));
+      renderHome();
+    });
     $('#brandBtn').addEventListener('click', function(){
       if (!$('#lecture').hidden) showHome();
     });
@@ -1177,6 +1577,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-r
   renderHome();
   bindHome();
 })();
+
 </script>
 </body>
 </html>
