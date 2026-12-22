@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2ECDE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070C13" media="(prefers-color-scheme: dark)">
+<title>21math 중3 복습 · 01 수와 연산</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="강의 목록으로">
+      <span class="mark" aria-hidden="true">21</span>
+      <span class="txt"><b>21math 이원수학</b><i id="brandSub">중3 복습 · 01 수와 연산</i></span>
+    </button>
+    <span class="spacer"></span>
+    <button class="find-btn" id="findBtn" type="button" aria-label="빠른 개념 찾아보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span class="lbl">개념 찾기</span>
+    </button>
+    <div class="prog">
+      <div class="prog-txt"><b id="progNum">0/5</b>강 완료</div>
+      <div class="prog-bar" id="progBar" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main class="screen" id="home">
+    <section class="board hero" aria-labelledby="heroTitle">
+      <div class="hero-in">
+        <p class="eyebrow" id="heroEyebrow">중3 복습 · THEME 01</p>
+        <h1 id="heroTitle">수와 <span class="hl">연산</span></h1>
+        <p class="hero-sub" id="heroSub">중3 수업 후 복습용 · 초·중 연결 핵심만 5분 컷 5강으로 쪼갠 개념 정리</p>
+        <p class="hero-note">AI 개념 정리 · 🎧 AI 음성 듣기 → 핵심 개념 → 대표 예제 → 확인 퀴즈</p>
+      </div>
+      <div class="hero-formula" id="heroFormula" aria-hidden="true">
+        <span class="fx">(−3) × (−4) = 12</span>
+        <svg class="scrawl" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 40 2, 90 11, 130 4 S 176 2, 198 7"/></svg>
+      </div>
+    </section>
+
+    <!-- 빠른 개념 찾아보기 (홈) -->
+    <section class="finder inline" id="finderHome" aria-label="빠른 개념 찾아보기">
+      <div class="finder-head">
+        <span class="finder-badge">FIND</span>
+        <h2>빠른 개념 찾아보기</h2>
+      </div>
+      <p class="finder-sub">과제를 하다 막히면 키워드를 입력하거나 태그를 눌러 개념 카드로 바로 이동하세요.</p>
+      <div class="finder-body" data-finder="home"></div>
+    </section>
+
+    <div class="utabs" id="themeTabs" role="tablist" aria-label="테마 선택" hidden></div>
+
+    <div class="list-head">
+      <h2 id="listTitle">01 수와 연산 강의 목록</h2>
+      <span class="list-meta" id="listMeta">5강 중 0강 완료</span>
+    </div>
+    <ol class="lec-grid" id="lecGrid"></ol>
+
+    <div class="notecard">
+      <b>이렇게 쓰세요</b>
+      <p>수업 후 복습할 때 강을 골라 <strong>🎧 AI 음성 듣기 → 핵심 개념 → 대표 예제 → 확인 퀴즈</strong> 순서로 풀어 보세요. 강 맨 위에서 AI 선생님 음성을 들으며 슬라이드가 자동으로 넘어가고, 필요하면 <strong>대본 보기</strong>로 글로도 읽을 수 있어요. 문제를 풀다 막히면 <strong>개념 다시 보기</strong> 버튼이나 위의 <strong>빠른 개념 찾아보기</strong>로 해당 개념 카드를 바로 펼쳐 볼 수 있어요. 퀴즈를 마치면 진행도가 이 기기에 저장됩니다.<br><strong>초·중 연결 흐름</strong> 초등 약수·배수·분수 → 중등 정수·유리수·유한소수·순환소수 → 중3 제곱근 순서로 5강이 이어집니다.</p>
+    </div>
+  </main>
+
+  <main class="screen" id="lecture" hidden></main>
+
+  <footer class="foot">21math 이원수학 · 중3 복습 01 수와 연산</footer>
+</div>
+
+<!-- 빠른 개념 찾아보기 (강의 중 열 수 있는 시트) -->
+<div class="fmodal" id="finderModal" hidden>
+  <div class="fmodal-card" role="dialog" aria-modal="true" aria-labelledby="finderModalTitle">
+    <div class="fmodal-head">
+      <h2 id="finderModalTitle">빠른 개념 찾아보기</h2>
+      <button class="fmodal-close" id="finderClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="finder-body" data-finder="modal"></div>
+  </div>
+</div>
+
+<script src="../assets/21math-record.js"></script>
+<script src="data-theme01.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
