@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2ECDE">
+<title>정육면체 전개도 3D 실험실 · 21math 이원수학</title>
+<meta name="description" content="접으면 정육면체가 될까? 정육면체 전개도 11가지와 함정 전개도를 직접 3D로 접고 펴고 돌려 보며 확인하는 21math 이원수학 초등 수학 연습 앱.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="cube.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="bmark" aria-hidden="true">21</span>
+    <span class="btxt"><b>21math 이원수학</b><i>정육면체 전개도 3D 실험실 · 초6</i></span>
+    <span class="top-chip">접고 · 펴고 · 돌려보기</span>
+  </header>
+
+  <nav class="modebar" role="tablist" aria-label="활동 고르기">
+    <button class="mtab" role="tab" id="tabQuiz" data-mode="quiz" aria-controls="panelQuiz" aria-selected="true" type="button"><b>① OX 퀴즈</b><small>된다 / 안 된다</small></button>
+    <button class="mtab" role="tab" id="tabOpp" data-mode="opp" aria-controls="panelOpp" aria-selected="false" tabindex="-1" type="button"><b>② 마주 보는 면</b><small>반대쪽 찾기</small></button>
+    <button class="mtab" role="tab" id="tabDex" data-mode="dex" aria-controls="panelDex" aria-selected="false" tabindex="-1" type="button"><b>③ 11가지 도감</b><small>접어 보기</small></button>
+  </nav>
+
+  <main class="layout">
+    <section class="lab" id="lab" aria-label="3D 실험대">
+      <div class="stage" id="stage" data-net="" data-t="0" data-folded="0">
+        <div class="stage-head">
+          <span class="stage-chip" id="stageChip">전개도</span>
+          <span class="ovpill" id="ovPill" hidden>⚠ 겹침</span>
+          <span class="stage-pct" id="foldPct">0%</span>
+        </div>
+        <div class="scene" id="scene" aria-label="정육면체 전개도 3D 화면 — 손가락으로 끌어서 돌려 보세요"><div class="world" id="world"></div></div>
+        <div class="stage-note" id="stageNote" hidden></div>
+        <div class="stage-tip" id="stageTip">🖐 꾹 누르고 끌어서 3D로 돌려 보세요</div>
+        <div class="stage-lock" id="stageLock" hidden>👇 아래에서 답을 먼저 골라 보세요</div>
+      </div>
+
+      <div class="tray" id="tray">
+        <div class="slider-row">
+          <span class="sl-label">펼치기</span>
+          <input type="range" id="foldRange" min="0" max="100" step="1" value="0" aria-label="접는 정도 (0% 펼침 ~ 100% 정육면체)">
+          <span class="sl-label">접기</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="foldBtn" type="button">▶ 접어 보기</button>
+          <button class="btn" id="viewFront" type="button">정면</button>
+          <button class="btn" id="viewTop" type="button">위에서</button>
+          <button class="btn" id="viewReset" type="button">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="panels">
+      <!-- ① OX 퀴즈 -->
+      <section class="panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz">
+        <div class="phead">
+          <span class="pill" id="quizProgress">문제 1 / 10</span>
+          <span class="pill soft" id="quizScore">맞힘 0</span>
+        </div>
+        <div class="qbar" id="quizBar" aria-hidden="true"></div>
+
+        <div id="quizPlay">
+          <div class="qcard">
+            <p class="qkicker">OX QUIZ · <span id="quizNo">1</span>번</p>
+            <h2 class="qtitle">이 전개도를 접으면<br><em>정육면체가 될까요?</em></h2>
+            <p class="qsub" id="quizSub">위 실험대의 전개도를 살펴본 뒤, O(된다) 또는 X(안 된다)를 골라 보세요.</p>
+
+            <div class="ox-row">
+              <button class="ox ox-o" id="btnO" data-ans="O" type="button"><b>O</b><span>된다</span></button>
+              <button class="ox ox-x" id="btnX" data-ans="X" type="button"><b>X</b><span>안 된다</span></button>
+            </div>
+
+            <div class="qact">
+              <button class="btn soft" id="quizHintBtn" type="button">💡 힌트 보기</button>
+              <button class="btn go" id="quizCheckBtn" type="button" disabled>🧊 3D로 접어 확인</button>
+            </div>
+
+            <div class="hintbox" id="quizHint" hidden></div>
+            <div class="feed" id="quizFeed" hidden aria-live="polite"></div>
+            <button class="btn next go" id="quizNextBtn" type="button" hidden>다음 문제 →</button>
+          </div>
+        </div>
+
+        <div id="quizResult" hidden>
+          <div class="qcard result">
+            <p class="qkicker">SET RESULT</p>
+            <h2 class="qtitle">한 세트 완료!</h2>
+            <div class="scorebig"><b id="resultScore">0</b><span>/ 10</span></div>
+            <p class="resmsg" id="resultMsg"></p>
+            <p class="resbest" id="resultBest"></p>
+            <div id="resultList" class="result-list"></div>
+            <div class="resact">
+              <button class="btn go" id="quizRestart" type="button">🔄 새 세트 도전!</button>
+              <button class="btn" id="quizToDex" type="button">📚 도감에서 다시 접어보기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② 마주 보는 면 찾기 -->
+      <section class="panel" id="panelOpp" role="tabpanel" aria-labelledby="tabOpp" hidden>
+        <div class="phead">
+          <span class="pill" id="oppProgress">도전 1</span>
+          <span class="pill soft" id="oppScore">맞힘 0</span>
+        </div>
+        <div class="qcard">
+          <p class="qkicker">반대쪽 면 찾기</p>
+          <h2 class="qtitle">⭐ 표시된 면과<br><em>마주 보는 면을 눌러 보세요!</em></h2>
+          <p class="qsub" id="oppSub">위 실험대에서 별표 면을 뺀 나머지 면 중 하나를 눌러 보세요.</p>
+          <div class="qact">
+            <button class="btn soft" id="oppHintBtn" type="button">💡 힌트 보기</button>
+            <button class="btn go" id="oppCheckBtn" type="button" disabled>🧊 3D로 접어 확인하기</button>
+          </div>
+          <div class="hintbox" id="oppHint" hidden></div>
+          <div class="feed" id="oppFeed" hidden aria-live="polite"></div>
+          <button class="btn next go" id="oppNextBtn" type="button" hidden>다음 문제 →</button>
+        </div>
+      </section>
+
+      <!-- ③ 11가지 전개도 도감 -->
+      <section class="panel" id="panelDex" role="tabpanel" aria-labelledby="tabDex" hidden>
+        <div class="phead">
+          <span class="pill" id="dexCount">접어 본 전개도 0 / 11</span>
+        </div>
+        <p class="dsub">카드를 누르면 위 실험대에 불러와요. 슬라이더로 접고 펴 보며 <b>11가지 전개도</b>를 하나씩 정복해 보세요. 다 접어 봤으면 <b>접어봤어요 ✓</b>를 눌러 도장을 모아요.</p>
+        <div class="chips" id="dexChips" role="group" aria-label="유형 고르기">
+          <button class="chip on" type="button" data-type="all">전체 <i>11</i></button>
+          <button class="chip" type="button" data-type="141">1-4-1형 <i>6</i></button>
+          <button class="chip" type="button" data-type="231">2-3-1형 <i>3</i></button>
+          <button class="chip" type="button" data-type="222">2-2-2형 <i>1</i></button>
+          <button class="chip" type="button" data-type="33">3-3형 <i>1</i></button>
+        </div>
+        <div class="dexgrid" id="dexGrid"></div>
+        <div class="notecard"><b>도감 정리</b> 정육면체 전개도는 모두 <b>11가지</b>예요. 일렬 4칸이 있는 <b>1-4-1형</b>이 6가지, 3칸 줄을 중심으로 한 <b>2-3-1형</b>이 3가지, 계단처럼 한 칸씩 비켜선 <b>2-2-2형</b>이 1가지, 두 3칸 줄이 두 칸 겹친 <b>3-3형</b>이 1가지.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">21math 이원수학 · 초등 수학 실험실 — 정육면체 전개도 3D</footer>
+</div>
+
+<script id="net-data" type="application/json">[{"id":"v-141a","valid":true,"type":"141","name":"십자가형","cells":[[0,1],[1,0],[1,1],[1,2],[1,3],[2,1]],"note":"4칸 줄이 옆면 네 개를 둘러싸고, 위아래 두 칸이 위·아래 뚜껑이 돼요.","hint":"한 줄에 4칸이 나란히 있나요? 그 4칸이 옆면을 한 바퀴 감쌀 때 남는 두 칸은 어디로 갈까요?","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-141b","valid":true,"type":"141","name":"끝 십자가형","cells":[[0,0],[1,0],[1,1],[1,2],[1,3],[2,0]],"note":"4칸 줄 한쪽 끝에 위아래 날개가 달렸어요. 두 날개가 각각 위·아래 뚜껑이 돼요.","hint":"4칸 줄의 같은 끝에서 위아래로 날개가 달렸어요. 두 날개가 각각 어느 면이 될지 상상해 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-141c","valid":true,"type":"141","name":"한 칸 어긋","cells":[[0,0],[1,0],[1,1],[1,2],[1,3],[2,1]],"note":"4칸 줄이 옆면을 감고, 한 칸 어긋난 두 날개가 위·아래 뚜껑이 돼요.","hint":"4칸 줄이 옆면 네 개를 감싸요. 위아래로 하나씩 붙은 두 날개는 어디로 접힐까요?","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-141d","valid":true,"type":"141","name":"두 칸 어긋","cells":[[0,0],[1,0],[1,1],[1,2],[1,3],[2,2]],"note":"4칸 줄이 옆면을 감고, 두 칸 어긋난 두 날개가 위·아래 뚜껑이 돼요.","hint":"4칸 줄 둘레를 한 바퀴 돌아보세요. 두 날개가 각각 위와 아래 뚜껑 자리로 가는지 세어 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-141e","valid":true,"type":"141","name":"양 끝 마주","cells":[[0,0],[1,0],[1,1],[1,2],[1,3],[2,3]],"note":"4칸 줄 양 끝의 날개가 서로 반대쪽에서 위·아래 뚜껑이 돼요.","hint":"4칸 줄 양 끝에 날개가 있어요. 둘 다 같은 쪽으로 접히는지, 서로 반대 뚜껑이 되는지 생각해 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-141f","valid":true,"type":"141","name":"가운데 어긋","cells":[[0,1],[1,0],[1,1],[1,2],[1,3],[2,2]],"note":"가운데에서 어긋난 두 날개가 위·아래 뚜껑이 돼요.","hint":"가운데에서 어긋난 두 날개예요. 4칸 줄을 감은 뒤 날개 두 개의 자리를 하나씩 따라가 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-231a","valid":true,"type":"231","name":"왼쪽 기둥","cells":[[0,0],[0,1],[1,1],[1,2],[1,3],[2,1]],"note":"3칸 줄을 중심으로 2칸 조각과 1칸이 양쪽에 붙어요. 일렬 4칸이 없어도 접혀요.","hint":"일렬 4칸은 없지만 3칸 줄이 있어요. 3칸 중 가운데를 바닥으로 두고 양옆과 위아래 칸을 하나씩 접어 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-231b","valid":true,"type":"231","name":"가운데 기둥","cells":[[0,0],[0,1],[1,1],[1,2],[1,3],[2,2]],"note":"3칸 줄 아래 가운데에 1칸이 붙은 모양이에요.","hint":"일렬 4칸은 없어요. 3칸 줄을 중심으로 2칸 조각과 1칸이 각각 어느 면이 되는지 따라가 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-231c","valid":true,"type":"231","name":"오른쪽 기둥","cells":[[0,0],[0,1],[1,1],[1,2],[1,3],[2,3]],"note":"3칸 줄 아래 오른쪽 끝에 1칸이 붙은 모양이에요.","hint":"일렬 4칸은 없어요. 3칸 줄을 중심으로 2칸 조각과 1칸이 각각 어느 면이 되는지 따라가 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-222","valid":true,"type":"222","name":"계단형","cells":[[0,0],[0,1],[1,1],[1,2],[2,2],[2,3]],"note":"한 칸씩 비켜선 계단 — 세 조각이 서로 다른 방향으로 돌아가요.","hint":"한 칸씩 비켜선 계단 모양이에요. 세 조각 2칸이 각각 어느 면을 채우게 될까요?","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"v-33","valid":true,"type":"33","name":"두 줄 계단형","cells":[[0,0],[0,1],[0,2],[1,2],[1,3],[1,4]],"note":"두 3칸 줄이 두 칸 겹쳐 있어요. 겹친 두 칸이 기둥처럼 양쪽을 이어 줘요.","hint":"두 3칸 줄이 두 칸 겹쳐 있어요. 겹친 두 칸 중 하나를 축으로 삼아 양쪽 날개를 접어 보세요.","why":"6개 면이 모두 서로 다른 면이 됐어요. 겹치는 면이 하나도 없어요."},{"id":"i-141side","valid":false,"type":"trap","name":"같은 쪽 날개","cells":[[0,0],[0,1],[0,2],[0,3],[1,1],[2,1]],"note":"","hint":"두 날개가 4칸 줄의 같은 쪽에 붙어 있어요. 둘 다 같은 방향으로 접히면 어디에 도착할까요?","why":"같은 쪽에 붙은 두 칸 중 아래쪽(6번)이 4칸 줄의 오른쪽 끝(4번)과 같은 자리로 접혀요."},{"id":"i-141ends","valid":false,"type":"trap","name":"같은 쪽 양 끝","cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,3]],"note":"","hint":"4칸 줄 양 끝, 같은 쪽에 날개가 있어요. 두 날개가 4칸 줄을 한 바퀴 돌면 어느 자리로 올까요?","why":"4칸 줄 양 끝에 같은 쪽으로 붙은 5·6번이 서로 같은 자리로 접혀요."},{"id":"i-141block","valid":false,"type":"trap","name":"이웃한 두 칸","cells":[[0,0],[0,1],[0,2],[0,3],[1,1],[1,2]],"note":"","hint":"2×2 네 칸짜리 네모가 보이나요? 2×2가 있으면 접을 때 네 면이 서로 어떻게 될까요?","why":"4칸 줄 아래 붙은 두 칸(5·6번)이 서로 겹쳐요. 2×2 네모가 만들어져요."},{"id":"i-lblock","valid":false,"type":"trap","name":"ㄴ자와 2×2","cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1]],"note":"","hint":"2×2 네 칸짜리 네모가 숨어 있어요. 그 네 면을 한꺼번에 접으면 몇 개가 겹칠까요?","why":"4칸 줄 아래 붙은 두 칸(5·6번)이 서로 겹쳐요. 2×2 네모가 만들어져요."},{"id":"i-rect","valid":false,"type":"trap","name":"2×3 직사각형","cells":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],"note":"","hint":"2×3 직사각형을 한 줄씩 말아 올리면, 남는 면과 어디에서 겹칠까요?","why":"아래 줄 세 칸(4·5·6번)이 모두 같은 자리로 접혀요."},{"id":"i-33shift","valid":false,"type":"trap","name":"한 칸 어긋난 3-3","cells":[[0,0],[0,1],[0,2],[1,1],[1,2],[1,3]],"note":"","hint":"두 3칸 줄이 한 칸만 어긋났어요. 3-3 전개도는 몇 칸 어긋나야 하는지 생각하며 한 번 접어 보세요.","why":"아래 줄 앞쪽 두 칸(4·5번)이 같은 자리로 접혀요."},{"id":"i-dshape","valid":false,"type":"trap","name":"ㄷ자 변형","cells":[[0,0],[0,1],[0,2],[1,0],[1,2],[2,0]],"note":"","hint":"위 3칸 아래로 내려가는 칸들을 따라가 보세요. ㄷ자 양쪽 날개는 어디로 모일까요?","why":"4·5번이 겹치고, 3·6번도 겹쳐요 — 두 쌍이 같은 자리로 접혀요."},{"id":"i-tshape","valid":false,"type":"trap","name":"위 3칸 + 아래 두 칸","cells":[[0,0],[0,1],[0,2],[1,1],[2,0],[2,1]],"note":"","hint":"2×2 네모가 보이나요? 위 3칸 가운데 아래 두 칸이 이웃해 있어요. 접으면 어느 면이 겹칠까요?","why":"맨 위 왼쪽 끝(1번)과 맨 아래 왼쪽 끝(5번)이 같은 자리로 접혀요."},{"id":"i-222trap","valid":false,"type":"trap","name":"엇갈린 계단","cells":[[0,0],[0,1],[1,1],[1,2],[2,0],[2,1]],"note":"","hint":"계단처럼 보이지만 두 번째 줄이 반대쪽으로 꺾였어요. 세 조각의 방향을 하나씩 따라가 보세요.","why":"맨 위 왼쪽 끝(1번)과 맨 아래 왼쪽 끝(5번)이 같은 자리로 접혀요."},{"id":"i-pblock","valid":false,"type":"trap","name":"2×2가 든 십자","cells":[[0,0],[0,1],[1,0],[1,1],[1,2],[2,1]],"note":"","hint":"2×2 네 칸짜리 네모가 보이나요? 2×2가 있으면 정육면체가 될 수 없어요. 왜인지 접어서 찾아보세요.","why":"맨 위 두 칸(1·2번)이 같은 자리로 접혀요."}]</script>
+<script src="app.js"></script>
+</body>
+</html>
