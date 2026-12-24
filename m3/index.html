@@ -464,6 +464,15 @@ details.ask .ask-a b{color:var(--mint)}
 @media (min-Width:820px){
   .utabs{padding:18px 18px 2px}
 }
+.hero-formula.frac{padding-bottom:30px}
+.hero-formula.frac .fx{line-height:1.1}
+.hero-formula.frac .fr{vertical-align:-.42em}
+@media (max-width:359px){
+  .utabs{gap:5px;padding-left:9px;padding-right:9px}
+  .utab{padding:8px 8px 9px}
+  .utab .ut-name{font-size:11px}
+  .utab .ut-p{font-size:8.5px}
+}
 </style>
 </head>
 <body>
@@ -1128,6 +1137,301 @@ details.ask .ask-a b{color:var(--mint)}
         { t:'pad', q:'(a+b)²-4(a+b)+3 = (a+b-1)(a+b-c) 일 때 c의 값은?', a:'3', card:2,
           why:'A = a+b로 놓으면 A²-4A+3 = (A-1)(A-3)입니다. 따라서 c = 3 이고, (a+b-1)(a+b-3)이에요.' }
       ]
+    },
+    {
+      id:11, unit:3, no:1, title:'이차방정식과 그 해', short:'x² 항이 남는 방정식, 대입하면 해가 보인다', tag:'이차방정식의 뜻',
+      intro:'이차방정식의 생김새를 알아보고, 수를 대입해 해인지 판별하며, 한 근이 주어졌을 때 미정계수를 구합니다.',
+      concepts:[
+        { k:'WHY', t:'방정식은 많은데 왜 이차방정식이라고 따로 부를까?', h:
+          '<p class="lead">가로가 세로보다 2 cm 긴 직사각형의 넓이가 24 cm²입니다. 세로를 x cm라 하면 어떻게 식을 세울까요?</p>' +
+          '<div class="fbox">x(x+2) = 24 &nbsp;→&nbsp; x² + 2x - 24 = 0</div>' +
+          '<p>괄호를 펴면 <b>x²</b>이 생깁니다. 이처럼 미지수를 곱해 <b>차수가 2인 항</b>이 남는 방정식이 이차방정식입니다.</p>' +
+          '<details class="ask"><summary>x² + 2x - 24 = 0에 x = 4를 넣으면 어떻게 될까요?</summary>' +
+          '<div class="ask-a">16 + 8 - 24 = <b>0</b>. 좌변과 우변이 같아지므로 x = 4는 방정식을 참이 되게 하는 값, 곧 <b>해</b>입니다. 실제로 세로 4 cm, 가로 6 cm이면 넓이는 24 cm²로 문제와도 맞습니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 이차방정식의 뜻과 해', h:
+          '<p class="lead">이차방정식은 <b>정리한 뒤</b> 차수로 판단합니다. 미지수가 1개이고, 좌변을 정리했을 때 ax² + bx + c = 0 (a, b, c는 상수, <b>a ≠ 0</b>) 꼴로 나타낼 수 있는 방정식이에요.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>방정식</span><span>정리한 꼴</span><span>판단</span></div>' +
+            '<div class="tr"><span>2x² - 3x + 1 = 0</span><span class="val">a=2, b=-3, c=1</span><span>이차방정식</span></div>' +
+            '<div class="tr"><span>x² = 5x</span><span class="val">x² - 5x = 0 (c=0)</span><span>이차방정식</span></div>' +
+            '<div class="tr"><span>(x+1)² = x² + 3x</span><span class="val">-x + 1 = 0</span><span>일차방정식</span></div>' +
+            '<div class="tr"><span>x(x+2) = x² + 4</span><span class="val">2x - 4 = 0</span><span>일차방정식</span></div>' +
+          '</div>' +
+          '<p><b>해(근)</b> — 방정식에 대입했을 때 참이 되게 하는 x의 값. 해를 찾는 가장 기본은 <b>대입해 보기</b>입니다.</p>' +
+          '<div class="fbox">x = 1일 때 1² - 5·1 + 6 = 2 ≠ 0 → 해가 아님<br>x = 2일 때 2² - 5·2 + 6 = 0 → 해</div>' +
+          '<p>이차방정식의 해는 <b>많아야 2개</b>입니다. (14강에서 해의 개수를 정하는 방법을 배워요.)</p>' +
+          '<details class="ask"><summary>(a-1)x² + 3x - 2 = 0이 이차방정식이 되려면 a는 어떤 수여야 할까요?</summary>' +
+          '<div class="ask-a">x²의 계수 a-1이 0이면 x² 항이 사라져 일차방정식이 됩니다. 그래서 <b>a - 1 ≠ 0, 곧 a ≠ 1</b>이어야 해요. 이차방정식에서 꼭 지켜야 하는 조건은 <b>a ≠ 0</b> 하나뿐입니다.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — x²이 보인다고 다 이차방정식은 아니다', h:
+          '<p class="lead">이차방정식 판별과 해 검사에서 자주 새는 네 곳입니다.</p>' +
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>(x+1)² = x² + 3x도 이차방정식</b> → 정리하면 -x + 1 = 0. <b>x² 항이 사라지면 일차방정식</b></li>' +
+            '<li><span class="ng">틀림</span> <b>(a-2)x² + x - 1 = 0은 항상 이차방정식</b> → <b>a ≠ 2</b>일 때만 이차방정식</li>' +
+            '<li><span class="ng">틀림</span> <b>x=1이 해인지 볼 때 부호를 대충</b> → x² - 5x + 6에 1을 넣으면 1 - 5 + 6 = 2. 꼼꼼히 계산</li>' +
+            '<li><span class="ng">틀림</span> <b>한 근이 x=-3일 때 3을 대입</b> → 부호까지 그대로 <b>-3</b>을 대입해야 합니다</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>x = 2가 x² + ax - 10 = 0의 한 근이라는 말은 무슨 뜻일까요?</summary>' +
+          '<div class="ask-a">x 자리에 <b>2를 넣으면 등식이 참</b>이 된다는 뜻입니다. 4 + 2a - 10 = 0 → 2a = 6 → a = 3. 이렇게 미정계수를 구한 뒤에는 다시 대입해 확인합니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'x = -2가 이차방정식 x² + ax - 6 = 0의 한 근일 때, a의 값을 구하시오.',
+        steps:[
+          '한 근이라는 말은 x = -2를 대입하면 등식이 참이 된다는 뜻입니다 → (-2)² + a·(-2) - 6 = 0',
+          '계산합니다 → 4 - 2a - 6 = 0 → -2a - 2 = 0',
+          'a에 대해 풉니다 → -2a = 2 → <b>a = -1</b>',
+          '(검산) x² - x - 6 = 0에 x = -2를 넣으면 4 + 2 - 6 = 0 ✓ (인수분해하면 (x+2)(x-3) = 0으로 다른 근은 x = 3)'
+        ],
+        concl:'한 근이 주어지면 <b>그 수를 x 자리에 그대로 대입</b>해 미정계수에 대한 방정식을 만들고, 구한 값을 다시 넣어 검산합니다.'
+      },
+      quiz:[
+        { t:'mc', q:'다음 중 x에 대한 <b>이차방정식이 아닌 것</b>은?', o:['2x² - 3x + 1 = 0','x² = 4x','(x+1)² = x² + 3x','x(x-2) = x - 1'], a:2, card:2,
+          why:'③은 양변을 정리하면 x²+2x+1 = x²+3x → -x+1 = 0, 즉 x = 1인 일차방정식입니다. 나머지는 정리했을 때 x² 항이 남아요. ④는 x²-3x+1 = 0이 됩니다.' },
+        { t:'mc', q:'x = -1이 해가 되는 방정식은?', o:['x² + 2x - 3 = 0','x² - x + 2 = 0','x² + 2x + 1 = 0','x² - 2x + 1 = 0'], a:2, card:1,
+          why:'x = -1을 넣어 봅니다. ③은 (-1)² + 2·(-1) + 1 = 1 - 2 + 1 = 0으로 참입니다. ①은 1 - 2 - 3 = -4, ②는 1 + 1 + 2 = 4, ④는 1 + 2 + 1 = 4라서 모두 해가 아니에요.' },
+        { t:'pad', q:'x = 2가 x² + ax - 8 = 0의 한 근일 때, a의 값은?', a:'2', card:1,
+          why:'x = 2를 대입하면 4 + 2a - 8 = 0 → 2a = 4 → a = 2입니다. 확인: x² + 2x - 8 = (x+4)(x-2) = 0이므로 x = 2가 정말 한 근이에요.' }
+      ]
+    },
+    {
+      id:12, unit:3, no:2, title:'인수분해를 이용한 이차방정식의 풀이', short:'곱이 0이면 두 인수 중 하나는 0', tag:'인수분해로 풀기',
+      intro:'곱이 0이 되는 성질로 이차방정식을 풀고, 중근과 양변을 x로 나누면 안 되는 이유를 확인합니다.',
+      concepts:[
+        { k:'WHY', t:'AB = 0이면 A = 0 또는 B = 0 — 왜 그럴까?', h:
+          '<p class="lead">두 수 A, B의 곱이 0입니다. A도 B도 0이 아닐 수 있을까요?</p>' +
+          '<p>0이 아닌 두 수를 곱하면 0이 될 수 없습니다. 예를 들어 2 × 3 = 6 ≠ 0이죠. 그래서 <b>곱이 0이면 두 인수 중 적어도 하나는 0</b>입니다.</p>' +
+          '<div class="fbox big">AB = 0 &nbsp;⇔&nbsp; A = 0 또는 B = 0</div>' +
+          '<p>그래서 좌변을 (일차식) × (일차식) 꼴로 <b>인수분해</b>하면 해가 바로 보입니다.</p>' +
+          '<div class="fbox">(x - 2)(x - 3) = 0 → x - 2 = 0 또는 x - 3 = 0 → x = 2 또는 3</div>' +
+          '<details class="ask"><summary>(x-2)(x-3) = 6이면 x-2 = 6 또는 x-3 = 6이라고 해도 될까요?</summary>' +
+          '<div class="ask-a">안 됩니다! 이 성질은 <b>곱이 0일 때만</b> 성립합니다. (x-2)(x-3) = 6은 먼저 전개해서 x²-5x+6 = 6 → x²-5x = 0 → x(x-5) = 0 → x = 0 또는 5로 풀어야 해요.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 세 단계와 중근', h:
+          '<p class="lead">풀이 순서는 언제나 같습니다. ① <b>우변을 0으로</b> ② <b>좌변을 인수분해</b> ③ <b>A = 0 또는 B = 0</b></p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>방정식</span><span>인수분해</span><span>해</span></div>' +
+            '<div class="tr"><span>x² - 5x + 6 = 0</span><span class="val">(x-2)(x-3) = 0</span><span class="val">x = 2 또는 3</span></div>' +
+            '<div class="tr"><span>x² + 2x = 0</span><span class="val">x(x+2) = 0</span><span class="val">x = 0 또는 -2</span></div>' +
+            '<div class="tr"><span>x² - 4 = 0</span><span class="val">(x+2)(x-2) = 0</span><span class="val">x = -2 또는 2</span></div>' +
+            '<div class="tr"><span>x² - 6x + 9 = 0</span><span class="val">(x-3)² = 0</span><span class="val">x = 3 (중근)</span></div>' +
+          '</div>' +
+          '<div class="fbox">중근 : (x - p)² = 0 → x - p = 0이 두 번 → <b>x = p (중근)</b></div>' +
+          '<p>해가 하나뿐인 것처럼 보여도 이차방정식에서는 <b>중근</b>이라고 부릅니다. 좌변이 완전제곱식 (x - p)²로 인수분해되면 중근이에요. 예를 들어 x² - 8x + a가 완전제곱식이 되려면 a = 4² = 16입니다.</p>' +
+          '<details class="ask"><summary>x² = 4x에서 양변을 x로 나누면 왜 안 될까요?</summary>' +
+          '<div class="ask-a">x = 0일 때는 양변을 x로 나누는 것이 <b>0으로 나누는 것</b>이라 할 수 없고, x = 0은 정말로 해입니다. <b>x² - 4x = 0 → x(x-4) = 0 → x = 0 또는 4</b>로 풀어야 해를 잃지 않아요.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 0으로 나누기와 부호', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>x² = 4x → x = 4</b> → 양변을 x로 나누면 <b>x = 0</b>을 잃습니다. <b>x = 0 또는 4</b></li>' +
+            '<li><span class="ng">틀림</span> <b>x² = 16 → x = 4</b> → x² - 16 = 0 → (x+4)(x-4) = 0 → <b>x = ±4</b></li>' +
+            '<li><span class="ng">틀림</span> <b>(x-2)(x-3) = 6 → x = 8 또는 9</b> → 우변이 0이 아니면 인수분해 성질을 쓰지 못합니다. <b>0으로 정리한 뒤</b> 풀기</li>' +
+            '<li><span class="ng">틀림</span> <b>(x+2)(x-3) = 0 → x = 2 또는 -3</b> → x+2 = 0이면 <b>x = -2</b>, x-3 = 0이면 <b>x = 3</b></li>' +
+          '</ul>' +
+          '<details class="ask"><summary>x(x-1) = 6을 풀 때, 인수분해하면 (x-3)(x+2)인지 어떻게 확인할까요?</summary>' +
+          '<div class="ask-a">먼저 전개해 x² - x - 6 = 0을 만듭니다. 곱해서 -6, 더해서 -1인 두 수는 -3과 2이므로 (x-3)(x+2) = 0. 확인은 (x-3)(x+2)를 다시 전개해 x²-x-6이 되는지 보면 됩니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'x² = 5x를 푸시오.',
+        steps:[
+          '양변을 x로 나누면 안 됩니다. x = 0이 해인지 아직 모르기 때문이에요 → x를 한 변으로 옮겨 <b>x² - 5x = 0</b>',
+          '공통인수 x로 묶어 인수분해 → <b>x(x - 5) = 0</b>',
+          '곱이 0이므로 x = 0 또는 x - 5 = 0',
+          '따라서 <b>x = 0 또는 x = 5</b> (검산: 0² = 5·0 ✓, 5² = 25 = 5·5 ✓)'
+        ],
+        concl:'우변을 0으로 정리하고 공통인수를 묶으면 x = 0인 해가 저절로 드러납니다. <b>문자로 나누기보다 이항해서 인수분해</b>하세요.'
+      },
+      quiz:[
+        { t:'mc', q:'방정식 x² + 3x = 0의 해는?', o:['x = -3','x = 3 또는 x = 0','x = 0 또는 x = -3','x = 0'], a:2, card:1,
+          why:'x로 묶으면 x(x + 3) = 0입니다. x = 0 또는 x + 3 = 0 → x = -3. 한쪽 해만 쓰거나 부호를 바꾸지 않도록 해요.' },
+        { t:'mc', q:'방정식 x(x - 1) = 6의 해는?', o:['x = 3 또는 x = -2','x = 6 또는 x = -1','x = 2 또는 x = -3','x = 1 또는 x = 6'], a:0, card:2,
+          why:'우변이 0이 아니므로 먼저 정리합니다. x² - x - 6 = 0 → (x - 3)(x + 2) = 0 → x = 3 또는 x = -2. 확인: 3·2 = 6, (-2)·(-3) = 6 ✓' },
+        { t:'pad', q:'이차방정식 x² - 10x + 25 = 0의 중근을 x = a라 할 때, a의 값은?', a:'5', card:1,
+          why:'x² - 10x + 25 = (x - 5)²이므로 (x - 5)² = 0 → x = 5. 해가 하나뿐이지만 중근이라고 합니다.' }
+      ]
+    },
+    {
+      id:13, unit:3, no:3, title:'제곱근과 완전제곱식을 이용한 풀이', short:'(x-p)² = q 꼴로 바꾸면 제곱근으로 푼다', tag:'제곱근으로 풀기',
+      intro:'(x-p)² = q 꼴에서 제곱근을 이용해 풀고, 완전제곱식으로 변형해 이차방정식을 풉니다.',
+      concepts:[
+        { k:'WHY', t:'x² = 4의 해는 왜 하나가 아닐까?', h:
+          '<p class="lead">x² = 4를 만족하는 x는 무엇일까요? 2만 있을까요?</p>' +
+          '<svg class="fig" viewBox="0 0 300 170" role="img" aria-label="포물선 y는 x제곱 빼기 4이고 x축과 -2와 2에서 만나는 그림">' +
+            '<line class="ax" x1="28" y1="95" x2="272" y2="95"/>' +
+            '<line class="ax" x1="150" y1="14" x2="150" y2="160"/>' +
+            '<path class="mintln" d="M73 14 Q103 147 150 147 Q197 147 227 14"/>' +
+            '<circle class="f-gold" cx="97" cy="95" r="3.6"/>' +
+            '<circle class="f-gold" cx="203" cy="95" r="3.6"/>' +
+            '<text x="90" y="112" text-anchor="middle" class="f-key">-2</text>' +
+            '<text x="210" y="112" text-anchor="middle" class="f-key">2</text>' +
+            '<text x="264" y="88" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="157" y="24" text-anchor="start" class="f-cap">y</text>' +
+            '<text x="34" y="34" text-anchor="start" class="f-key">y = x² - 4</text>' +
+          '</svg>' +
+          '<p>2² = 4이고, (-2)² = 4입니다. 제곱해서 4가 되는 수는 <b>2와 -2 두 개</b>예요. 그림에서는 포물선 y = x² - 4가 x축과 만나는 -2, 2에서 y = 0이 됩니다.</p>' +
+          '<div class="fbox big">x² = k &nbsp;→&nbsp; k &gt; 0이면 x = ±√k</div>' +
+          '<details class="ask"><summary>그렇다면 x² = 0과 x² = -4의 해는 몇 개일까요?</summary>' +
+          '<div class="ask-a">x² = 0은 x = 0 하나(중근)입니다. x² = -4는 제곱해서 음수가 되는 실수가 없으므로 <b>해가 없습니다</b>. 그래서 제곱근을 이용할 때는 오른쪽 수의 <b>부호</b>를 먼저 봅니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — (x-p)² = q 꼴과 완전제곱식', h:
+          '<p class="lead"><b>① (x - p)² = q 꼴</b> — 양변에 제곱근을 취합니다. 이때 <b>±</b>를 잊지 않습니다.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>q의 부호</span><span>해</span><span>예</span></div>' +
+            '<div class="tr"><span>q &gt; 0</span><span class="val">x = p ± √q · 2개</span><span class="val">(x-3)² = 16 → 7 또는 -1</span></div>' +
+            '<div class="tr"><span>q = 0</span><span class="val">x = p · 중근</span><span class="val">(x-1)² = 0 → x = 1</span></div>' +
+            '<div class="tr"><span>q &lt; 0</span><span class="val">해가 없다</span><span class="val">(x+1)² = -4 → 없음</span></div>' +
+          '</div>' +
+          '<div class="fbox">(x-3)² = 16 → x-3 = ±4 → x = 7 또는 x = -1<br>(x+2)² = 5 → x+2 = ±√5 → x = -2 ± √5</div>' +
+          '<p><b>② 완전제곱식으로 변형</b> — x²+2ax+a² = (x+a)²를 거꾸로 이용합니다. x의 계수 <b>절반의 제곱</b>을 양변에 더해요.</p>' +
+          '<div class="fbox">x² + 6x - 4 = 0 → x² + 6x = 4 → x² + 6x + 3² = 4 + 9<br>(x + 3)² = 13 → x = -3 ± √13</div>' +
+          '<p><b>③</b> 이차항의 계수가 1이 아니면 <b>양변을 그 수로 나눠</b> 계수를 1로 만든 뒤 시작합니다.</p>' +
+          '<div class="fbox">2x² - 4x - 6 = 0 → x² - 2x - 3 = 0 → (x - 1)² = 4 → x = 3 또는 -1</div>' +
+          '<details class="ask"><summary>x² + 8x = 5에서 양변에 왜 16을 더할까요?</summary>' +
+          '<div class="ask-a">x의 계수 8의 절반은 4이고 그 제곱이 16입니다. x² + 8x + 16 = (x + 4)²로 <b>완전제곱식</b>이 되기 때문이에요. 8을 그대로 더하면 5 + 8 = 13이 되지만 x² + 8x + 8은 (x+4)²이 아니므로 틀립니다. 바르게 더하면 (x+4)² = 21, x = -4 ± ' + R('21') + '입니다.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — ±를 빠뜨리면 해를 잃는다', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>x² = 9 → x = 3</b> → (-3)² = 9도 참. <b>x = ±3</b></li>' +
+            '<li><span class="ng">틀림</span> <b>(x-4)² = 5 → x = 4 + √5</b> → <b>x = 4 ± √5</b> 두 해가 있습니다</li>' +
+            '<li><span class="ng">틀림</span> <b>(x-1)² = -4 → x = 1 ± 2</b> → 제곱은 음수가 될 수 없으므로 <b>해 없음</b></li>' +
+            '<li><span class="ng">틀림</span> <b>x² + 6x = 7 양변에 6을 더하기</b> → x의 계수 <b>절반 3의 제곱 9</b>를 더해야 (x+3)² = 16</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>(x+2)² = 4를 풀면 x = 0 또는 x = -4일까요?</summary>' +
+          '<div class="ask-a">맞습니다! x+2 = ±2이므로 x+2 = 2 → x = 0, x+2 = -2 → x = -4. 확인: (0+2)² = 4 ✓, (-4+2)² = 4 ✓. x+2 = 2만 보고 x = 0이라고 하면 해 하나를 잃어요.</div></details>'
+        }
+      ],
+      example:{
+        q:'x² + 6x - 3 = 0을 푸시오.',
+        steps:[
+          '상수항을 옮기고, x의 계수 6의 절반 3을 제곱한 9를 양변에 더합니다 → x² + 6x + 9 = 3 + 9 = 12',
+          '좌변이 완전제곱식이 됩니다 → (x + 3)² = 12',
+          '양변에 제곱근을 취합니다. ±를 잊지 않습니다 → x + 3 = ±√12 = ±2√3',
+          '따라서 <b>x = -3 ± 2√3</b> (검산: x ≈ 0.464일 때 0.215 + 2.784 - 3 ≈ 0)'
+        ],
+        concl:'① 상수항을 오른쪽으로 ② x 계수의 절반을 제곱해 양변에 더하기 ③ 완전제곱식으로 쓰기 ④ 양변에 제곱근을 취하기(±). 이 순서가 다음 강의 근의 공식이 됩니다.'
+      },
+      quiz:[
+        { t:'mc', q:'방정식 (x - 3)² = 25의 해는?', o:['x = 8','x = 8 또는 x = 2','x = 8 또는 x = -2','x = 5 또는 x = -5'], a:2, card:1,
+          why:'x - 3 = ±5이므로 x - 3 = 5 → x = 8, x - 3 = -5 → x = -2입니다. 양변에 제곱근을 취할 때 ±를 꼭 챙기세요.' },
+        { t:'mc', q:'방정식 x² + 4x - 1 = 0의 해는?', o:['x = 2 ± √5','x = -2 ± √5','x = -2 ± √3','x = 4 ± √5'], a:1, card:1,
+          why:'x² + 4x = 1 → 양변에 4의 절반 2를 제곱한 4를 더하면 (x + 2)² = 5 → x = -2 ± √5입니다. 4를 그대로 더해 (x+2)² = 3으로 쓰지 않도록 해요.' },
+        { t:'pad', q:'방정식 (x + 3)² = 16의 두 해 중 작은 수는?', a:'-7', card:2,
+          why:'x + 3 = ±4이므로 x = 1 또는 x = -7입니다. 작은 해는 -7이에요. x + 3 = 4만 풀면 x = 1만 나와 다른 해를 놓칩니다.' }
+      ]
+    },
+    {
+      id:14, unit:3, no:4, title:'근의 공식과 근의 개수', short:'b²-4ac의 부호가 근의 개수를 정한다', tag:'근의 공식 · 판별식',
+      intro:'완전제곱식 변형에서 근의 공식을 만들고, 판별식으로 근의 개수를 판별하며, 복잡한 방정식을 정리해 풉니다.',
+      concepts:[
+        { k:'WHY', t:'어떤 이차방정식이든 풀 수 있는 공식이 있을까?', h:
+          '<p class="lead">x² + 6x - 3 = 0은 완전제곱식으로 풀었습니다. 그런데 계수 a, b, c가 글자여도 똑같이 할 수 있지 않을까요?</p>' +
+          '<p>ax² + bx + c = 0 (a ≠ 0)에서 이차항 계수를 1로 만들고 완전제곱식으로 바꿔 봅니다.</p>' +
+          '<div class="fbox">ax² + bx + c = 0 → x² + ' + FR('b', 'a') + 'x = -' + FR('c', 'a') + ' → (x + ' + FR('b', '2a') + ')² = ' + FR('b² - 4ac', '4a²') + '</div>' +
+          '<p>양변에 제곱근을 취하면 x + ' + FR('b', '2a') + ' = ±' + FR(R('b² - 4ac'), '2a') + ' 꼴이 됩니다. ±가 양쪽 부호를 모두 담으므로 a의 부호에 따라 따로 나눌 필요가 없어요. 왼쪽 항을 이항해 분모를 하나로 묶으면</p>' +
+          '<div class="fbox big">x = ' + FR('-b ± ' + R('b² - 4ac'), '2a') + '</div>' +
+          '<details class="ask"><summary>공식 속 뿌리 안의 b²-4ac가 음수이면 무슨 일이 생길까요?</summary>' +
+          '<div class="ask-a">(x + b/2a)² = (음수)가 됩니다. 왼쪽은 제곱이라 0 이상인데 오른쪽이 음수이니 참이 되는 실수 x는 없습니다. 그래서 <b>해가 없습니다</b>. 이 값 b²-4ac에는 <b>판별식 D</b>라는 이름이 붙어요.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 근의 공식, 판별식, 짝수 공식', h:
+          '<p class="lead"><b>① 근의 공식</b> — a ≠ 0인 모든 이차방정식에 씁니다.</p>' +
+          '<div class="fbox big">x = ' + FR('-b ± ' + R('b² - 4ac'), '2a') + '</div>' +
+          '<p><b>② 판별식 D = b² - 4ac</b> — 뿌리 안의 부호가 근의 개수를 정합니다.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>판별식</span><span>근의 개수</span><span>예</span></div>' +
+            '<div class="tr"><span>D &gt; 0</span><span>서로 다른 두 근</span><span class="val">x²-5x+6=0 · D=1</span></div>' +
+            '<div class="tr"><span>D = 0</span><span>중근 (한 개)</span><span class="val">x²-6x+9=0 · D=0</span></div>' +
+            '<div class="tr"><span>D &lt; 0</span><span>근이 없다</span><span class="val">x²+x+2=0 · D=-7</span></div>' +
+          '</div>' +
+          '<p><b>③ 짝수 공식</b> — b가 2b′ (짝수)일 때만 씁니다. 계산이 짧아집니다.</p>' +
+          '<div class="fbox">b = 2b′일 때 &nbsp; x = ' + FR('-b′ ± ' + R('b′² - ac'), 'a') + '<br>x² - 4x + 1 = 0 → b′ = -2 → x = 2 ± ' + R('4 - 1') + ' = 2 ± ' + R('3') + '</div>' +
+          '<p><b>④ 복잡한 방정식</b> — 괄호를 펴고 이항해 <b>ax² + bx + c = 0 꼴</b>로 정리한 뒤 공식을 씁니다. 계수가 분수·소수이면 양변에 수를 곱해 정수로 만들어요.</p>' +
+          '<div class="fbox">0.1x² - 0.3x + 0.2 = 0 → ×10 → x² - 3x + 2 = 0<br>&nbsp;&nbsp;→ (x-1)(x-2) = 0 → x = 1 또는 2<br>' + FR(1, 2) + 'x² - ' + FR(1, 3) + 'x = 0 → ×6 → x(3x-2) = 0 → x = 0 또는 ' + FR(2, 3) + '<br>(x+1)(x-3) = 5 → x² - 2x - 8 = 0<br>&nbsp;&nbsp;→ (x-4)(x+2) = 0 → x = 4 또는 -2</div>' +
+          '<p>정리한 뒤 인수분해가 쉽게 되면 인수분해로, 어렵거나 계수가 지저분하면 근의 공식으로 풉니다.</p>' +
+          '<details class="ask"><summary>0.1x² - 0.3x + 0.2 = 0에 근의 공식을 그대로 써도 될까요?</summary>' +
+          '<div class="ask-a">쓸 수는 있지만 10을 곱해 x² - 3x + 2 = 0으로 정수 계수를 만드는 편이 훨씬 안전합니다. 그러면 (x-1)(x-2) = 0으로 바로 인수분해되어 x = 1 또는 2가 나와요.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 부호와 공식의 조건', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>x² + 3x + 1 = 0에 짝수 공식</b> → b = 3은 홀수라 쓸 수 없습니다. 근의 공식으로 <b>x = ' + FR('-3 ± ' + R('5'), '2') + '</b></li>' +
+            '<li><span class="ng">틀림</span> <b>x² - 4x + 1 = 0에서 -b = -4</b> → b = -4이므로 -b = <b>+4</b>. 짝수 공식이면 x = 2 ± ' + R('3') + '</li>' +
+            '<li><span class="ng">틀림</span> <b>x² - 2x - 3 = 0의 D = (-2)² - 4·1·(-3) = 4 - 12 = -8</b> → 부호가 반대입니다. D = 4 + 12 = <b>16</b></li>' +
+            '<li><span class="ng">틀림</span> <b>D &lt; 0이면 x = 0</b> → 뿌리 안이 음수라 <b>근이 없습니다</b>. D = 0일 때가 중근 하나예요</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>판별식 D의 부호만으로 근의 개수를 알 수 있는 이유는?</summary>' +
+          '<div class="ask-a">근의 공식에서 x = ' + FR('-b ± ' + R('D'), '2a') + ' 입니다. D &gt; 0이면 √D가 0이 아니어서 ± 두 값, D = 0이면 ±0이 되어 한 값(중근), D &lt; 0이면 √D가 실수가 아니어서 해가 없습니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'2x² - 6x + 1 = 0을 근의 공식으로 푸시오.',
+        steps:[
+          'a = 2, b = -6, c = 1입니다. 먼저 판별식으로 근의 개수를 봅니다 → D = (-6)² - 4·2·1 = 36 - 8 = 28 &gt; 0 → 서로 다른 두 근',
+          '근의 공식에 넣습니다 → x = ' + FR('6 ± ' + R('28'), '4') + ' &nbsp; (-b = -(-6) = 6임을 확인)',
+          '√28 = 2√7로 간단히 하고 분자·분모를 2로 약분 → x = ' + FR('3 ± ' + R('7'), '2') + ' (짝수 공식으로도 b′ = -3 → x = ' + FR('3 ± ' + R('9 - 2'), '2') + ')',
+          '따라서 <b>x = ' + FR('3 + ' + R('7'), '2') + ' 또는 ' + FR('3 - ' + R('7'), '2') + '</b> (검산: x ≈ 2.823일 때 2·7.97 - 6·2.823 + 1 ≈ 0)'
+        ],
+        concl:'공식은 a, b, c를 정확히 읽어 넣는 일입니다. 넣기 전에 <b>판별식으로 근의 개수</b>를 먼저 확인하면 √(음수)를 쓰는 실수를 막고, 마지막에 <b>√ 안을 간단히, 분수를 약분</b>합니다.'
+      },
+      quiz:[
+        { t:'mc', q:'이차방정식 x² - 2x - 3 = 0의 판별식 D의 값은?', o:['-8','16','4','10'], a:1, card:2,
+          why:'D = b² - 4ac = (-2)² - 4·1·(-3) = 4 + 12 = 16입니다. c = -3의 부호를 빼먹으면 -8이 되어 틀려요. D &gt; 0이므로 서로 다른 두 근을 가집니다.' },
+        { t:'mc', q:'이차방정식 2x² + 4x + 5 = 0의 근의 개수는?', o:['서로 다른 두 근','중근','근이 없다','알 수 없다'], a:2, card:1,
+          why:'D = 4² - 4·2·5 = 16 - 40 = -24 &lt; 0입니다. 판별식이 음수이면 근이 없습니다.' },
+        { t:'pad', q:'이차방정식 x² + kx + 9 = 0이 중근을 갖도록 하는 양수 k의 값은?', a:'6', card:1,
+          why:'중근을 가지려면 D = 0이어야 합니다. D = k² - 4·1·9 = k² - 36 = 0 → k = ±6. 양수이므로 k = 6입니다. (k = 6이면 (x+3)² = 0, k = -6이면 (x-3)² = 0으로 둘 다 중근이에요.)' }
+      ]
+    },
+    {
+      id:15, unit:3, no:5, title:'이차방정식의 활용', short:'구한 해가 문제의 조건에 맞는지 확인', tag:'활용 문제',
+      intro:'연속하는 수, 도형, 높이 문제에서 미지수를 정하고 식을 세워 풀며, 해가 문제의 조건에 맞는지 확인합니다.',
+      concepts:[
+        { k:'WHY', t:'구한 해를 그대로 답이라고 하면 안 되는 이유는?', h:
+          '<p class="lead">가로가 세로보다 2 cm 긴 직사각형의 넓이가 24 cm²입니다. 세로를 x cm라 하면 x(x+2) = 24, 정리하면 x² + 2x - 24 = 0입니다.</p>' +
+          '<p>인수분해하면 (x + 6)(x - 4) = 0 → x = -6 또는 x = 4. 둘 다 답일까요?</p>' +
+          '<div class="fbox">x = -6은 길이가 될 수 없고, x = 4만 타당 → 세로 4 cm, 가로 6 cm</div>' +
+          '<details class="ask"><summary>x = -6은 왜 답이 아닐까요?</summary>' +
+          '<div class="ask-a">식을 세우는 것은 맞았지만 x가 <b>길이</b>이므로 x &gt; 0이어야 합니다. 이렇게 <b>문제의 조건</b>에 맞지 않는 해는 버립니다. 이차방정식은 해가 두 개까지 나오기 때문에 활용 문제에서는 <b>확인</b>이 풀이의 한 단계입니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 네 단계와 대표 유형', h:
+          '<p class="lead">활용 문제는 언제나 같은 순서입니다. ① <b>미지수 정하기</b> ② <b>식 세우기</b> ③ <b>정리해서 풀기</b> ④ <b>해의 적합성 확인</b></p>' +
+          '<div class="fbox">연속하는 두 자연수: x(x+1) = 56 → x²+x-56 = 0 → (x+8)(x-7) = 0 → x = 7 → 7, 8</div>' +
+          '<div class="fbox">직사각형: 둘레 20, 넓이 24 → x(10-x) = 24 → x²-10x+24 = 0 → x = 4 또는 6 → 가로 6, 세로 4</div>' +
+          '<div class="fbox">높이: h = 20t - 5t²에서 h = 15 → t²-4t+3 = 0 → t = 1 또는 3 (올라갈 때와 내려올 때)</div>' +
+          '<p>· 길이는 <b>x &gt; 0</b>, 자연수는 <b>x가 자연수</b>, 시간은 <b>t ≥ 0</b>처럼 조건을 먼저 적어 둡니다.</p>' +
+          '<p>· 두 해가 <b>모두</b> 문제에 맞으면 둘 다 답으로 적습니다.</p>' +
+          '<details class="ask"><summary>둘레 20 cm, 넓이 24 cm²인 직사각형에서 x = 4와 x = 6이 둘 다 나오면 어느 것이 답일까요?</summary>' +
+          '<div class="ask-a">둘 다 답입니다. x를 한 변이라 하면 나머지 한 변은 10 - x이므로 (4, 6) 또는 (6, 4)로 <b>같은 직사각형</b>이에요. "가로와 세로의 길이"를 구하라고 했으므로 6 cm와 4 cm로 정리해 쓰면 됩니다.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 조건에 맞는 해만 남기기', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>길이인데 x = -6도 답</b> → 길이는 양수이므로 <b>-6은 버립니다</b></li>' +
+            '<li><span class="ng">틀림</span> <b>가로가 세로보다 2 cm 길다 → x(x-2) = 24</b> → 가로는 x + 2이므로 <b>x(x+2) = 24</b></li>' +
+            '<li><span class="ng">틀림</span> <b>높이 15 m가 되는 때는 1초뿐</b> → 올라갈 때 1초, 내려올 때 3초로 <b>두 번</b>입니다</li>' +
+            '<li><span class="ng">틀림</span> <b>연속하는 두 자연수를 x, x+2</b> → 2씩 차이는 <b>짝수</b>입니다. 자연수는 x, x+1</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>구한 해가 문제에 맞는지 30초에 확인하는 방법은?</summary>' +
+          '<div class="ask-a">해를 <b>원래 문제의 문장에 다시 넣어</b> 봅니다. 예를 들어 세로 4 cm면 가로 6 cm, 넓이는 24 cm²로 문제와 같은지 확인합니다. 식만 검산하지 말고 <b>문제 상황</b>에서 확인하세요.</div></details>'
+        }
+      ],
+      example:{
+        q:'지면에서 초속 20 m로 똑바로 쏘아 올린 공의 t초 후 높이가 h = 20t - 5t² m입니다. 공의 높이가 15 m가 되는 때를 모두 구하시오.',
+        steps:[
+          '높이가 15 m라는 조건을 식으로 → 20t - 5t² = 15',
+          't² 꼴로 정리합니다. 양변을 -5로 나누면 → t² - 4t + 3 = 0',
+          '인수분해 → (t - 1)(t - 3) = 0 → t = 1 또는 t = 3',
+          '확인: t = 1, 3은 모두 0 이상이고 높이도 20·1 - 5·1 = 15 ✓, 20·3 - 5·9 = 15 ✓ → <b>1초 후 또는 3초 후</b> (1초는 올라갈 때, 3초는 내려올 때)'
+        ],
+        concl:'문장을 식으로 → 0 = 꼴로 정리 → 인수분해나 공식으로 풀이 → <b>문제의 조건에 맞는지 확인</b>. 두 해가 모두 타당하면 둘 다 답으로 적습니다.'
+      },
+      quiz:[
+        { t:'mc', q:'연속하는 두 자연수의 곱이 72일 때, 두 자연수의 합은?', o:['17','16','18','15'], a:0, card:1,
+          why:'작은 수를 x라 하면 x(x+1) = 72 → x² + x - 72 = 0 → (x-8)(x+9) = 0 → x = 8 (자연수). 두 자연수는 8과 9이므로 합은 17입니다.' },
+        { t:'mc', q:'둘레의 길이가 28 cm이고 넓이가 48 cm²인 직사각형의 두 변의 길이는?', o:['4 cm, 10 cm','6 cm, 8 cm','5 cm, 9 cm','6 cm, 12 cm'], a:1, card:1,
+          why:'가로와 세로의 합은 둘레의 절반인 14 cm입니다. 한 변을 x라 하면 x(14 - x) = 48 → x² - 14x + 48 = 0 → (x-6)(x-8) = 0 → x = 6 또는 8. 따라서 두 변은 6 cm와 8 cm입니다.' },
+        { t:'pad', q:'가로가 세로보다 3 cm 긴 직사각형의 넓이가 40 cm²일 때, 세로의 길이는 몇 cm인가?', a:'5', card:2,
+          why:'세로를 x cm라 하면 x(x + 3) = 40 → x² + 3x - 40 = 0 → (x + 8)(x - 5) = 0 → x = -8 또는 5. 길이는 양수이므로 x = 5 cm입니다. -8은 조건에 맞지 않아 버립니다.' }
+      ]
     }
   ];
   var UNITS = [
@@ -1136,7 +1440,10 @@ details.ask .ask-a b{color:var(--mint)}
       fx:'<span class="fx">√<span class="vin">a²</span> = |a|</span>' },
     { id:2, no:'2단원', name:'다항식의 곱셈과 인수분해', h1:'다항식의 곱셈과 <span class="hl">인수분해</span>',
       sub:'리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 전개에서 인수분해까지',
-      fx:'<span class="fx sm">(a+b)² = a² + 2ab + b²</span>' }
+      fx:'<span class="fx sm">(a+b)² = a² + 2ab + b²</span>' },
+    { id:3, no:'3단원', name:'이차방정식', h1:'이차<span class="hl">방정식</span>',
+      sub:'리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 인수분해에서 근의 공식, 활용까지',
+      fx:'<span class="fx sm">x = ' + FR('-b ± ' + R('b² - 4ac'), '2a') + '</span>', fxCls:'frac' }
   ];
 
   var done = {}, scores = {};
@@ -1185,6 +1492,7 @@ details.ask .ask-a b{color:var(--mint)}
     $('#heroEyebrow').textContent = '중3 · 1학기 · ' + u.no;
     $('#heroTitle').innerHTML = u.h1;
     $('#heroSub').textContent = u.sub;
+    $('#heroFormula').className = 'hero-formula' + (u.fxCls ? ' ' + u.fxCls : '');
     $('#heroFormula').innerHTML = u.fx +
       '<svg class="scrawl" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 90 11, 130 4 S 176 2, 198 7"/></svg>';
     $('#unitTabs').innerHTML = UNITS.map(function(v){
