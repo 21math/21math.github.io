@@ -464,6 +464,7 @@ details.ask .ask-a b{color:var(--mint)}
 @media (min-Width:820px){
   .utabs{padding:18px 18px 2px}
 }
+.unit-total{margin:7px 14px 0;text-align:right;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.02em;color:var(--muted)}
 .hero-formula.frac{padding-bottom:30px}
 .hero-formula.frac .fx{line-height:1.1}
 .hero-formula.frac .fr{vertical-align:-.42em}
@@ -504,6 +505,7 @@ details.ask .ask-a b{color:var(--mint)}
     </section>
 
     <div class="utabs" id="unitTabs" role="tablist" aria-label="단원 선택"></div>
+    <p class="unit-total" id="unitTotal"></p>
 
     <div class="list-head">
       <h2 id="listTitle">1단원 강의 목록</h2>
@@ -1492,6 +1494,7 @@ details.ask .ask-a b{color:var(--mint)}
     $('#heroEyebrow').textContent = '중3 · 1학기 · ' + u.no;
     $('#heroTitle').innerHTML = u.h1;
     $('#heroSub').textContent = u.sub;
+    $('#unitTotal').textContent = '전체 1~' + UNITS.length + '단원 · ' + LECTURES.length + '강 · 단원을 눌러 이동';
     $('#heroFormula').className = 'hero-formula' + (u.fxCls ? ' ' + u.fxCls : '');
     $('#heroFormula').innerHTML = u.fx +
       '<svg class="scrawl" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 40 2, 90 11, 130 4 S 176 2, 198 7"/></svg>';
