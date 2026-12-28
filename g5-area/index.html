@@ -1,0 +1,2189 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF3E2">
+<title>21math 다각형의 둘레와 넓이 실험실 · 초5</title>
+<meta name="description" content="모눈 위에서 둘레와 넓이를 구분하고, 잘라 붙여 평행사변형·삼각형·사다리꼴·마름모의 넓이 공식을 스스로 발견하는 초5 수학 5-1 「다각형의 둘레와 넓이」 인터랙티브 학습 실험실. 21math 이원수학.">
+<style>
+/* 21math 이원수학 · 초4 삼각형 실험실
+   ─ 화면의 재료: 따뜻한 크림빛 책상 위에 놓인 "1cm 모눈 판과 삼각형 틀".
+     변은 네이비(#16273F), 같은 변은 민트(#1F8A7E), 각은 민트(예각)·골드(직각)·코랄(둔각),
+     카드는 설명 쪽지(#FFFDF6), 글씨는 21math 네이비(#16273F). */
+:root{
+  color-scheme: light;
+  --bg:#FBF3E2; --bg-2:#F7EAD1;
+  --paper:#FFFDF6; --paper-2:#FFFAEC; --sheet:#FFFFFF;
+  --ink:#16273F; --ink-2:#3A4A62; --muted:#5B687C;
+  --gold:#C99A3C; --gold-d:#8E6A1C; --navy:#16273F;
+  --mint:#4DB6AC; --mint-l:#80CBC4; --butter:#F4B942; --butter-l:#FFE082;
+  --coral:#EF6C57; --coral-d:#C2452F;
+  --line:rgba(22,39,63,.13); --line-2:rgba(22,39,63,.26);
+  --ok:#0C7457; --ok-bg:#E3F4ED; --ok-ln:rgba(12,116,87,.42);
+  --bad:#A8331E; --bad-bg:#FDECE6; --bad-ln:rgba(184,61,39,.35);
+  --sh:0 1px 0 rgba(22,39,63,.03), 0 16px 34px -26px rgba(22,39,63,.55);
+  --sh-soft:0 1px 0 rgba(22,39,63,.03), 0 8px 20px -16px rgba(22,39,63,.5);
+  --r:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(rgba(201,154,60,.14) 1px, transparent 1.3px), linear-gradient(180deg,#FCF5E6 0%,#F9EFD9 100%);
+  background-size:20px 20px, 100% 100%;background-attachment:fixed;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid rgba(22,39,63,.45);outline-offset:2px}
+.app{max-width:1080px;margin:0 auto;min-height:100dvh;padding:0 10px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+
+/* ---------- topbar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 2px 6px}
+.bmark{width:36px;height:36px;border-radius:11px;background:var(--navy);color:#F3C873;display:grid;place-items:center;font-family:'Jua','Pretendard',sans-serif;font-weight:900;font-size:17px;letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);flex:none}
+.btxt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.btxt b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.btxt i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-chip{margin-left:auto;font-size:11px;font-weight:800;color:var(--gold-d);background:rgba(201,154,60,.13);border:1px solid rgba(201,154,60,.34);padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media (max-width:379px){.top-chip{display:none}}
+
+/* ---------- mode tabs ---------- */
+.modebar{position:sticky;top:0;z-index:40;display:flex;gap:6px;padding:8px 3px 9px;margin:0 -3px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(251,243,226,0))}
+.mtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 3px;border-radius:15px;border:1px solid var(--line);background:rgba(255,253,246,.86);color:var(--ink-2);font-weight:800;font-size:13px;line-height:1.15;cursor:pointer;min-width:0;box-shadow:var(--sh-soft);transition:background .15s,color .15s,box-shadow .15s,transform .1s}
+.mtab:active{transform:scale(.98)}
+.mtab b{white-space:nowrap;font-weight:800}
+.mtab small{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mtab[aria-selected="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy);box-shadow:0 8px 16px -10px rgba(10,22,34,.85)}
+.mtab[aria-selected="true"] small{color:#C7D3E1}
+@media (max-width:359px){.mtab{font-size:11.5px;padding:6px 2px}.mtab small{display:none}.mtab b{white-space:normal;word-break:keep-all;line-height:1.2}}
+
+/* ---------- layout ---------- */
+.panel{min-width:0}
+.grid{display:flex;flex-direction:column;gap:12px;min-width:0}
+.col-stage,.col-card{min-width:0;display:flex;flex-direction:column;gap:10px}
+@media (min-width:860px){
+  .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start}
+  .col-stage{position:sticky;top:64px}
+}
+
+/* ---------- stage ---------- */
+.stage{
+  position:relative;border-radius:22px;overflow:hidden;
+  width:100%;max-width:470px;margin:0 auto;
+  height:clamp(300px, 86vw, 470px);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.95) 0%, rgba(255,250,238,.5) 42%, rgba(255,250,238,0) 70%),
+    linear-gradient(168deg,#FFFBF1 0%, #FBF1DB 58%, #F5E6C8 100%);
+  border:1px solid rgba(201,154,60,.32);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -14px 26px -22px rgba(150,110,40,.35), 0 16px 30px -24px rgba(22,39,63,.5);
+  user-select:none;-webkit-user-select:none;
+}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+@media (min-width:860px){ .stage{height:470px} }
+
+.stagebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:470px;width:100%;margin:0 auto;padding:0 2px}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;background:rgba(255,253,246,.8);border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 7px}
+.lg i{display:inline-block;flex:none}
+.lg-vtx{width:12px;height:12px;border-radius:50%;background:#FFFDF6;border:2.5px solid #16273F}
+.lg-edge{width:22px;height:0;border-top:4px solid #16273F;border-radius:2px}
+.lg-ang{width:16px;height:10px;border:3px solid #22887D;border-bottom:none;border-radius:10px 10px 0 0}
+.lg-eq{width:20px;height:0;border-top:3.5px solid #1F8A7E;border-radius:2px}
+.stage-tip{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:4px}
+.stage-tip b{color:var(--ink);font-weight:800}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;box-shadow:var(--sh);min-width:0}
+.ctitle{margin:0 0 6px;font-family:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;font-weight:400;font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--navy);display:flex;align-items:center;gap:8px}
+.ctitle .cn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#F6D58F;font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:800;flex:none}
+.body{font-size:13.8px;line-height:1.68;color:var(--ink-2);margin:0}
+.body b{color:var(--ink)}
+.body + .body{margin-top:7px}
+.hl{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%, rgba(255,224,130,.75) 62%);padding:0 1px}
+
+/* problem slip */
+.problem{background:var(--paper-2);border:1px dashed rgba(201,154,60,.5);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.problem .ptag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--gold-d);letter-spacing:.02em;margin-bottom:3px}
+.problem p{margin:0;font-size:13px;line-height:1.62;color:var(--ink)}
+.problem p b{font-weight:800}
+@media (max-width:360px){.problem p{font-size:12.5px}}
+.qask{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(22,39,63,.055);font-size:12.8px;font-weight:700;color:var(--ink-2)}
+.qask b{color:var(--navy);font-weight:800;font-size:13.2px}
+.qask .k{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:2px 7px;white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--sh-soft);transition:transform .1s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#FBF3E2;box-shadow:0 10px 18px -12px rgba(10,22,34,.9)}
+.btn.primary:disabled{background:#B9C1CD;border-color:#B9C1CD;box-shadow:none;cursor:default}
+.btn.gold{background:#FFE9B8;border-color:rgba(201,154,60,.55);color:var(--gold-d)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn-row.tight{margin-top:8px;gap:6px}
+.btn-row.tight .btn{flex:1;min-width:0;padding:0 8px;font-size:12.5px}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,246,.9);font-weight:800;font-size:12.5px;color:var(--ink-2);cursor:pointer;box-shadow:var(--sh-soft);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy)}
+.chip svg{flex:none;display:block}
+
+/* bubble */
+.bubble{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:10px 11px;border-radius:15px 15px 15px 5px;background:#fff;border:1.5px solid var(--line-2);box-shadow:var(--sh-soft);animation:pop .22s ease}
+.bubble.ok{background:var(--ok-bg);border-color:var(--ok-ln)}
+.bubble.bad{background:#FFF7EC;border-color:rgba(201,154,60,.55)}
+.bubble .mascot{flex:none;width:40px;height:40px}
+.bubble .bwrap{min-width:0;flex:1}
+.bubble p{margin:0;font-size:13.3px;line-height:1.6;color:var(--ink)}
+.bubble p b{font-weight:800}
+.bubble .bt{font-size:11.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:1px}
+.bubble .obs{margin-top:7px;padding:8px 9px;border-radius:11px;background:rgba(12,116,87,.09);border:1px solid rgba(12,116,87,.25);font-size:12.8px;line-height:1.58;color:#0B5A45;animation:pop .2s ease}
+.bubble .obs b{color:#084534}
+.bubble .thinkbtn{margin-top:8px}
+@keyframes pop{from{transform:scale(.96) translateY(4px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- mini-box ---------- */
+.mini-box{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:9px 10px 10px;margin-top:11px;min-width:0}
+.cbox-h{display:flex;align-items:baseline;gap:5px;margin:0 1px 6px}
+.cbox-h b{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.cbox-h span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body.small{font-size:12.7px;line-height:1.55}
+.estrow{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}
+.estrow input[type="range"]{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--navy);cursor:pointer;margin:0}
+.estval{flex:none;min-width:54px;text-align:center;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:var(--navy);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:5px 6px}
+.readout{margin-top:9px;padding:9px 11px;border-radius:12px;background:rgba(22,39,63,.055);font-size:12.8px;line-height:1.6;font-weight:600;color:var(--ink);min-height:44px}
+.readout b{font-weight:800;color:var(--navy)}
+.readout.warn{background:#FFF3D9;border:1px solid rgba(201,154,60,.55);color:#7A5A10}
+.readout.good{background:var(--ok-bg);border:1px solid var(--ok-ln);color:#0B5A45}
+.estmsg{margin-top:9px;padding:9px 11px;border-radius:12px;background:#FFF8E3;border:1px solid rgba(201,154,60,.55);font-size:13px;line-height:1.55;font-weight:700;color:var(--ink);animation:pop .22s ease}
+.estmsg b{color:var(--navy);font-weight:800;font-size:14.5px}
+.estmsg.good{background:var(--ok-bg);border-color:var(--ok-ln);color:#0B5A45}
+.estmsg.good b{color:#084534}
+.estmsg.warn{background:#FFF3D9;border-color:rgba(201,154,60,.55);color:#7A5A10}
+
+/* ---------- progress (quiz) ---------- */
+.qprog{display:flex;align-items:center;gap:8px;padding:2px 2px 0;max-width:470px;width:100%;margin:0 auto}
+.qprog-txt{font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.stars{display:flex;gap:4px;margin-left:auto}
+.star{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:rgba(255,253,246,.9);display:grid;place-items:center;font-size:13px;font-weight:800;color:#677385;position:relative}
+.star.on{background:#FFF3D0;border-color:rgba(201,154,60,.6);color:#C08A15}
+.star.cur{box-shadow:0 0 0 2.5px var(--navy)}
+.star.pop{animation:starpop .5s ease}
+@keyframes starpop{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-10deg)}100%{transform:scale(1)}}
+@media (max-width:359px){ .star{width:24px;height:24px;font-size:11.5px} }
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.qtag{font-size:11.5px;font-weight:800;color:var(--gold-d);background:rgba(201,154,60,.14);border:1px solid rgba(201,154,60,.38);border-radius:999px;padding:3px 9px}
+.qtag.reverse{color:#B0503B;background:rgba(239,108,87,.12);border-color:rgba(239,108,87,.4)}
+.qtitle{font-family:'Jua','Pretendard',sans-serif;font-size:17px;color:var(--navy);line-height:1.2}
+.qstory{margin:0;font-size:13.8px;line-height:1.66;color:var(--ink)}
+.qstory b{font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:7px 6px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;box-shadow:var(--sh-soft);transition:transform .08s,border-color .12s,background .12s}
+.opt:active{transform:scale(.98)}
+.opt .okey{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#F6D58F;font-size:11.5px;font-weight:800;display:grid;place-items:center;line-height:1}
+.opt.tried{border-color:var(--bad-ln);background:var(--bad-bg)}
+.opt.tried .okey{background:var(--bad)}
+.opt.tried::after{content:'다시 생각';position:absolute;right:6px;top:7px;font-size:10px;font-weight:800;color:var(--bad);background:#fff;border:1px solid var(--bad-ln);border-radius:999px;padding:1px 6px}
+.opt.ok{border-color:var(--ok-ln);background:var(--ok-bg);box-shadow:0 0 0 2.5px rgba(12,116,87,.25)}
+.opt.ok .okey{background:var(--ok)}
+.opt.ok::after{content:'정답 ✓';position:absolute;right:6px;top:7px;font-size:10px;font-weight:800;color:var(--ok);background:#fff;border:1px solid var(--ok-ln);border-radius:999px;padding:1px 6px}
+.opt:disabled{cursor:default}
+.opts.text{grid-template-columns:1fr;gap:7px}
+.opt.textopt{flex-direction:row;align-items:center;justify-content:flex-start;min-height:50px;padding:8px 12px 8px 42px;text-align:left;font-size:13.5px;font-weight:800;color:var(--ink)}
+.opt.textopt .okey{left:9px;top:50%;transform:translateY(-50%)}
+.opt.textopt.tried::after,.opt.textopt.ok::after{top:50%;transform:translateY(-50%)}
+@media (max-width:359px){ .opt.textopt{font-size:12.8px;padding-left:38px} }
+
+.hintbar{display:flex;gap:6px;margin-top:10px}
+.hbtn{flex:1;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-weight:800;font-size:12.3px;color:var(--ink-2);cursor:pointer;white-space:nowrap;box-shadow:var(--sh-soft)}
+.hbtn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.hbtn[aria-expanded="true"]{background:#FFF3D6;border-color:rgba(201,154,60,.6);color:var(--gold-d)}
+.hintbox{margin-top:8px;border-radius:14px;border:1px solid rgba(201,154,60,.45);background:#FFFAEA;padding:10px 11px;animation:pop .22s ease}
+.hintbox h4{margin:0 0 4px;font-size:12px;font-weight:800;color:var(--gold-d);display:flex;align-items:center;gap:6px}
+.hintbox h4 span{font-size:10.5px;background:var(--gold-d);color:#fff;border-radius:6px;padding:1px 6px}
+.hintbox p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+
+.confirmbar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.confirmbar .btn{flex:1;min-width:170px}
+.confirmbar .cnote{flex-basis:100%;font-size:11.8px;color:var(--muted);font-weight:600;line-height:1.5}
+
+.result{text-align:center;padding:4px 0 2px}
+.result .mascot{width:76px;height:76px;margin:0 auto 2px;display:block}
+.result .big{font-family:'Jua','Pretendard',sans-serif;font-size:25px;color:var(--navy);line-height:1.25;margin:4px 0 2px}
+.result p{text-align:left}
+.result .stars-big{font-size:24px;letter-spacing:2px;color:#D39A17;line-height:1.3}
+.result .rstats{display:flex;justify-content:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.rstat{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:92px}
+.rstat span{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.rstat b{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.sr-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+.discov{margin-top:10px;border-radius:14px;border:1.5px solid rgba(201,154,60,.6);background:linear-gradient(180deg,#FFF8E3,#FFEFC4);padding:11px 12px;text-align:left;animation:pop .25s ease}
+.discov .dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--gold-d);margin-bottom:3px}
+.discov p{margin:0;font-size:13.4px;line-height:1.62;font-weight:700;color:var(--ink)}
+.discov .eq{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;color:var(--navy);margin-top:4px;line-height:1.4}
+.dsub{margin:6px 0 0;font-size:12.8px;line-height:1.55;font-weight:700;color:var(--ink-2)}
+.dsub b{color:var(--ink)}
+.qnav{display:flex;gap:8px;margin-top:10px}
+.qnav .btn{flex:1}
+
+
+/* =====================================================================
+   초5 다각형의 둘레와 넓이 실험실 전용
+   ===================================================================== */
+.stage-hud{position:absolute;left:9px;top:9px;display:flex;align-items:center;gap:6px;pointer-events:none;max-width:calc(100% - 18px)}
+.hud-item{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--ink-2);background:rgba(255,253,246,.92);border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 8px;white-space:nowrap;box-shadow:var(--sh-soft);transition:opacity .15s}
+.hud-item i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.hud-perim i{background:var(--coral)}
+.hud-area i{background:var(--mint)}
+.hud-item b{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.hud-item.off{opacity:.3}
+@media (max-width:359px){.hud-item{font-size:10.5px;padding:4px 7px 4px 6px}.hud-item b{font-size:14px}}
+
+.stage-pill{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);background:#FFF3D0;border:1.5px solid rgba(201,154,60,.7);color:#7A5A10;font-weight:800;font-size:12.3px;line-height:1.35;padding:6px 12px;border-radius:14px;text-align:center;box-shadow:0 6px 14px -10px rgba(22,39,63,.5);pointer-events:none;animation:pop .22s ease}
+.stage-pill.good{background:var(--ok-bg);border-color:var(--ok-ln);color:#0B5A45}
+.stage-pill.bad{background:#FFF7EC;border-color:rgba(201,154,60,.7);color:#8A4A12}
+
+/* 미니 실험 고르기 */
+.subbar{display:flex;gap:6px;margin:0 0 10px;padding:0}
+.subtab{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,253,246,.86);color:var(--ink-2);font-weight:800;font-size:12.6px;cursor:pointer;box-shadow:var(--sh-soft);padding:4px 3px;white-space:normal;word-break:keep-all;line-height:1.2;min-width:0}
+.subtab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#FBF3E2;box-shadow:0 8px 16px -10px rgba(10,22,34,.85)}
+@media (max-width:359px){ .subtab{font-size:11.3px} }
+
+/* 범례 점선/색선 */
+.lg-perim{width:22px;height:0;border-top:4px solid var(--coral);border-radius:2px}
+.lg-area{width:13px;height:13px;border-radius:3px;background:rgba(77,182,172,.55);border:1.5px solid rgba(31,138,126,.65)}
+
+/* 도형 고르기 */
+.shapegrid{display:flex;flex-wrap:wrap;gap:5px;max-width:470px;width:100%;margin:0 auto}
+.shapechip{flex:1 1 21%;min-height:44px;padding:0 4px;border-radius:13px;border:1px solid var(--line);background:rgba(255,253,246,.9);font-weight:800;font-size:12.5px;color:var(--ink-2);cursor:pointer;box-shadow:var(--sh-soft);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .1s}
+.shapechip:active{transform:scale(.98)}
+.shapechip[aria-pressed="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy);box-shadow:0 8px 16px -10px rgba(10,22,34,.85)}
+@media (max-width:359px){.shapechip{font-size:11.3px;flex-basis:22%}}
+
+/* 보기 토글 (둘레·넓이 구분) */
+.togglebar{display:flex;gap:7px}
+.tgl{flex:1;min-width:0;min-height:54px;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:6px;padding:5px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;color:#677385;font-weight:800;cursor:pointer;box-shadow:var(--sh-soft);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.tgl:active{transform:scale(.98)}
+.tgl i{width:14px;height:14px;border-radius:4px;border:2.5px solid currentColor;display:block}
+.tgl b{font-size:13.5px;white-space:nowrap}
+.tgl small{grid-column:1 / -1;font-size:10.3px;font-weight:700;white-space:nowrap;text-align:center;line-height:1.3}
+.tgl[aria-pressed="true"].tgl-perim{background:#FFF1EC;border-color:rgba(239,108,87,.78);color:var(--coral-d)}
+.tgl[aria-pressed="true"].tgl-perim i{background:var(--coral);border-color:var(--coral)}
+.tgl[aria-pressed="true"].tgl-area{background:#E6F5F1;border-color:rgba(31,138,126,.72);color:#0C5B52}
+.tgl[aria-pressed="true"].tgl-area i{background:var(--mint);border-color:#1F8A7E}
+.tgl[aria-pressed="false"]{background:rgba(255,253,246,.55);box-shadow:none;border-style:dashed}
+.tgl[aria-pressed="false"] i{background:transparent}
+
+/* 길이 슬라이더 */
+.sld-lab{flex:none;min-width:62px;font-size:12px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+@media (max-width:359px){.sld-lab{min-width:54px;font-size:11.3px}}
+.ex-slider{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--navy);cursor:pointer;margin:0}
+
+/* 실시간 읽기 */
+.readout .rd-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.readout .rd-line + .rd-line{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(22,39,63,.14)}
+.readout .rd-line.off{opacity:.36}
+.rd-k{font-size:10.5px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;white-space:nowrap;flex:none}
+.rd-k-perim{background:var(--coral-d)}
+.rd-k-area{background:#1F8A7E}
+.readout .rd-line b{font-size:15.5px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.rd-note{font-size:11.5px;font-weight:600;color:var(--muted)}
+.rd-unit{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(22,39,63,.14);font-size:11.8px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.rd-unit b{font-weight:800;color:var(--navy)}
+
+#regNs{margin-bottom:2px}
+#regNs .chip{font-size:12px;padding:0 10px}
+@media (max-width:359px){#regNs .chip{font-size:11px;padding:0 8px}}
+
+/* 실험실: 발견 카드 보조 */
+.discov .pfirst{margin:0;font-size:13.2px;line-height:1.6;font-weight:700;color:var(--ink)}
+.ex-note{margin-top:8px;font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.5}
+
+</style>
+</head>
+<body data-tab="explore">
+<div class="app">
+  <header class="topbar">
+    <span class="bmark" aria-hidden="true">21</span>
+    <span class="btxt"><b>21math 이원수학</b><i>다각형의 둘레와 넓이 실험실 · 초5 · 수학 5-1</i></span>
+    <span class="top-chip">둘레·넓이 · 잘라 붙이기 · 공식 발견</span>
+  </header>
+
+  <nav class="modebar" role="tablist" aria-label="활동 고르기">
+    <button class="mtab" type="button" role="tab" id="tabExplore" data-mode="explore" aria-selected="true" aria-controls="panelExplore"><b>① 둘레·넓이 탐구</b><small>모눈 실험</small></button>
+    <button class="mtab" type="button" role="tab" id="tabLab" data-mode="lab" aria-selected="false" aria-controls="panelLab" tabindex="-1"><b>② 공식 발견 실험실</b><small>잘라 붙여 발견</small></button>
+    <button class="mtab" type="button" role="tab" id="tabQuiz" data-mode="quiz" aria-selected="false" aria-controls="panelQuiz" tabindex="-1"><b>③ 소크라테스 도전</b><small>8문제 · 별 스탬프</small></button>
+  </nav>
+
+  <!-- ================= ① 둘레·넓이 탐구 (모눈 실험) ================= -->
+  <section class="panel" id="panelExplore" role="tabpanel" aria-labelledby="tabExplore">
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvExplore" aria-label="1cm 모눈 위의 도형 — 테두리(둘레)와 색칠한 칸(넓이)을 구분해 보세요"></canvas>
+          <div class="stage-hud" id="exHud">
+            <span class="hud-item hud-perim" id="hudPerim"><i></i>둘레 <b id="hudPerimVal">20cm</b></span>
+            <span class="hud-item hud-area" id="hudArea"><i></i>넓이 <b id="hudAreaVal">24cm²</b></span>
+          </div>
+        </div>
+        <div class="stagebar">
+          <span class="lg"><i class="lg-perim"></i>테두리 = 둘레</span>
+          <span class="lg"><i class="lg-area"></i>색칠 1칸 = 1cm²</span>
+          <span class="stage-tip">도형을 고르고 길이를 바꿔 보세요</span>
+        </div>
+        <div class="shapegrid" id="shapeGrid" role="group" aria-label="도형 고르기"></div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="exCard">
+          <h3 class="ctitle"><span class="cn">1</span>둘레·넓이 탐구</h3>
+          <p class="body">모눈 한 칸은 <b>1cm²</b>예요. 도형을 고르고 길이를 바꾸며 <span class="hl">테두리(둘레)</span>와 <span class="hl">색칠한 칸(넓이)</span>이 어떻게 달라지는지 살펴보세요. 둘은 <b>재는 곳도 단위도 다르다</b>는 걸 먼저 느껴 보세요!</p>
+          <div id="exSoc" aria-live="polite"></div>
+
+          <div class="mini-box" id="exLenBox"></div>
+
+          <div class="mini-box" id="exShowBox">
+            <div class="cbox-h"><b>무엇을 보여 줄까요?</b><span>테두리와 색칠을 구분해요</span></div>
+            <div class="togglebar" role="group" aria-label="둘레·넓이 보기">
+              <button type="button" class="tgl tgl-perim" id="tglPerim" aria-pressed="true"><i></i><b>둘레</b><small>테두리 색선</small></button>
+              <button type="button" class="tgl tgl-area" id="tglArea" aria-pressed="true"><i></i><b>넓이</b><small>색칠한 칸</small></button>
+            </div>
+          </div>
+
+          <div class="readout" id="exRead" aria-live="polite"></div>
+
+          <div class="mini-box" id="exEstBox">
+            <div class="cbox-h"><b>어림하고 확인하기</b><span>먼저 눈으로 어림!</span></div>
+            <p class="body small">이 도형의 넓이는 몇 cm²쯤 될까요? <b>내 어림</b>을 정한 뒤 모눈으로 확인해 보세요.</p>
+            <div class="estrow">
+              <input type="range" id="exEst" min="1" max="40" step="1" value="12" aria-label="내 어림 넓이">
+              <output class="estval" id="exEstVal" for="exEst">12cm²</output>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn gold small" id="exEstGo">🔍 모눈으로 확인하기</button>
+            </div>
+            <div class="estmsg" id="exEstMsg" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ② 공식 발견 실험실 ================= -->
+  <section class="panel" id="panelLab" role="tabpanel" aria-labelledby="tabLab" hidden>
+    <div class="subbar" role="tablist" aria-label="미니 실험 고르기">
+      <button type="button" class="subtab" role="tab" id="sub0" data-sub="0" aria-selected="true" aria-controls="labCard">① 평행사변형</button>
+      <button type="button" class="subtab" role="tab" id="sub1" data-sub="1" aria-selected="false" aria-controls="labCard" tabindex="-1">② 삼각형</button>
+      <button type="button" class="subtab" role="tab" id="sub2" data-sub="2" aria-selected="false" aria-controls="labCard" tabindex="-1">③ 사다리꼴</button>
+      <button type="button" class="subtab" role="tab" id="sub3" data-sub="3" aria-selected="false" aria-controls="labCard" tabindex="-1">④ 마름모</button>
+    </div>
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvLab" aria-label="잘라 붙여 넓이 공식을 발견하는 실험 그림 — 잘라 붙여 보기 버튼으로 확인해요"></canvas>
+          <div class="stage-pill" id="labHud" hidden></div>
+        </div>
+        <div class="stagebar" id="labBar"></div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="labCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ③ 소크라테스 도전 ================= -->
+  <section class="panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvQuiz" aria-label="문제의 도형 그림 — 직접 확인해 보기로 넓이·둘레를 확인할 수 있어요"></canvas>
+          <div class="stage-pill" id="quizPill" hidden></div>
+        </div>
+        <div class="stagebar">
+          <span class="stage-tip" id="quizStageNote" style="margin-left:0">그림을 보며 생각해 보세요</span>
+        </div>
+        <div class="qprog">
+          <span class="qprog-txt" id="qProgTxt">문제 1 / 8</span>
+          <div class="stars" id="qStars" aria-label="별 스탬프"></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="quizCard"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>window.G5AREA_DATA = {"meta":{"title":"21math 다각형의 둘레와 넓이 실험실 · 초5","subtitle":"다각형의 둘레와 넓이 실험실 · 초5 · 수학 5-1","chip":"둘레·넓이 · 잘라 붙이기 · 공식 발견"},"explore":{"shapes":[{"id":"rect","name":"직사각형","sliders":[{"key":"w","label":"가로","min":2,"max":7,"step":1,"value":6},{"key":"h","label":"세로","min":2,"max":5,"step":1,"value":4}]},{"id":"square","name":"정사각형","sliders":[{"key":"s","label":"한 변","min":2,"max":6,"step":1,"value":4}]},{"id":"para","name":"평행사변형","sliders":[{"key":"b","label":"밑변","min":3,"max":7,"step":1,"value":5},{"key":"h","label":"높이","min":2,"max":5,"step":1,"value":3}]},{"id":"tri","name":"삼각형","sliders":[{"key":"b","label":"밑변","min":2,"max":8,"step":1,"value":6},{"key":"h","label":"높이","min":2,"max":6,"step":1,"value":4}]},{"id":"rhom","name":"마름모","sliders":[{"key":"d1","label":"가로 대각선","min":2,"max":8,"step":2,"value":6},{"key":"d2","label":"세로 대각선","min":2,"max":6,"step":2,"value":4}]},{"id":"trap","name":"사다리꼴","sliders":[{"key":"a","label":"윗변","min":1,"max":4,"step":1,"value":3},{"key":"b","label":"아랫변","min":5,"max":8,"step":1,"value":7},{"key":"h","label":"높이","min":2,"max":5,"step":1,"value":3}]}],"regular":{"ns":[3,4,5,6,8],"names":{"3":"정삼각형","4":"정사각형","5":"정오각형","6":"정육각형","8":"정팔각형"},"sideMin":1,"sideMax":4,"sideMaxEight":3,"sideStart":3,"nStart":6},"soc":{"rect":{"q":"가로와 세로를 바꾸면 둘레와 넓이는 어떻게 달라질까요? <b>넓이가 같아도 둘레는 다를 수</b> 있을까요?","obs":"가로 6cm, 세로 2cm → 넓이 12cm², 둘레 16cm. 가로 4cm, 세로 3cm → 넓이 12cm², 둘레 14cm. <b>넓이가 같아도 둘레는 다를 수 있어요!</b> 슬라이더로 직접 확인해 보세요."},"square":{"q":"정사각형은 가로와 세로가 같아요. 한 변을 <b>2배</b>로 늘리면 둘레와 넓이는 각각 몇 배가 될까요?","obs":"한 변 2cm → 둘레 8cm, 넓이 4cm². 한 변 4cm → 둘레 16cm(2배), 넓이 16cm²(4배). <b>둘레는 2배, 넓이는 4배!</b> 슬라이더로 한 변을 바꿔 확인해 보세요."},"para":{"q":"평행사변형은 기울어져 있어요. 모양이 달라도 넓이는 <b>밑변과 높이</b> 중 무엇으로 정해질까요? 옆변(빗변)은 넓이에 영향을 줄까요?","obs":"밑변과 높이가 같으면 기울기가 달라도 넓이는 <b>밑변 × 높이</b>로 같아요. 높이는 밑변에 수직인 선이고, 기울어진 옆변(빗변)은 높이가 아니에요!"},"tri":{"q":"삼각형의 넓이는 <b>밑변과 높이</b>만으로 정해질까요? 밑변과 높이가 같으면 모양이 달라도 넓이는 같을까요?","obs":"밑변 6cm, 높이 4cm → 넓이 12cm². 밑변과 높이가 같으면 모양이 달라도 넓이는 같아요. → <b>밑변 × 높이 ÷ 2</b>"},"rhom":{"q":"마름모는 두 대각선이 수직으로 만나요. 두 대각선의 길이로 넓이를 구하려면 <b>어떤 직사각형</b>과 견주어 보면 좋을까요?","obs":"두 대각선을 가로·세로로 하는 직사각형을 그리면 마름모는 그 직사각형의 정확히 <b>절반</b>! → <b>한 대각선 × 다른 대각선 ÷ 2</b>"},"trap":{"q":"사다리꼴의 윗변과 아랫변을 더하면 어떤 도형이 떠오르나요? 똑같은 사다리꼴 2개를 뒤집어 붙이면 <b>어떤 도형</b>이 될까요?","obs":"똑같은 사다리꼴 2개를 붙이면 밑변이 (윗변 + 아랫변)인 평행사변형! 사다리꼴은 그 절반 → <b>(윗변 + 아랫변) × 높이 ÷ 2</b>"},"regular":{"q":"정다각형은 모든 변의 길이가 같아요. 정육각형의 둘레는 하나씩 더하지 않고 <b>어떻게</b> 빠르게 구할 수 있을까요?","obs":"정다각형의 둘레 = <b>한 변 × 변의 수</b>. 한 변 3cm인 정육각형 → 3 × 6 = 18cm. 하나씩 더하지 않고 곱하면 빠르고 정확해요!"}},"estimate":{"min":1,"max":40,"step":1,"start":12}},"lab":{"para":{"b":6,"h":4,"skew":3,"tag":"실험 1 · 평행사변형 → 직사각형","title":"평행사변형을 직사각형으로","story":"밑변 <b>6cm</b>, 높이 <b>4cm</b>인 평행사변형이에요. 왼쪽의 직각삼각형을 <b>잘라 오른쪽으로 옮겨</b> 붙이면 어떤 도형이 될까요?","socQ":"잘라서 옮겨 붙일 때 <b>넓이는 변할까요?</b> 옮기고 난 뒤의 도형은 무엇이고, 그 도형의 가로·세로는 평행사변형의 어느 부분과 같을까요?","obs":"왼쪽 삼각형을 오른쪽에 옮겨 붙였더니 밑변 <b>6cm</b>, 높이 <b>4cm</b>인 <b>직사각형</b>이 되었어요. 자르고 옮겨 붙여도 넓이는 그대로예요!","eq":"밑변 × 높이 = 6 × 4 = 24cm²","discov":"잘라 옮겨 붙였더니 모양은 바뀌어도 <b>넓이는 그대로</b>! 직사각형이 되었으니 넓이는 밑변 × 높이예요.","dsub":"직사각형의 가로는 평행사변형의 <b>밑변</b>, 세로는 <b>높이</b>와 같아요. → <b>평행사변형의 넓이 = 밑변 × 높이</b>","pillBefore":"잘라서 옮기면 어떤 도형이 될까요?","pillDone":"밑변 6 × 높이 4 = 24cm² — 직사각형 완성!"},"tri":{"b":6,"h":4,"t":3,"tag":"실험 2 · 삼각형 → 평행사변형","title":"삼각형 2개로 평행사변형","story":"밑변 <b>6cm</b>, 높이 <b>4cm</b>인 삼각형이에요. <b>똑같은 삼각형</b>을 하나 더 만들어 뒤집어 붙이면 어떤 도형이 될까요?","socQ":"똑같은 삼각형 2개를 이어 붙이면 어떤 도형이 될까요? 삼각형의 넓이는 그 도형의 넓이와 어떤 관계일까요?","obs":"똑같은 삼각형 2개를 이어 붙였더니 밑변 <b>6cm</b>, 높이 <b>4cm</b>인 <b>평행사변형</b>이 되었어요. 삼각형은 그 <b>절반</b>이에요!","eq":"밑변 × 높이 ÷ 2 = 6 × 4 ÷ 2 = 12cm²","discov":"똑같은 삼각형 2개로 평행사변형을 만들었어요. <b>삼각형은 그 절반</b>이에요!","dsub":"평행사변형의 넓이 6 × 4 = 24cm²의 절반이 삼각형이에요. → <b>삼각형의 넓이 = 밑변 × 높이 ÷ 2</b>","pillBefore":"삼각형 2개를 붙이면 어떤 도형이 될까요?","pillDone":"6 × 4 = 24cm² → 삼각형은 절반 12cm²!"},"trap":{"a":2,"b":6,"h":4,"tag":"실험 3 · 사다리꼴 → 평행사변형","title":"사다리꼴 2개로 평행사변형","story":"윗변 <b>2cm</b>, 아랫변 <b>6cm</b>, 높이 <b>4cm</b>인 사다리꼴이에요. <b>똑같은 사다리꼴</b>을 하나 더 만들어 뒤집어 붙이면 어떤 도형이 될까요?","socQ":"똑같은 사다리꼴 2개를 뒤집어 붙이면 어떤 도형이 될까요? 그 도형의 밑변은 사다리꼴의 무엇과 같을까요?","obs":"똑같은 사다리꼴 2개를 붙였더니 밑변이 <b>2 + 6 = 8cm</b>, 높이가 4cm인 <b>평행사변형</b>이 되었어요. 사다리꼴은 그 <b>절반</b>이에요!","eq":"(윗변 + 아랫변) × 높이 ÷ 2 = (2 + 6) × 4 ÷ 2 = 16cm²","discov":"똑같은 사다리꼴 2개로 평행사변형을 만들었어요. <b>사다리꼴은 그 절반</b>이에요!","dsub":"평행사변형의 밑변은 사다리꼴의 <b>윗변 + 아랫변</b>이에요. → <b>사다리꼴의 넓이 = (윗변 + 아랫변) × 높이 ÷ 2</b>","pillBefore":"사다리꼴 2개를 붙이면 어떤 도형이 될까요?","pillDone":"(2+6) × 4 = 32cm² → 사다리꼴은 절반 16cm²!"},"rhom":{"d1":8,"d2":6,"tag":"실험 4 · 마름모 → 직사각형","title":"마름모를 감싸는 직사각형","story":"가로 대각선 <b>8cm</b>, 세로 대각선 <b>6cm</b>인 마름모예요. 두 대각선으로 감싸는 직사각형의 네 모서리 삼각형을 안으로 접으면 어떤 도형이 될까요?","socQ":"마름모를 감싼 직사각형의 넓이는 8 × 6 = 48cm²예요. 네 모서리 삼각형을 안으로 옮기면 마름모가 직사각형의 <b>얼마</b>만큼 차지할까요?","obs":"네 모서리 삼각형이 안으로 정확히 접혀 들어와 마름모를 꽉 채웠어요. 마름모는 직사각형의 <b>정확히 절반</b>이에요!","eq":"한 대각선 × 다른 대각선 ÷ 2 = 8 × 6 ÷ 2 = 24cm²","discov":"네 모서리 삼각형이 안으로 접혀 마름모를 꼭 채웠어요. <b>마름모는 감싼 직사각형의 절반</b>이에요!","dsub":"직사각형의 가로·세로가 마름모의 두 대각선이에요. → <b>마름모의 넓이 = 한 대각선 × 다른 대각선 ÷ 2</b>","pillBefore":"감싼 직사각형의 얼마가 될까요?","pillDone":"8 × 6 = 48cm² → 마름모는 절반 24cm²!"}},"quiz":[{"id":1,"tag":"둘레와 넓이","tagCls":"","title":"둘레와 넓이, 무엇을 구할까?","story":"가로 6cm, 세로 4cm인 직사각형이에요. 이 직사각형의 <b>둘레</b>는 몇 cm일까요?","ask":"둘레 구하기","view":{"type":"rect","w":6,"h":4,"ask":"perim","confirm":"perim"},"options":[{"key":"A","text":"20cm","why":"테두리를 한 바퀴 도는 길이는 (가로+세로)×2 = (6+4)×2 = 20cm예요. 6+4+6+4를 하나씩 더해도 20cm! 단위도 길이의 단위 cm가 맞아요."},{"key":"B","text":"24cm","mis":"6×4=24는 직사각형 <b>안쪽</b>의 넓이예요. 둘레는 테두리를 따라 한 바퀴 돈 길이라서 (6+4)×2로 구해요."},{"key":"C","text":"24cm²","mis":"24cm²는 <b>넓이</b>의 값이에요. 둘레는 길이이므로 단위가 cm(센티미터)여야 해요."},{"key":"D","text":"10cm","mis":"6+4=10은 가로와 세로를 <b>한 번씩만</b> 더한 값이에요. 직사각형의 테두리는 가로 2개, 세로 2개예요."}],"correct":"A","hints":["둘레는 도형의 <b>테두리</b>를 한 바퀴 돈 길이예요. 넓이는 안쪽을 채운 크기고요.","직사각형의 둘레 = (가로 + 세로) × 2","(6 + 4) × 2 = 20 → 둘레는 20cm예요. 6+4+6+4를 더해도 같아요."],"confirmNote":"테두리를 따라 한 바퀴: 6+4+6+4 = 20cm. 안쪽 넓이 24cm²와는 값도 단위도 달라요!","confirmPill":"둘레 = (6+4)×2 = 20cm","summary":"둘레는 테두리 한 바퀴 길이(cm), 넓이는 안쪽 크기(cm²)"},{"id":2,"tag":"높이 찾기","tagCls":"reverse","title":"높이는 어느 선일까?","story":"평행사변형의 밑변이 <b>8cm</b>, 옆변(빗변)이 <b>5cm</b>, 밑변에 수직인 높이가 <b>4cm</b>예요. 이 평행사변형의 넓이는 몇 cm²일까요?","ask":"평행사변형의 넓이","view":{"type":"para","base":8,"height":4,"skew":3,"slantLabel":true,"slantMis":true,"confirm":"area"},"options":[{"key":"A","text":"32cm²","why":"높이는 밑변에 <b>수직</b>으로 만나는 4cm예요. 평행사변형의 넓이 = 밑변 × 높이 = 8 × 4 = 32cm². 옆변 5cm는 높이가 아니에요!"},{"key":"B","text":"40cm²","mis":"8×5=40은 옆변(빗변) 5cm를 높이로 쓴 값이에요. 높이는 밑변에 <b>직각</b>으로 만나는 선! 그림의 직각 표시가 있는 4cm를 봐요."},{"key":"C","text":"20cm²","mis":"8×5÷2=20은 삼각형 공식을 쓴 것 같아요. 평행사변형은 ÷2를 하지 않아요."},{"key":"D","text":"17cm²","mis":"8+5+4=17처럼 길이를 더했어요. 넓이는 밑변과 높이를 곱해서 구해요."}],"correct":"A","hints":["평행사변형의 넓이 = 밑변 × 높이","높이는 밑변과 <b>수직으로 만나는</b> 선이에요. 기울어진 옆변 5cm는 높이가 아니에요.","8 × 4 = 32 → 32cm²"],"confirmNote":"옆변 5cm는 기울어진 변이에요. 밑변에 수직인 높이 4cm를 써야 해요: 8×4=32cm².","confirmPill":"밑변 8 × 높이 4 = 32cm²","summary":"평행사변형의 넓이 = 밑변 × 높이 (수직인 높이!)"},{"id":3,"tag":"평행사변형","tagCls":"","title":"평행사변형의 넓이","story":"밑변 <b>9cm</b>, 높이 <b>6cm</b>인 평행사변형이에요.","ask":"평행사변형의 넓이","view":{"type":"para","base":9,"height":6,"skew":3,"confirm":"area"},"options":[{"key":"A","text":"54cm²","why":"평행사변형을 잘라 옮기면 밑변 9cm, 높이 6cm인 직사각형이 돼요. 9 × 6 = 54cm²!"},{"key":"B","text":"27cm²","mis":"9×6÷2=27은 삼각형처럼 ÷2를 한 값이에요. 평행사변형은 잘라 붙여도 직사각형 그대로라 ÷2를 하지 않아요."},{"key":"C","text":"30cm²","mis":"(9+6)×2=30은 <b>둘레</b>를 구한 값이에요. 넓이는 밑변과 높이를 곱해요."},{"key":"D","text":"15cm²","mis":"9+6=15는 밑변과 높이를 더한 값이에요. 넓이는 곱해야 해요."}],"correct":"A","hints":["평행사변형의 왼쪽 삼각형을 잘라 오른쪽으로 옮기면 어떤 도형이 될까요?","직사각형의 가로는 평행사변형의 밑변과 같고, 세로는 높이와 같아요.","9 × 6 = 54 → 54cm²"],"confirmNote":"왼쪽 삼각형을 오른쪽으로 옮기면 밑변 9cm, 높이 6cm 직사각형 완성! 9×6=54cm²","confirmPill":"밑변 9 × 높이 6 = 54cm²","summary":"평행사변형의 넓이 = 밑변 × 높이"},{"id":4,"tag":"삼각형","tagCls":"","title":"삼각형의 넓이","story":"밑변 <b>10cm</b>, 높이 <b>7cm</b>인 삼각형이에요.","ask":"삼각형의 넓이","view":{"type":"tri","base":10,"height":7,"confirm":"area"},"options":[{"key":"A","text":"35cm²","why":"똑같은 삼각형 2개를 뒤집어 붙이면 밑변 10cm, 높이 7cm인 평행사변형이 돼요. 그 절반이니까 10 × 7 ÷ 2 = 35cm²!"},{"key":"B","text":"70cm²","mis":"10×7=70은 똑같은 삼각형 2개를 붙인 <b>평행사변형</b>의 넓이예요. 삼각형은 그 절반이라 ÷2를 해야 해요."},{"key":"C","text":"17cm²","mis":"10+7=17은 밑변과 높이를 더한 값이에요. 삼각형의 넓이는 밑변 × 높이 ÷ 2로 구해요."},{"key":"D","text":"34cm²","mis":"(10+7)×2=34는 둘레를 구하는 계산이에요. 삼각형의 넓이를 구해 보세요."}],"correct":"A","hints":["똑같은 삼각형 2개를 뒤집어 붙이면 어떤 도형이 될까요?","삼각형의 넓이는 그 평행사변형의 넓이의 <b>절반</b>이에요.","10 × 7 ÷ 2 = 35 → 35cm²"],"confirmNote":"똑같은 삼각형 2개를 붙이면 밑변 10cm, 높이 7cm 평행사변형. 10×7=70의 절반 → 35cm²!","confirmPill":"밑변 10 × 높이 7 ÷ 2 = 35cm²","summary":"삼각형의 넓이 = 밑변 × 높이 ÷ 2"},{"id":5,"tag":"사다리꼴","tagCls":"","title":"사다리꼴의 넓이","story":"윗변 <b>6cm</b>, 아랫변 <b>10cm</b>, 높이 <b>5cm</b>인 사다리꼴이에요.","ask":"사다리꼴의 넓이","view":{"type":"trap","top":6,"bottom":10,"height":5,"confirm":"area"},"options":[{"key":"A","text":"40cm²","why":"똑같은 사다리꼴 2개를 뒤집어 붙이면 밑변이 (6+10)=16cm, 높이 5cm인 평행사변형이 돼요. 그 절반이니까 (6+10) × 5 ÷ 2 = 40cm²!"},{"key":"B","text":"80cm²","mis":"(6+10)×5=80은 사다리꼴 2개를 붙인 <b>평행사변형</b>의 넓이예요. 사다리꼴은 그 절반이라 ÷2를 해야 해요."},{"key":"C","text":"50cm²","mis":"10×5=50은 <b>아랫변</b>만 쓴 값이에요. 사다리꼴은 윗변과 아랫변을 <b>모두</b> 더해야 해요."},{"key":"D","text":"30cm²","mis":"6×5=30은 <b>윗변</b>만 쓴 값이에요. 윗변과 아랫변을 모두 더한 (6+10)을 써야 해요."}],"correct":"A","hints":["똑같은 사다리꼴 2개를 뒤집어 붙이면 어떤 도형이 될까요?","평행사변형의 밑변은 사다리꼴의 윗변 + 아랫변 = 16cm예요.","(6 + 10) × 5 ÷ 2 = 40 → 40cm²"],"confirmNote":"똑같은 사다리꼴 2개를 붙이면 밑변 16cm, 높이 5cm 평행사변형. (6+10)×5=80의 절반 → 40cm²!","confirmPill":"(6+10) × 5 ÷ 2 = 40cm²","summary":"사다리꼴의 넓이 = (윗변 + 아랫변) × 높이 ÷ 2"},{"id":6,"tag":"마름모","tagCls":"","title":"마름모의 넓이","story":"두 대각선의 길이가 각각 <b>8cm</b>, <b>6cm</b>인 마름모예요.","ask":"마름모의 넓이","view":{"type":"rhom","d1":8,"d2":6,"confirm":"area"},"options":[{"key":"A","text":"24cm²","why":"두 대각선으로 감싸는 직사각형(8cm×6cm)을 그리면 마름모는 그 정확히 절반이에요. 8 × 6 ÷ 2 = 24cm²!"},{"key":"B","text":"48cm²","mis":"8×6=48은 두 대각선으로 감싼 <b>직사각형</b>의 넓이예요. 마름모는 그 절반이라 ÷2를 해야 해요."},{"key":"C","text":"14cm²","mis":"8+6=14는 두 대각선을 더한 값이에요. 마름모의 넓이는 두 대각선을 <b>곱한 뒤</b> 2로 나눠요."},{"key":"D","text":"28cm²","mis":"(8+6)×2=28은 대각선을 더한 뒤 2를 곱했어요. 마름모의 넓이 = 한 대각선 × 다른 대각선 ÷ 2예요."}],"correct":"A","hints":["두 대각선을 가로·세로로 하는 직사각형을 마름모 둘레에 그려 보세요.","마름모는 그 직사각형의 정확히 <b>절반</b>이에요.","8 × 6 ÷ 2 = 24 → 24cm²"],"confirmNote":"두 대각선으로 감싼 직사각형은 8×6=48cm². 네 모서리 삼각형을 안으로 접으면 정확히 절반 → 24cm²!","confirmPill":"한 대각선 8 × 다른 대각선 6 ÷ 2 = 24cm²","summary":"마름모의 넓이 = 한 대각선 × 다른 대각선 ÷ 2"},{"id":7,"tag":"거꾸로 구하기","tagCls":"reverse","title":"넓이에서 높이를 거꾸로","story":"넓이가 <b>24cm²</b>이고 밑변이 <b>8cm</b>인 삼각형이에요. 이 삼각형의 높이는 몇 cm일까요?","ask":"삼각형의 높이","view":{"type":"triRev","base":8,"height":6,"area":24,"confirm":"reverse"},"options":[{"key":"A","text":"6cm","why":"삼각형의 넓이 = 밑변 × 높이 ÷ 2예요. 넓이 24에 2를 곱하면 평행사변형의 넓이 48cm², 이것을 밑변 8로 나누면 48 ÷ 8 = 6cm!"},{"key":"B","text":"3cm","mis":"24÷8=3은 ÷2를 되돌리지 않은 값이에요. 삼각형의 넓이는 평행사변형의 절반이니까, 높이를 구할 때는 넓이에 <b>2를 곱한 뒤</b> 밑변으로 나눠요."},{"key":"C","text":"16cm","mis":"24−8=16은 넓이에서 밑변을 뺀 값이에요. 넓이는 곱과 나눗셈으로 이어져요. 거꾸로 가려면 2를 곱하고 8로 나눠요."},{"key":"D","text":"12cm","mis":"24÷2=12는 넓이를 2로 나눈 값이에요. 거꾸로 갈 때는 2로 나누는 것이 아니라 2를 <b>곱해요</b>. 24×2=48, 48÷8=6!"}],"correct":"A","hints":["삼각형의 넓이 = 밑변 × 높이 ÷ 2","거꾸로! 넓이에 2를 곱하면 평행사변형의 넓이가 돼요: 24 × 2 = 48cm²","48 ÷ 8 = 6 → 높이는 6cm"],"confirmNote":"삼각형을 뒤집어 붙여 평행사변형으로 만들면 넓이는 24×2=48cm². 48÷8=6cm!","confirmPill":"24 × 2 ÷ 8 = 6cm","summary":"높이 = 넓이 × 2 ÷ 밑변 (삼각형)"},{"id":8,"tag":"단위 함정","tagCls":"reverse","title":"단위에 속지 말기","story":"가로 <b>300cm</b>, 세로 <b>2m</b>인 직사각형 모양의 교실 바닥이에요. 이 바닥의 넓이는 몇 m²일까요?","ask":"바닥의 넓이 (m²)","view":{"type":"rectUnit","wm":3,"hm":2,"wcm":300,"confirm":"unit"},"options":[{"key":"A","text":"6m²","why":"300cm = 3m로 단위를 먼저 맞춰요. 3m × 2m = 6m²! (cm²로 바꾸면 300×200 = 60,000cm² = 6m²)"},{"key":"B","text":"600m²","mis":"300×2=600이지만 300은 cm, 2는 m예요. <b>단위가 다르면 그대로 곱할 수 없어요.</b> 300cm = 3m로 고쳐서 3×2=6m²!"},{"key":"C","text":"6cm²","mis":"3×2=6은 바르게 곱했어요. 그런데 길이를 m로 고쳐서 곱했으니 넓이 단위는 <b>m²(제곱미터)</b>예요."},{"key":"D","text":"600cm²","mis":"300과 2를 그대로 곱했어요. 2m = 200cm이므로 300×200 = 60,000cm²이고, m²로는 6m²예요."}],"correct":"A","hints":["넓이를 구하기 전에 두 길이의 <b>단위부터</b> 맞춰요.","300cm는 몇 m일까요? 1m = 100cm이므로 300cm = 3m","3 × 2 = 6 → 6m²"],"confirmNote":"300cm를 3m로 고쳐서 3×2=6m²! cm로 곱하면 300×200=60,000cm²로, 이것도 6m²와 같아요.","confirmPill":"300cm = 3m → 3 × 2 = 6m²","summary":"단위를 먼저 맞추고 곱하기! (1m = 100cm)"}]};</script>
+<script>
+/* =====================================================================
+   G5A — 초5 「다각형의 둘레와 넓이」 수학 엔진 (DOM 없음)
+   - 6종 도형(직사각형·정사각형·평행사변형·삼각형·마름모·사다리꼴) + 정다각형
+   - 넓이·둘레·변 길이·높이선·대각선 (모눈 cm 단위)
+   - 잘라 붙이기 조각 변환(평행사변형→직사각형, 삼각형→평행사변형,
+     사다리꼴→평행사변형, 마름모→직사각형)
+   - 퀴즈 계산 도우미(거꾸로 높이, 단위 변환)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var GRID_W = 12, GRID_H = 10;
+  var PARA_SKEW = 3;   /* 평행사변형의 기울기(가로로 밀린 cm) */
+
+  function round1(v) { return Math.round(v * 10) / 10; }
+  function isNearInt(v) { return Math.abs(v - Math.round(v)) < 1e-9; }
+  function isExact1(v) { return Math.abs(round1(v) - v) < 1e-9; }
+  /* 소수 첫째 자리까지 깔끔하게: 13.5 → "13.5", 12 → "12" */
+  function fmt(v) {
+    if (isNearInt(v)) return String(Math.round(v));
+    return round1(v).toFixed(1);
+  }
+  function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  function polyArea(pts) {
+    var s = 0, n = pts.length;
+    for (var i = 0; i < n; i++) {
+      var p = pts[i], q = pts[(i + 1) % n];
+      s += p[0] * q[1] - q[0] * p[1];
+    }
+    return Math.abs(s) / 2;
+  }
+  function polyPerim(pts) {
+    var s = 0, n = pts.length;
+    for (var i = 0; i < n; i++) s += dist(pts[i], pts[(i + 1) % n]);
+    return s;
+  }
+  function bboxOf(pts) {
+    var minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
+    for (var i = 0; i < pts.length; i++) {
+      minx = Math.min(minx, pts[i][0]); maxx = Math.max(maxx, pts[i][0]);
+      miny = Math.min(miny, pts[i][1]); maxy = Math.max(maxy, pts[i][1]);
+    }
+    return { minx: minx, maxx: maxx, miny: miny, maxy: maxy, w: maxx - minx, h: maxy - miny };
+  }
+  function centroid(pts) {
+    var x = 0, y = 0;
+    for (var i = 0; i < pts.length; i++) { x += pts[i][0]; y += pts[i][1]; }
+    return [x / pts.length, y / pts.length];
+  }
+  function translate(pts, dx, dy) {
+    return pts.map(function (p) { return [p[0] + dx, p[1] + dy]; });
+  }
+  /* 점 P를 중심 M 둘레로 angleDeg(반시계) 회전 */
+  function rotateAbout(P, M, angleDeg) {
+    var t = angleDeg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+    var x = P[0] - M[0], y = P[1] - M[1];
+    return [M[0] + x * c - y * s, M[1] + x * s + y * c];
+  }
+  function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+
+  /* ---------- 1. 도형 제원 ---------- */
+  function shapeGeom(shape, p) {
+    p = p || {};
+    var pts, area, edgeLens, heightLine = null, diagLines = null, skew = 0, extra = {};
+    if (shape === 'rect') {
+      var w = p.w, h = p.h;
+      pts = [[0, 0], [w, 0], [w, h], [0, h]];
+      area = w * h;
+      edgeLens = [w, h, w, h];
+    } else if (shape === 'square') {
+      var s = p.s;
+      pts = [[0, 0], [s, 0], [s, s], [0, s]];
+      area = s * s;
+      edgeLens = [s, s, s, s];
+    } else if (shape === 'para') {
+      var b = p.b, hp = p.h;
+      skew = PARA_SKEW;
+      pts = [[0, 0], [b, 0], [b + skew, hp], [skew, hp]];
+      area = b * hp;
+      var side = Math.hypot(skew, hp);
+      edgeLens = [b, side, b, side];
+      heightLine = { a: [skew, hp], b: [skew, 0] };
+      extra = { base: b, height: hp, sideways: side };
+    } else if (shape === 'tri') {
+      var tb = p.b, th = p.h, t = Math.floor(tb / 2);
+      pts = [[0, 0], [tb, 0], [t, th]];
+      area = tb * th / 2;
+      edgeLens = [tb, Math.hypot(tb - t, th), Math.hypot(t, th)];
+      heightLine = { a: [t, th], b: [t, 0] };
+      extra = { base: tb, height: th, apexX: t };
+    } else if (shape === 'rhom') {
+      var d1 = p.d1, d2 = p.d2;
+      pts = [[-d1 / 2, 0], [0, -d2 / 2], [d1 / 2, 0], [0, d2 / 2]];
+      area = d1 * d2 / 2;
+      var rs = Math.hypot(d1 / 2, d2 / 2);
+      edgeLens = [rs, rs, rs, rs];
+      diagLines = [{ a: [-d1 / 2, 0], b: [d1 / 2, 0] }, { a: [0, -d2 / 2], b: [0, d2 / 2] }];
+      extra = { d1: d1, d2: d2, side: rs };
+    } else if (shape === 'trap') {
+      var a = p.a, bb = p.b, hh = p.h;
+      var off = (bb - a) / 2;
+      pts = [[0, 0], [bb, 0], [off + a, hh], [off, hh]];
+      area = (a + bb) * hh / 2;
+      var leg = Math.hypot(off, hh);
+      edgeLens = [bb, leg, a, leg];
+      heightLine = { a: [off, hh], b: [off, 0] };
+      extra = { top: a, bottom: bb, height: hh, leg: leg };
+    } else {
+      return null;
+    }
+    var perim = 0;
+    for (var i = 0; i < edgeLens.length; i++) perim += edgeLens[i];
+    var bb = bboxOf(pts);
+    return {
+      shape: shape, pts: pts, area: area, edgeLens: edgeLens, perim: perim,
+      perimR: round1(perim), perimExact: isExact1(perim),
+      heightLine: heightLine, diagLines: diagLines, skew: skew,
+      bbox: bb, extra: extra
+    };
+  }
+
+  /* ---------- 2. 정다각형 ---------- */
+  function regularGeom(n, side) {
+    var R = side / (2 * Math.sin(Math.PI / n));
+    var start = 270 + 180 / n;   /* 한 변이 아래쪽에 수평으로 오도록 */
+    var pts = [], edgeLens = [];
+    for (var i = 0; i < n; i++) {
+      var ang = (start + 360 * i / n) * Math.PI / 180;
+      pts.push([R * Math.cos(ang), R * Math.sin(ang)]);
+      edgeLens.push(side);
+    }
+    var area = n * side * side / (4 * Math.tan(Math.PI / n));
+    return {
+      shape: 'regular', n: n, side: side, pts: pts, edgeLens: edgeLens,
+      area: area, areaR: Math.round(area),
+      perim: n * side, perimR: n * side, perimExact: true,
+      radius: R, bbox: bboxOf(pts), extra: { n: n, side: side }
+    };
+  }
+  /* 한 변의 최댓값: 정팔각형은 모눈(10cm 높이)에 들어가도록 3cm까지 */
+  function regularSideMax(n, maxGeneral, maxEight) {
+    return n >= 8 ? Math.min(maxGeneral, maxEight) : maxGeneral;
+  }
+
+  /* ---------- 3. 모눈 안에 가운데 놓기 ---------- */
+  function placeCentered(pts, worldW, worldH) {
+    var bb = bboxOf(pts);
+    var dx = (worldW - bb.w) / 2 - bb.minx;
+    var dy = (worldH - bb.h) / 2 - bb.miny;
+    return translate(pts, dx, dy);
+  }
+
+  /* ---------- 4. 잘라 붙이기 조각들 ---------- */
+  /* 평행사변형 → 직사각형: 왼쪽 직각삼각형을 오른쪽으로 (밑변)만큼 민다 */
+  function paraCut(b, h, k) {
+    var A = [0, 0], B = [b, 0], C = [b + k, h], D = [k, h], E = [k, 0];
+    return {
+      A: A, B: B, C: C, D: D, E: E,
+      cutTri: [A, E, D],           /* 잘라 내는 왼쪽 삼각형 */
+      rest: [E, B, C, D],          /* 남는 사다리꼴 */
+      rect: [E, [b + k, 0], C, D], /* 옮기고 나면 생기는 직사각형 */
+      moveVec: [b, 0], area: b * h, rectW: b, rectH: h
+    };
+  }
+  /* 삼각형 → 평행사변형: 오른쪽 변의 중점 M 둘레로 180° 회전 */
+  function triDouble(b, h, t) {
+    var A = [0, 0], B = [b, 0], C = [t, h];
+    var M = mid(B, C);
+    var A2 = rotateAbout(A, M, 180);
+    return {
+      A: A, B: B, C: C, M: M, A2: A2,
+      tri: [A, B, C], copy: [[A2[0], A2[1]], C, B],
+      para: [A, B, A2, C], area: b * h / 2, paraArea: b * h, base: b, height: h
+    };
+  }
+  /* 사다리꼴 → 평행사변형: 오른쪽 다리의 중점 M 둘레로 180° 회전 */
+  function trapDouble(a, b, h) {
+    var off = (b - a) / 2;
+    var B1 = [0, 0], B2 = [b, 0], T2 = [off + a, h], T1 = [off, h];
+    var M = mid(B2, T2);
+    var B1p = rotateAbout(B1, M, 180), T1p = rotateAbout(T1, M, 180);
+    return {
+      B1: B1, B2: B2, T1: T1, T2: T2, M: M, B1p: B1p, T1p: T1p,
+      trap: [B1, B2, T2, T1],
+      copy: [B1p, T2, B2, T1p],
+      union: [B1, T1p, B1p, T1],
+      base: a + b, height: h, area: (a + b) * h / 2, paraArea: (a + b) * h
+    };
+  }
+  /* 마름모 → 직사각형: 네 모서리 직각삼각형을 빗변 중점 둘레로 180° 회전 */
+  function rhomDouble(d1, d2) {
+    var L = [-d1 / 2, 0], B = [0, -d2 / 2], R = [d1 / 2, 0], T = [0, d2 / 2];
+    var C1 = [-d1 / 2, -d2 / 2], C2 = [d1 / 2, -d2 / 2], C3 = [d1 / 2, d2 / 2], C4 = [-d1 / 2, d2 / 2];
+    var corners = [
+      { tri: [C1, L, B], m: mid(L, B) },
+      { tri: [C2, B, R], m: mid(B, R) },
+      { tri: [C3, R, T], m: mid(R, T) },
+      { tri: [C4, T, L], m: mid(T, L) }
+    ];
+    return {
+      L: L, B: B, R: R, T: T, corners: corners,
+      rect: [C1, C2, C3, C4], rhombus: [L, B, R, T],
+      rectW: d1, rectH: d2, area: d1 * d2 / 2, rectArea: d1 * d2
+    };
+  }
+
+  /* ---------- 5. 퀴즈 계산 도우미 ---------- */
+  function areaRect(w, h) { return w * h; }
+  function perimRect(w, h) { return 2 * (w + h); }
+  function areaSquare(s) { return s * s; }
+  function perimSquare(s) { return 4 * s; }
+  function areaPara(b, h) { return b * h; }
+  function areaTri(b, h) { return b * h / 2; }
+  function areaTrap(a, b, h) { return (a + b) * h / 2; }
+  function areaRhom(d1, d2) { return d1 * d2 / 2; }
+  function perimRegular(n, s) { return n * s; }
+  /* 삼각형: 넓이와 밑변으로 높이 (넓이 × 2 ÷ 밑변) */
+  function triHeightFromArea(area, base) { return area * 2 / base; }
+  /* 평행사변형: 넓이와 밑변으로 높이 */
+  function paraHeightFromArea(area, base) { return area / base; }
+  /* 길이 단위 바꾸기 */
+  function cmToM(cm) { return cm / 100; }
+  function mToCm(m) { return m * 100; }
+  /* 넓이 비교(단위 통일 후): m² → cm² */
+  function m2ToCm2(v) { return v * 10000; }
+
+  window.G5A = {
+    GRID_W: GRID_W, GRID_H: GRID_H, PARA_SKEW: PARA_SKEW,
+    round1: round1, isNearInt: isNearInt, isExact1: isExact1, fmt: fmt,
+    dist: dist, polyArea: polyArea, polyPerim: polyPerim, bboxOf: bboxOf,
+    centroid: centroid, translate: translate, rotateAbout: rotateAbout, mid: mid,
+    shapeGeom: shapeGeom, regularGeom: regularGeom, regularSideMax: regularSideMax,
+    placeCentered: placeCentered,
+    paraCut: paraCut, triDouble: triDouble, trapDouble: trapDouble, rhomDouble: rhomDouble,
+    areaRect: areaRect, perimRect: perimRect, areaSquare: areaSquare, perimSquare: perimSquare,
+    areaPara: areaPara, areaTri: areaTri, areaTrap: areaTrap, areaRhom: areaRhom,
+    perimRegular: perimRegular,
+    triHeightFromArea: triHeightFromArea, paraHeightFromArea: paraHeightFromArea,
+    cmToM: cmToM, mToCm: mToCm, m2ToCm2: m2ToCm2
+  };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   21math 이원수학 · 초5 다각형의 둘레와 넓이 실험실
+   - 외부 라이브러리·폰트·네트워크 요청 0 (canvas 2D 자체 렌더)
+   - ① 둘레·넓이 탐구(모눈 실험 · 6종 도형 + 정다각형)
+     ② 공식 발견 실험실(4가지 잘라 붙이기)
+     ③ 소크라테스 도전(8문항 · 별 스탬프 g5area.q{id}.stars)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var DATA = window.G5AREA_DATA;
+  var E = window.G5A;
+  var DEG = Math.PI / 180;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]);
+    });
+  }
+  function easeInOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+
+  var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  var COL_INK = '#16273F', COL_INK2 = '#3A4A62', COL_MUTED = '#5B687C';
+  var COL_CORAL = '#EF6C57', COL_CORAL_D = '#C2452F';
+  var COL_MINT = '#4DB6AC', COL_MINT_D = '#1F8A7E', COL_MINT_DD = '#0C5B52';
+  var COL_GOLD = '#B0802A', COL_GOLD_D = '#8E6A1C', COL_BUTTER = '#F4B942';
+  var ST_GOLD = { bg: '#FFF3D0', border: 'rgba(201,154,60,.58)', fg: '#7A5A10' };
+  var ST_LEN = { bg: '#FFF6E6', border: 'rgba(194,69,47,.45)', fg: '#A8331E' };
+  var ST_MINT = { bg: '#E6F5F1', border: 'rgba(31,138,126,.55)', fg: COL_MINT_DD };
+  var ST_BAD = { bg: '#FDECE6', border: 'rgba(184,61,39,.5)', fg: '#A8331E' };
+  var ST_OK = { bg: '#E3F4ED', border: 'rgba(12,116,87,.5)', fg: '#0B5A45' };
+  var ST_PAPER = { bg: '#FFFDF6', border: 'rgba(22,39,63,.3)', fg: COL_INK };
+
+  function chipStyle(base, extra) {
+    var o = {}, k;
+    for (k in base) o[k] = base[k];
+    if (extra) for (k in extra) o[k] = extra[k];
+    return o;
+  }
+
+  /* ---------- 마스코트 "모눈 요정 네모" ---------- */
+  function mascotSVG(kind) {
+    var eyes, mouth, extra = '';
+    if (kind === 'happy') {
+      eyes = '<path d="M15.4 26.4q3-3.2 6 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+             '<path d="M26.6 26.4q3-3.2 6 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      mouth = '<path d="M19 31q5 5 10 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    } else if (kind === 'think') {
+      eyes = '<circle cx="18.4" cy="26.2" r="2.4" fill="#16273F"/><circle cx="29.6" cy="26.2" r="2.4" fill="#16273F"/>' +
+             '<circle cx="19.3" cy="25.3" r="0.8" fill="#fff"/><circle cx="30.5" cy="25.3" r="0.8" fill="#fff"/>';
+      mouth = '<path d="M21 31.6h6" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      extra = '<text x="39" y="15" font-size="12" font-weight="800" fill="#C99A3C" font-family="Jua, sans-serif">?</text>';
+    } else {
+      eyes = '<circle cx="18.4" cy="26.4" r="2.4" fill="#16273F"/><circle cx="29.6" cy="26.4" r="2.4" fill="#16273F"/>' +
+             '<circle cx="19.3" cy="25.5" r="0.8" fill="#fff"/><circle cx="30.5" cy="25.5" r="0.8" fill="#fff"/>';
+      mouth = '<path d="M20.6 31.2q3.4 3 6.8 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg class="mascot" viewBox="0 0 48 48" role="img" aria-label="모눈 요정 네모">' +
+      '<rect x="6.5" y="9.5" width="35" height="31" rx="9" fill="#FFD98A" stroke="#16273F" stroke-width="2.4"/>' +
+      '<path d="M18 10v30M30 10v30M7 25h34" stroke="rgba(162,112,20,.4)" stroke-width="1.5" fill="none"/>' +
+      '<rect x="9" y="12" width="30" height="26" rx="6.5" fill="none" stroke="rgba(255,253,246,.55)" stroke-width="1.2"/>' +
+      eyes + mouth +
+      '<circle cx="12.6" cy="30.4" r="2" fill="#EF6C57" opacity=".5"/><circle cx="35.4" cy="30.4" r="2" fill="#EF6C57" opacity=".5"/>' +
+      extra + '</svg>';
+  }
+
+  /* =====================================================================
+     캔버스 그리기 도우미
+     ===================================================================== */
+  function setupCanvas(cv) {
+    var rect = cv.getBoundingClientRect();
+    var W = rect.width, H = rect.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var bw = Math.max(1, Math.round(W * dpr)), bh = Math.max(1, Math.round(H * dpr));
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    return { ctx: c, W: W, H: H };
+  }
+  function rr(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function drawDot(c, x, y, r, fill, stroke) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = fill || COL_INK; c.fill();
+    c.lineWidth = 2; c.strokeStyle = stroke || '#FFFDF6'; c.stroke();
+    c.restore();
+  }
+  function labelText(c, x, y, text, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.font = (opt.weight || 800) + ' ' + (opt.fs || 12.5) + 'px ' + FONT;
+    c.textAlign = opt.align || 'center';
+    c.textBaseline = 'middle';
+    if (opt.halo !== false) {
+      c.lineWidth = opt.haloW || 4;
+      c.strokeStyle = 'rgba(255,253,246,.94)';
+      c.lineJoin = 'round';
+      c.strokeText(text, x, y);
+    }
+    c.fillStyle = opt.fg || COL_INK;
+    c.fillText(text, x, y);
+    c.restore();
+  }
+  /* 둥근 알약 칩. 그려진 자리 {x,y,w,h}를 돌려준다. */
+  function drawChip(c, W, H, x, y, text, st) {
+    st = st || {};
+    var fs = st.fs || 12.5;
+    c.save();
+    if (st.alpha != null) c.globalAlpha *= st.alpha;
+    c.font = '800 ' + fs + 'px ' + FONT;
+    var tw = c.measureText(text).width;
+    var padX = fs * 0.62, h = fs * 1.72, w = tw + padX * 2;
+    var lx;
+    if (st.align === 'left') lx = x;
+    else if (st.align === 'right') lx = x - w;
+    else lx = x - w / 2;
+    lx = clamp(lx, 4, Math.max(4, W - w - 4));
+    var ly = clamp(y - h / 2, 4, Math.max(4, H - h - 4));
+    rr(c, lx, ly, w, h, h / 2);
+    c.fillStyle = st.bg || '#FFFDF6'; c.fill();
+    c.lineWidth = st.lw || 1.4; c.strokeStyle = st.border || 'rgba(201,154,60,.6)'; c.stroke();
+    c.fillStyle = st.fg || COL_INK;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(text, lx + w / 2, ly + h / 2 + fs * 0.06);
+    c.restore();
+    return { x: lx, y: ly, w: w, h: h };
+  }
+  /* 세 점 V를 꼭짓점으로, V→A·V→B 방향 사이의 직각 표시 */
+  function drawRightAngle(c, V, A, B, sz, color, lw, alpha) {
+    var ux = A.x - V.x, uy = A.y - V.y, vx = B.x - V.x, vy = B.y - V.y;
+    var lu = Math.hypot(ux, uy) || 1, lv = Math.hypot(vx, vy) || 1;
+    ux /= lu; uy /= lu; vx /= lv; vy /= lv;
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.beginPath();
+    c.moveTo(V.x + ux * sz, V.y + uy * sz);
+    c.lineTo(V.x + ux * sz + vx * sz, V.y + uy * sz + vy * sz);
+    c.lineTo(V.x + vx * sz, V.y + vy * sz);
+    c.lineWidth = lw || 2.2; c.strokeStyle = color; c.lineJoin = 'round'; c.lineCap = 'round';
+    c.stroke();
+    c.restore();
+  }
+  function polyScreen(c, pts, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.beginPath();
+    for (var i = 0; i < pts.length; i++) { if (i) c.lineTo(pts[i].x, pts[i].y); else c.moveTo(pts[i].x, pts[i].y); }
+    c.closePath();
+    if (opt.fill) { c.fillStyle = opt.fill; c.fill(); }
+    if (opt.stroke) {
+      c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = opt.lw || 3;
+      c.strokeStyle = opt.stroke; if (opt.dash) c.setLineDash(opt.dash); c.stroke();
+    }
+    c.restore();
+  }
+  function lineScreen(c, A, B, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y);
+    c.lineCap = 'round'; c.lineWidth = opt.lw || 2.2; c.strokeStyle = opt.color || COL_GOLD_D;
+    if (opt.dash) c.setLineDash(opt.dash);
+    c.stroke();
+    c.restore();
+  }
+  function rotScreen(pt, M, angleDeg) {
+    var t = angleDeg * DEG, c0 = Math.cos(t), s0 = Math.sin(t);
+    var x = pt.x - M.x, y = pt.y - M.y;
+    return { x: M.x + x * c0 - y * s0, y: M.y + x * s0 + y * c0 };
+  }
+
+  /* =====================================================================
+     1cm 모눈 판 (12 × 10 cm)
+     ===================================================================== */
+  var PAD_TOP = 46, PAD_BOTTOM = 10, PAD_X = 10;
+  function gridGeom(W, H) {
+    var s = Math.min((W - 2 * PAD_X) / E.GRID_W, (H - PAD_TOP - PAD_BOTTOM) / E.GRID_H);
+    var ox = (W - E.GRID_W * s) / 2;
+    var oy = PAD_TOP + (H - PAD_TOP - PAD_BOTTOM - E.GRID_H * s) / 2;
+    return { s: s, ox: ox, oy: oy };
+  }
+  function w2s(g, x, y) { return { x: g.ox + x * g.s, y: g.oy + (E.GRID_H - y) * g.s }; }
+  function wpath(c, g, pts) {
+    c.beginPath();
+    for (var i = 0; i < pts.length; i++) {
+      var q = w2s(g, pts[i][0], pts[i][1]);
+      if (i) c.lineTo(q.x, q.y); else c.moveTo(q.x, q.y);
+    }
+    c.closePath();
+  }
+  function wfill(c, g, pts, fill, alpha) {
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    wpath(c, g, pts); c.fillStyle = fill; c.fill();
+    c.restore();
+  }
+  function wstroke(c, g, pts, color, lw, dash, alpha) {
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    wpath(c, g, pts); c.lineJoin = 'round'; c.lineCap = 'round';
+    c.lineWidth = lw; c.strokeStyle = color; if (dash) c.setLineDash(dash); c.stroke();
+    c.restore();
+  }
+  function wline(c, g, a, b, color, lw, dash, alpha) {
+    var A = w2s(g, a[0], a[1]), B = w2s(g, b[0], b[1]);
+    lineScreen(c, A, B, { color: color, lw: lw, dash: dash, alpha: alpha });
+  }
+  function drawGrid(c, g, W, H) {
+    c.save();
+    var i;
+    for (i = 0; i <= E.GRID_W; i++) {
+      var a = w2s(g, i, 0), b = w2s(g, i, E.GRID_H);
+      c.strokeStyle = i % 5 === 0 ? 'rgba(201,154,60,.34)' : 'rgba(201,154,60,.17)';
+      c.lineWidth = i % 5 === 0 ? 1.4 : 1;
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+    }
+    for (i = 0; i <= E.GRID_H; i++) {
+      var p = w2s(g, 0, i), q = w2s(g, E.GRID_W, i);
+      c.strokeStyle = i % 5 === 0 ? 'rgba(201,154,60,.34)' : 'rgba(201,154,60,.17)';
+      c.lineWidth = i % 5 === 0 ? 1.4 : 1;
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+    }
+    var tl = w2s(g, 0, E.GRID_H), br = w2s(g, E.GRID_W, 0);
+    c.strokeStyle = 'rgba(201,154,60,.5)'; c.lineWidth = 1.6;
+    c.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+    c.restore();
+  }
+
+  /* =====================================================================
+     상태
+     ===================================================================== */
+  var state = { tab: 'explore', dirty: { explore: true, lab: true, quiz: true } };
+  var ANIM = null;
+  var animP = 0;
+
+  /* =====================================================================
+     ① 둘레·넓이 탐구
+     ===================================================================== */
+  var EX = {
+    shape: 'rect',
+    params: {},
+    regular: { n: 6, side: 3 },
+    showPerim: true, showArea: true,
+    socObs: {},
+    est: { value: 12, msg: null }
+  };
+
+  function initExParams() {
+    DATA.explore.shapes.forEach(function (sp) {
+      var o = {};
+      sp.sliders.forEach(function (sl) { o[sl.key] = sl.value; });
+      EX.params[sp.id] = o;
+    });
+  }
+
+  function exShapeDef(id) {
+    return DATA.explore.shapes.filter(function (s) { return s.id === id; })[0] || null;
+  }
+  function exGeom() {
+    var geo;
+    if (EX.shape === 'regular') geo = E.regularGeom(EX.regular.n, EX.regular.side);
+    else geo = E.shapeGeom(EX.shape, EX.params[EX.shape]);
+    var bb = E.bboxOf(geo.pts);
+    var dx = (E.GRID_W - bb.w) / 2 - bb.minx;
+    var dy = (E.GRID_H - bb.h) / 2 - bb.miny;
+    geo.worldPts = geo.pts.map(function (p) { return [p[0] + dx, p[1] + dy]; });
+    if (geo.heightLine) {
+      geo.heightLine = {
+        a: [geo.heightLine.a[0] + dx, geo.heightLine.a[1] + dy],
+        b: [geo.heightLine.b[0] + dx, geo.heightLine.b[1] + dy]
+      };
+    }
+    if (geo.diagLines) {
+      geo.diagLines = geo.diagLines.map(function (dl) {
+        return { a: [dl.a[0] + dx, dl.a[1] + dy], b: [dl.b[0] + dx, dl.b[1] + dy] };
+      });
+    }
+    return geo;
+  }
+
+  function sideTxt(v) {
+    var ex = E.isExact1(v);
+    return (ex ? '' : '약 ') + E.fmt(E.round1(v)) + 'cm';
+  }
+  function areaCountNote(area) {
+    if (E.isNearInt(area)) return '1cm² 칸 ' + Math.round(area) + '개';
+    return '1cm² 칸 ' + Math.floor(area) + '개 반';
+  }
+  function exReadHTML(geo) {
+    var pTxt, pNote, aTxt, aNote, isReg = EX.shape === 'regular';
+    var w, h, b, s, d1, d2, a, hh, off;
+    if (isReg) {
+      pTxt = E.fmt(geo.perim) + 'cm';
+      pNote = '한 변 ' + geo.side + 'cm × ' + geo.n + ' = ' + E.fmt(geo.perim) + 'cm';
+      aTxt = '약 ' + geo.areaR + 'cm²';
+      aNote = '모눈으로 어림한 값';
+    } else if (EX.shape === 'rect') {
+      w = geo.extra ? geo.extra.base : null;
+      var rw = EX.params.rect.w, rh = EX.params.rect.h;
+      pTxt = E.fmt(geo.perimR) + 'cm'; pNote = '(가로 ' + rw + ' + 세로 ' + rh + ') × 2';
+      aTxt = E.fmt(geo.area) + 'cm²'; aNote = '가로 ' + rw + ' × 세로 ' + rh + ' · ' + areaCountNote(geo.area);
+    } else if (EX.shape === 'square') {
+      s = EX.params.square.s;
+      pTxt = E.fmt(geo.perimR) + 'cm'; pNote = '한 변 ' + s + ' × 4';
+      aTxt = E.fmt(geo.area) + 'cm²'; aNote = '한 변 ' + s + ' × ' + s + ' · ' + areaCountNote(geo.area);
+    } else if (EX.shape === 'para') {
+      b = geo.extra.base; h = geo.extra.height;
+      pTxt = (geo.perimExact ? '' : '약 ') + E.fmt(geo.perimR) + 'cm';
+      pNote = '밑변 ' + b + '×2 + 옆변 ' + sideTxt(geo.extra.sideways) + '×2';
+      aTxt = E.fmt(geo.area) + 'cm²'; aNote = '밑변 ' + b + ' × 높이 ' + h + ' · ' + areaCountNote(geo.area);
+    } else if (EX.shape === 'tri') {
+      b = geo.extra.base; h = geo.extra.height;
+      pTxt = (geo.perimExact ? '' : '약 ') + E.fmt(geo.perimR) + 'cm';
+      pNote = '밑변 ' + b + ' + ' + sideTxt(geo.edgeLens[1]) + ' + ' + sideTxt(geo.edgeLens[2]);
+      aTxt = E.fmt(geo.area) + 'cm²'; aNote = '밑변 ' + b + ' × 높이 ' + h + ' ÷ 2 · ' + areaCountNote(geo.area);
+    } else if (EX.shape === 'rhom') {
+      d1 = geo.extra.d1; d2 = geo.extra.d2;
+      pTxt = (geo.perimExact ? '' : '약 ') + E.fmt(geo.perimR) + 'cm';
+      pNote = '한 변 ' + sideTxt(geo.extra.side) + ' × 4';
+      aTxt = E.fmt(geo.area) + 'cm²'; aNote = '한 대각선 ' + d1 + ' × ' + d2 + ' ÷ 2 · ' + areaCountNote(geo.area);
+    } else if (EX.shape === 'trap') {
+      a = geo.extra.top; b = geo.extra.bottom; hh = geo.extra.height; off = geo.extra.leg;
+      pTxt = (geo.perimExact ? '' : '약 ') + E.fmt(geo.perimR) + 'cm';
+      pNote = '윗변 ' + a + ' + 아랫변 ' + b + ' + 두 변 ' + sideTxt(off) + '×2';
+      aTxt = E.fmt(geo.area) + 'cm²'; aNote = '(윗변 ' + a + ' + 아랫변 ' + b + ') × 높이 ' + hh + ' ÷ 2 · ' + areaCountNote(geo.area);
+    }
+    var h = '';
+    h += '<div class="rd-line rd-perim' + (EX.showPerim ? '' : ' off') + '"><span class="rd-k rd-k-perim">둘레</span> 테두리 한 바퀴 = <b>' + pTxt + '</b> <span class="rd-note">' + pNote + '</span></div>';
+    h += '<div class="rd-line rd-area' + (EX.showArea ? '' : ' off') + '"><span class="rd-k rd-k-area">넓이</span> 색칠한 칸 = <b>' + aTxt + '</b> <span class="rd-note">' + aNote + '</span></div>';
+    h += '<div class="rd-unit">단위가 달라요 — 둘레는 <b>cm</b>(길이), 넓이는 <b>cm²</b>(제곱센티미터)</div>';
+    return h;
+  }
+
+  function exSocHTML() {
+    var s = DATA.explore.soc[EX.shape];
+    var open = !!EX.socObs[EX.shape];
+    var h = '<div class="bubble' + (open ? ' ok' : '') + '">' + mascotSVG(open ? 'happy' : 'think') +
+      '<div class="bwrap"><span class="bt">소크라테스 질문</span><p>' + s.q + '</p>';
+    if (open) h += '<div class="obs"><b>관찰해 보니 — </b>' + s.obs + '</div>';
+    else h += '<button type="button" class="btn small gold thinkbtn" data-act="ex-reveal">내 생각 확인하기</button>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function exLenHTML() {
+    var h = '';
+    if (EX.shape === 'regular') {
+      var R = DATA.explore.regular;
+      h += '<div class="cbox-h"><b>정다각형 고르기</b><span>정다각형의 둘레 = 한 변 × 변의 수</span></div>';
+      h += '<div class="chips" id="regNs" role="group" aria-label="정다각형 고르기">';
+      R.ns.forEach(function (n) {
+        h += '<button type="button" class="chip" data-n="' + n + '" aria-pressed="' + (EX.regular.n === n ? 'true' : 'false') + '">' + R.names[String(n)] + '</button>';
+      });
+      h += '</div>';
+      var maxSide = E.regularSideMax(EX.regular.n, R.sideMax, R.sideMaxEight);
+      h += '<div class="estrow"><span class="sld-lab">한 변</span>' +
+        '<input type="range" class="ex-slider" id="regSide" min="' + R.sideMin + '" max="' + maxSide + '" step="1" value="' + EX.regular.side + '" aria-label="정다각형 한 변의 길이">' +
+        '<output class="estval" id="regSideVal">' + EX.regular.side + 'cm</output></div>';
+      return h;
+    }
+    var sp = exShapeDef(EX.shape);
+    var pr = EX.params[EX.shape];
+    h += '<div class="cbox-h"><b>길이 바꾸기</b><span>' + sp.name + ' · 슬라이더를 움직여 보세요</span></div>';
+    sp.sliders.forEach(function (sl) {
+      h += '<div class="estrow"><span class="sld-lab">' + sl.label + '</span>' +
+        '<input type="range" class="ex-slider" data-key="' + sl.key + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '" value="' + pr[sl.key] + '" aria-label="' + sl.label + '">' +
+        '<output class="estval" data-key="' + sl.key + '">' + pr[sl.key] + 'cm</output></div>';
+    });
+    return h;
+  }
+
+  function renderShapeGrid() {
+    var h = '';
+    DATA.explore.shapes.forEach(function (sp) {
+      h += '<button type="button" class="shapechip" data-shape="' + sp.id + '" aria-pressed="false">' + sp.name + '</button>';
+    });
+    h += '<button type="button" class="shapechip" data-shape="regular" aria-pressed="false">정다각형</button>';
+    $('#shapeGrid').innerHTML = h;
+  }
+
+  function exHudUpdate(geo) {
+    var isReg = EX.shape === 'regular';
+    var pTxt = isReg ? (E.fmt(geo.perim) + 'cm') : ((geo.perimExact ? '' : '약 ') + E.fmt(geo.perimR) + 'cm');
+    var aTxt = isReg ? ('약 ' + geo.areaR + 'cm²') : (E.fmt(geo.area) + 'cm²');
+    $('#hudPerimVal').textContent = pTxt;
+    $('#hudAreaVal').textContent = aTxt;
+    $('#hudPerim').classList.toggle('off', !EX.showPerim);
+    $('#hudArea').classList.toggle('off', !EX.showArea);
+  }
+
+  function exEstMsgUpdate(geo) {
+    var el = $('#exEstMsg');
+    if (!EX.est.msg) { el.hidden = true; el.textContent = ''; el.className = 'estmsg'; return; }
+    el.hidden = false;
+    el.className = 'estmsg' + (EX.est.msg.cls ? ' ' + EX.est.msg.cls : '');
+    el.innerHTML = EX.est.msg.html;
+  }
+
+  function renderExCard() {
+    var geo = exGeom();
+    $$('#shapeGrid .shapechip').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-shape') === EX.shape ? 'true' : 'false');
+    });
+    $('#exSoc').innerHTML = exSocHTML();
+    $('#exLenBox').innerHTML = exLenHTML();
+    $('#tglPerim').setAttribute('aria-pressed', EX.showPerim ? 'true' : 'false');
+    $('#tglArea').setAttribute('aria-pressed', EX.showArea ? 'true' : 'false');
+    $('#exRead').innerHTML = exReadHTML(geo);
+    exHudUpdate(geo);
+    exEstMsgUpdate(geo);
+    state.dirty.explore = true;
+  }
+
+  /* 슬라이더를 끄는 동안: 카드 전체를 다시 그리지 않고 값만 새로 읽는다 */
+  function refreshExLive() {
+    var geo = exGeom();
+    if (EX.shape === 'regular') {
+      var o = $('#regSideVal'); if (o) o.textContent = EX.regular.side + 'cm';
+    } else {
+      var pr = EX.params[EX.shape];
+      $$('#exLenBox .estval').forEach(function (el) {
+        var k = el.getAttribute('data-key');
+        if (k && pr[k] != null) el.textContent = pr[k] + 'cm';
+      });
+    }
+    $('#exRead').innerHTML = exReadHTML(geo);
+    exHudUpdate(geo);
+    exEstMsgUpdate(geo);
+    state.dirty.explore = true;
+  }
+
+  function exSetShape(id) {
+    if (id !== 'regular' && !exShapeDef(id)) return;
+    if (EX.shape === id) return;
+    EX.shape = id;
+    EX.est.msg = null;
+    renderExCard();
+  }
+  function exSetParam(key, val) {
+    if (EX.shape === 'regular') return;
+    var sp = exShapeDef(EX.shape);
+    var pr = EX.params[EX.shape];
+    for (var i = 0; i < sp.sliders.length; i++) {
+      if (sp.sliders[i].key === key) {
+        pr[key] = clamp(val, sp.sliders[i].min, sp.sliders[i].max);
+      }
+    }
+    EX.est.msg = null;
+    refreshExLive();
+  }
+  function exSetRegular(n, side) {
+    var R = DATA.explore.regular;
+    if (n != null) EX.regular.n = n;
+    var maxSide = E.regularSideMax(EX.regular.n, R.sideMax, R.sideMaxEight);
+    if (side != null) EX.regular.side = clamp(side, R.sideMin, maxSide);
+    EX.regular.side = clamp(EX.regular.side, R.sideMin, maxSide);
+    EX.est.msg = null;
+  }
+  function exToggle(which) {
+    if (which === 'perim') EX.showPerim = !EX.showPerim;
+    else EX.showArea = !EX.showArea;
+    renderExCard();
+  }
+  function exSetToggles(p, a) {
+    EX.showPerim = !!p; EX.showArea = !!a;
+    renderExCard();
+  }
+  function exReveal() {
+    EX.socObs[EX.shape] = true;
+    $('#exSoc').innerHTML = exSocHTML();
+  }
+  function exEstimate(val) {
+    var est = DATA.explore.estimate;
+    EX.est.value = clamp(Math.round(val), est.min, est.max);
+    var sl = $('#exEst'); if (sl) sl.value = String(EX.est.value);
+    var ov = $('#exEstVal'); if (ov) ov.textContent = EX.est.value + 'cm²';
+    var geo = exGeom();
+    var isReg = EX.shape === 'regular';
+    var target = isReg ? Math.round(geo.area * 10) / 10 : geo.area;
+    var cmp = isReg ? Math.round(geo.area) : target;
+    var diff = Math.abs(EX.est.value - cmp);
+    var areaTxt = isReg ? ('약 ' + geo.areaR + 'cm²') : (E.fmt(geo.area) + 'cm²');
+    var cnt = isReg ? '' : (' — ' + areaCountNote(geo.area) + '만큼이에요');
+    var html, cls = '';
+    if (diff < 0.01) {
+      cls = ' good';
+      html = '<b>딱 맞았어요!</b> 넓이는 <b>' + areaTxt + '</b>' + cnt + '.';
+    } else if (diff <= 2) {
+      cls = ' good';
+      html = '아주 가까워요! 내 어림 <b>' + EX.est.value + 'cm²</b>, 실제 넓이는 <b>' + areaTxt + '</b> (차이 ' + E.fmt(diff) + ').';
+    } else if (diff <= 5) {
+      html = '조금 차이가 나요. 내 어림 <b>' + EX.est.value + 'cm²</b>, 실제 넓이는 <b>' + areaTxt + '</b>. 칸을 세어 보거나 공식과 견주어 보세요.';
+    } else {
+      cls = ' warn';
+      html = '다시 생각해 볼까요? 내 어림 <b>' + EX.est.value + 'cm²</b>, 실제 넓이는 <b>' + areaTxt + '</b>. 색칠한 칸을 세어 보세요.';
+    }
+    EX.est.msg = { cls: cls, html: html };
+    EX.showArea = true;
+    $('#tglArea').setAttribute('aria-pressed', 'true');
+    exEstMsgUpdate(geo);
+    $('#exRead').innerHTML = exReadHTML(geo);
+    exHudUpdate(geo);
+    state.dirty.explore = true;
+  }
+
+  /* ---------- ① 캔버스 그리기 ---------- */
+  function drawExplore() {
+    if (state.tab !== 'explore') return;
+    var cv = $('#cvExplore');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var c = m.ctx, W = m.W, H = m.H;
+    var g = gridGeom(W, H);
+    var geo = exGeom();
+    var WP = geo.worldPts.map(function (p) { return w2s(g, p[0], p[1]); });
+    var isReg = EX.shape === 'regular';
+
+    /* 1) 넓이 색칠 (모눈 아래) */
+    if (EX.showArea) {
+      wfill(c, g, geo.worldPts, 'rgba(77,182,172,.30)');
+    }
+    /* 2) 모눈 */
+    drawGrid(c, g, W, H);
+    /* 3) 도형 테두리 */
+    if (EX.showPerim) wstroke(c, g, geo.worldPts, COL_CORAL, 5.5);
+    else wstroke(c, g, geo.worldPts, COL_INK, 3.2);
+    for (var i = 0; i < WP.length; i++) drawDot(c, WP[i].x, WP[i].y, 4.6, EX.showPerim ? COL_CORAL_D : COL_INK);
+
+    /* 4) 높이선 · 대각선 */
+    if (geo.heightLine) {
+      var hl = geo.heightLine;
+      var HA = w2s(g, hl.a[0], hl.a[1]), HB = w2s(g, hl.b[0], hl.b[1]);
+      wline(c, g, hl.a, hl.b, COL_GOLD_D, 2.2, [5, 4]);
+      drawRightAngle(c, HB, HA, { x: HB.x + 10, y: HB.y }, 9, COL_GOLD_D, 2.2, 1);
+      drawChip(c, W, H, HA.x - 8, HA.y - 11, '높이 ' + E.fmt(geo.extra.height) + 'cm',
+        chipStyle(ST_GOLD, { align: 'right', fs: 10.8 }));
+    }
+    if (geo.diagLines) {
+      geo.diagLines.forEach(function (dl) { wline(c, g, dl.a, dl.b, COL_GOLD_D, 2.2, [5, 4]); });
+      var ctrW = E.centroid(geo.worldPts);
+      var d1 = geo.extra.d1, d2 = geo.extra.d2;
+      var pe1 = w2s(g, ctrW[0] + d1 / 2, ctrW[1]);
+      drawChip(c, W, H, pe1.x + 10, pe1.y, '대각선 ' + d1 + 'cm', chipStyle(ST_GOLD, { align: 'left', fs: 10.5 }));
+      var pe2 = w2s(g, ctrW[0], ctrW[1] + d2 / 2);
+      drawChip(c, W, H, pe2.x, pe2.y - 15, '대각선 ' + d2 + 'cm', chipStyle(ST_GOLD, { fs: 10.5 }));
+    }
+
+    /* 5) 변 길이 칩 (둘레 켤 때) */
+    if (EX.showPerim) {
+      var cs = w2s(g, E.centroid(geo.worldPts)[0], E.centroid(geo.worldPts)[1]);
+      if (isReg) {
+        /* 모든 변에 같은 눈금 + 아래쪽 변에 한 변 칩 */
+        for (var k = 0; k < WP.length; k++) drawTicks(c, WP[k], WP[(k + 1) % WP.length], 1, COL_CORAL_D);
+        var e0 = 0, best = -1;
+        for (k = 0; k < WP.length; k++) {
+          var my = (WP[k].y + WP[(k + 1) % WP.length].y) / 2;
+          if (my > best) { best = my; e0 = k; }
+        }
+        var a0 = WP[e0], b0 = WP[(e0 + 1) % WP.length];
+        drawChip(c, W, H, (a0.x + b0.x) / 2, (a0.y + b0.y) / 2 + 26, '한 변 ' + geo.side + 'cm', chipStyle(ST_LEN, { fs: 11 }));
+      } else {
+        for (var j = 0; j < WP.length; j++) {
+          var A = WP[j], B = WP[(j + 1) % WP.length];
+          var mx = (A.x + B.x) / 2, my2 = (A.y + B.y) / 2;
+          var dx = mx - cs.x, dy = my2 - cs.y, dl = Math.hypot(dx, dy) || 1;
+          var len = geo.edgeLens[j];
+          var txt = (E.isExact1(len) ? '' : '약 ') + E.fmt(E.round1(len)) + 'cm';
+          if (EX.shape === 'rhom') {
+            /* 마름모: 네 변에 같은 눈금 + 한 변만 이름표 (대각선 이름표와 겹치지 않게) */
+            drawTicks(c, A, B, 1, COL_CORAL_D);
+            if (j === 1) drawChip(c, W, H, mx + dx / dl * 23, my2 + dy / dl * 23, '한 변 ' + txt, chipStyle(ST_LEN, { fs: 10.8 }));
+          } else {
+            drawChip(c, W, H, mx + dx / dl * 23, my2 + dy / dl * 23, txt, chipStyle(ST_LEN, { fs: 10.8 }));
+          }
+        }
+      }
+    }
+
+    /* 6) 넓이 칩 (넓이 켤 때) */
+    if (EX.showArea) {
+      var ctr = E.centroid(geo.worldPts);
+      var cc = w2s(g, ctr[0], ctr[1]);
+      if (geo.heightLine) cc.x = w2s(g, geo.heightLine.b[0] + 1.65, ctr[1]).x;
+      var aTxt = isReg ? ('약 ' + geo.areaR + 'cm²') : (E.fmt(geo.area) + 'cm²');
+      drawChip(c, W, H, cc.x, cc.y, '넓이 ' + aTxt, chipStyle(ST_MINT, { fs: 13.5, lw: 1.6 }));
+    }
+  }
+
+  function drawTicks(c, A, B, n, color) {
+    var mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    var dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+    var nx = -dy, ny = dx;
+    c.save(); c.strokeStyle = color; c.lineWidth = 2.8; c.lineCap = 'round';
+    for (var i = 0; i < n; i++) {
+      var off = (i - (n - 1) / 2) * 6;
+      var cx = mx + dx * off, cy = my + dy * off;
+      c.beginPath(); c.moveTo(cx - nx * 7, cy - ny * 7); c.lineTo(cx + nx * 7, cy + ny * 7); c.stroke();
+    }
+    c.restore();
+  }
+
+  /* =====================================================================
+     ② 공식 발견 실험실
+     ===================================================================== */
+  var LAB_KEYS = ['para', 'tri', 'trap', 'rhom'];
+  var LAB = { sub: 0, labs: [{ prog: 0, played: false }, { prog: 0, played: false }, { prog: 0, played: false }, { prog: 0, played: false }] };
+
+  function labBarHTML() {
+    var t = [
+      '✂ 높이를 따라 잘라 → 오른쪽으로 옮겨 붙여요',
+      '똑같은 삼각형을 180° 돌려 뒤집어 붙여요',
+      '똑같은 사다리꼴을 180° 돌려 뒤집어 붙여요',
+      '감싼 직사각형의 네 모서리 삼각형을 안으로 접어요'
+    ][LAB.sub];
+    return '<span class="stage-tip" style="margin-left:0">' + t + '</span>';
+  }
+
+  function labCardHTML() {
+    var key = LAB_KEYS[LAB.sub];
+    var L = DATA.lab[key];
+    var st = LAB.labs[LAB.sub];
+    var h = '';
+    h += '<h3 class="ctitle"><span class="cn">2</span>' + L.title + '</h3>';
+    h += '<div class="problem"><span class="ptag">' + L.tag + '</span><p>' + L.story + '</p></div>';
+    h += '<div class="bubble' + (st.played ? ' ok' : '') + '">' + mascotSVG(st.played ? 'happy' : 'think') +
+      '<div class="bwrap"><span class="bt">소크라테스 질문</span><p>' + L.socQ + '</p>';
+    if (st.played) h += '<div class="obs"><b>관찰해 보니 — </b>' + L.obs + '</div>';
+    h += '</div></div>';
+    h += '<div class="btn-row">';
+    h += '<button type="button" class="btn gold small" data-act="lab-play">▶ 잘라 붙여 보기</button>';
+    h += '<button type="button" class="btn small" data-act="lab-reset">↺ 되돌리기</button>';
+    h += '</div>';
+    h += '<div class="mini-box"><div class="cbox-h"><b>손으로 옮겨 보기</b><span>조각을 직접 움직여 봐요</span></div>' +
+      '<div class="estrow"><input type="range" id="labProg" min="0" max="100" step="1" value="' + Math.round(st.prog * 100) + '" aria-label="조각을 옮기는 정도">' +
+      '<output class="estval" id="labProgVal">' + Math.round(st.prog * 100) + '%</output></div></div>';
+    if (st.played) {
+      h += '<div class="discov"><div class="dt">★ 발견</div><p>' + L.discov + '</p>' +
+        '<div class="eq">' + L.eq + '</div>' +
+        '<p class="dsub">' + L.dsub + '</p></div>';
+    }
+    return h;
+  }
+
+  function updateLabHud() {
+    var el = $('#labHud');
+    var key = LAB_KEYS[LAB.sub];
+    var L = DATA.lab[key];
+    var st = LAB.labs[LAB.sub];
+    var txt = '', cls = 'stage-pill';
+    if (ANIM && ANIM.kind === 'lab') txt = '잘라 옮기는 중…';
+    else if (st.played) { txt = L.pillDone; cls += ' good'; }
+    else if (st.prog > 0.01) txt = Math.round(st.prog * 100) + '% 옮겼어요 — 끝까지 옮겨 보세요';
+    else txt = L.pillBefore;
+    el.textContent = txt;
+    el.className = cls;
+    el.hidden = !txt;
+  }
+
+  function renderLab() {
+    $$('.subtab').forEach(function (b) {
+      var on = b.getAttribute('data-sub') === String(LAB.sub);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $('#labCard').innerHTML = labCardHTML();
+    $('#labBar').innerHTML = labBarHTML();
+    updateLabHud();
+    state.dirty.lab = true;
+  }
+  function setSub(i) {
+    if (ANIM) ANIM = null;
+    LAB.sub = clamp(i, 0, LAB_KEYS.length - 1);
+    renderLab();
+  }
+  function syncLabProgUI() {
+    var st = LAB.labs[LAB.sub];
+    var sl = $('#labProg');
+    if (sl) sl.value = String(Math.round(st.prog * 100));
+    var ov = $('#labProgVal');
+    if (ov) ov.textContent = Math.round(st.prog * 100) + '%';
+  }
+  function labPlay() {
+    if (ANIM) return;
+    var st = LAB.labs[LAB.sub];
+    if (st.prog >= 0.999) st.prog = 0;
+    ANIM = { kind: 'lab', sub: LAB.sub, t0: performance.now(), dur: 1500, from: st.prog };
+    animP = 0;
+    state.dirty.lab = true;
+    updateLabHud();
+  }
+  function labReset() {
+    if (ANIM) ANIM = null;
+    var st = LAB.labs[LAB.sub];
+    st.prog = 0; st.played = false;
+    renderLab();
+  }
+  function labSetProg(v) {
+    if (ANIM) ANIM = null;
+    var st = LAB.labs[LAB.sub];
+    st.prog = clamp(v, 0, 1);
+    syncLabProgUI();
+    var reached = st.prog >= 0.999;
+    if (reached && !st.played) {
+      st.played = true;
+      renderLab();
+    } else {
+      updateLabHud();
+      state.dirty.lab = true;
+    }
+  }
+
+  /* ---------- ② 캔버스 그리기 ---------- */
+  function drawLab() {
+    if (state.tab !== 'lab') return;
+    var cv = $('#cvLab');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var c = m.ctx, W = m.W, H = m.H;
+    var g = gridGeom(W, H);
+    var st = LAB.labs[LAB.sub];
+    drawGrid(c, g, W, H);
+    if (LAB.sub === 0) drawLabPara(c, g, W, H, st.prog);
+    else if (LAB.sub === 1) drawLabTri(c, g, W, H, st.prog);
+    else if (LAB.sub === 2) drawLabTrap(c, g, W, H, st.prog);
+    else drawLabRhom(c, g, W, H, st.prog);
+  }
+
+  function drawLabPara(c, g, W, H, p) {
+    var d = DATA.lab.para;
+    var cut = E.paraCut(d.b, d.h, d.skew);
+    var off = [(E.GRID_W - (d.b + d.skew)) / 2, (E.GRID_H - d.h) / 2];
+    function T(pt) { return [pt[0] + off[0], pt[1] + off[1]]; }
+    var A = T(cut.A), B = T(cut.B), C = T(cut.C), D = T(cut.D), Ep = T(cut.E);
+    var cutP = clamp(p / 0.2, 0, 1);
+    var slide = easeInOut(clamp((p - 0.2) / 0.8, 0, 1));
+    var dx = cut.moveVec[0] * slide;
+    var tri = [T(cut.cutTri[0]), T(cut.cutTri[1]), T(cut.cutTri[2])].map(function (pt) { return [pt[0] + dx, pt[1]]; });
+
+    if (slide > 0.001) wstroke(c, g, [A, B, C, D], 'rgba(201,154,60,.65)', 1.8, [5, 4]);
+    /* 남는 사다리꼴 + 옮겨지는 삼각형 */
+    wfill(c, g, [Ep, B, C, D], 'rgba(77,182,172,.34)');
+    wstroke(c, g, [Ep, B, C, D], COL_INK, 3);
+    wfill(c, g, tri, 'rgba(244,185,66,.6)');
+    wstroke(c, g, tri, COL_GOLD, 2.8);
+    /* 자르는 선(높이) + 직각 표시 */
+    if (cutP > 0) {
+      var Dp = [D[0], D[1] - (D[1] - Ep[1]) * (1 - cutP)];
+      wline(c, g, Ep, Dp, COL_CORAL_D, 2.6, [6, 4]);
+      var Es = w2s(g, Ep[0], Ep[1]), Ds = w2s(g, D[0], D[1]);
+      drawRightAngle(c, Es, Ds, { x: Es.x + 10, y: Es.y }, 9, COL_GOLD_D, 2.2, 1);
+      if (cutP < 0.98) labelText(c, Es.x - 12, (Es.y + Ds.y) / 2, '✂', { fs: 15, fg: COL_CORAL_D });
+    }
+    /* 이름표 */
+    var mb = w2s(g, (Ep[0] + (d.b + d.skew)) / 2, Ep[1]);
+    drawChip(c, W, H, mb.x, mb.y + 24, '밑변 ' + d.b + 'cm', chipStyle(ST_LEN, { fs: 11.5 }));
+    var Ds0 = w2s(g, D[0], D[1]);
+    drawChip(c, W, H, Ds0.x - 8, Ds0.y - 11, '높이 ' + d.h + 'cm', chipStyle(ST_GOLD, { align: 'right', fs: 11 }));
+    if (p >= 0.999) {
+      var E2 = [Ep[0] + d.b, Ep[1]];
+      wstroke(c, g, [Ep, E2, C, D], COL_CORAL, 5.5);
+      var ms = w2s(g, Ep[0] + d.b / 2, Ep[1] + d.h + 0.5);
+      drawChip(c, W, H, ms.x, ms.y - 8, '직사각형! ' + d.b + ' × ' + d.h + ' = ' + (d.b * d.h) + 'cm²', chipStyle(ST_OK, { fs: 12 }));
+    }
+  }
+
+  function drawLabTri(c, g, W, H, p) {
+    var d = DATA.lab.tri;
+    var dbl = E.triDouble(d.b, d.h, d.t);
+    var bb = E.bboxOf(dbl.para);
+    var off = [(E.GRID_W - bb.w) / 2 - bb.minx, (E.GRID_H - bb.h) / 2 - bb.miny];
+    function T(pt) { return [pt[0] + off[0], pt[1] + off[1]]; }
+    var A = T(dbl.A), B = T(dbl.B), C = T(dbl.C), M = T(dbl.M);
+    var baseTri = [A, B, C];
+    var copy = baseTri.map(function (pt) { return E.rotateAbout(pt, M, 180 * p); });
+
+    if (p > 0.001 && p < 0.999) wstroke(c, g, baseTri, COL_INK, 2.6, null, 0.5);
+    wfill(c, g, baseTri, 'rgba(77,182,172,.34)');
+    wstroke(c, g, baseTri, COL_INK, 3);
+    if (p > 0) {
+      wfill(c, g, copy, 'rgba(239,108,87,.30)');
+      wstroke(c, g, copy, COL_CORAL_D, 2.8);
+    }
+    /* 높이선 */
+    wline(c, g, C, [C[0], B[1]], COL_GOLD_D, 2.2, [5, 4]);
+    var Cs = w2s(g, C[0], C[1]), Fs = w2s(g, C[0], B[1]);
+    drawRightAngle(c, Fs, Cs, { x: Fs.x + 10, y: Fs.y }, 9, COL_GOLD_D, 2.2, 1);
+    var mb = w2s(g, (A[0] + B[0]) / 2, A[1]);
+    drawChip(c, W, H, mb.x, mb.y + 24, '밑변 ' + d.b + 'cm', chipStyle(ST_LEN, { fs: 11.5 }));
+    drawChip(c, W, H, Cs.x - 8, Cs.y - 11, '높이 ' + d.h + 'cm', chipStyle(ST_GOLD, { align: 'right', fs: 11 }));
+    if (p >= 0.999) {
+      var A2 = T(dbl.A2);
+      wstroke(c, g, [A, B, A2, C], COL_CORAL, 5.5);
+      var ms = w2s(g, (bb.minx + bb.maxx) / 2 + off[0], bb.maxy + 0.6 + off[1]);
+      drawChip(c, W, H, ms.x, ms.y - 8, '평행사변형 6×4=24 → 절반 12cm²', chipStyle(ST_OK, { fs: 11.5 }));
+    }
+  }
+
+  function drawLabTrap(c, g, W, H, p) {
+    var d = DATA.lab.trap;
+    var dd = E.trapDouble(d.a, d.b, d.h);
+    var bb = E.bboxOf(dd.union);
+    var off = [(E.GRID_W - bb.w) / 2 - bb.minx, (E.GRID_H - bb.h) / 2 - bb.miny];
+    function T(pt) { return [pt[0] + off[0], pt[1] + off[1]]; }
+    var B1 = T(dd.B1), B2 = T(dd.B2), T1 = T(dd.T1), T2 = T(dd.T2), M = T(dd.M);
+    var baseTrap = [B1, B2, T2, T1];
+    var copy = baseTrap.map(function (pt) { return E.rotateAbout(pt, M, 180 * p); });
+
+    if (p > 0.001 && p < 0.999) wstroke(c, g, baseTrap, COL_INK, 2.6, null, 0.5);
+    wfill(c, g, baseTrap, 'rgba(77,182,172,.34)');
+    wstroke(c, g, baseTrap, COL_INK, 3);
+    if (p > 0) {
+      wfill(c, g, copy, 'rgba(239,108,87,.30)');
+      wstroke(c, g, copy, COL_CORAL_D, 2.8);
+    }
+    /* 높이선 */
+    var hx = off[0] + d.b / 2;
+    wline(c, g, [hx, off[1] + d.h], [hx, off[1]], COL_GOLD_D, 2.2, [5, 4]);
+    var Hs = w2s(g, hx, off[1] + d.h), Fs = w2s(g, hx, off[1]);
+    drawRightAngle(c, Fs, Hs, { x: Fs.x + 10, y: Fs.y }, 9, COL_GOLD_D, 2.2, 1);
+    var mb = w2s(g, off[0] + d.b / 2, off[1]);
+    drawChip(c, W, H, mb.x, mb.y + 24, '밑변 ' + (d.a + d.b) + 'cm (= ' + d.a + ' + ' + d.b + ')', chipStyle(ST_LEN, { fs: 11.5 }));
+    drawChip(c, W, H, Hs.x - 8, Hs.y - 11, '높이 ' + d.h + 'cm', chipStyle(ST_GOLD, { align: 'right', fs: 11 }));
+    if (p >= 0.999) {
+      var B1p = T(dd.B1p), T1p = T(dd.T1p);
+      wstroke(c, g, [B1, T1p, B1p, T1], COL_CORAL, 5.5);
+      var ms = w2s(g, (bb.minx + bb.maxx) / 2 + off[0], bb.maxy + 0.6 + off[1]);
+      drawChip(c, W, H, ms.x, ms.y - 8, '평행사변형 8×4=32 → 절반 16cm²', chipStyle(ST_OK, { fs: 11.5 }));
+    }
+  }
+
+  function drawLabRhom(c, g, W, H, p) {
+    var d = DATA.lab.rhom;
+    var rd = E.rhomDouble(d.d1, d.d2);
+    var off = [E.GRID_W / 2, E.GRID_H / 2];
+    function T(pt) { return [pt[0] + off[0], pt[1] + off[1]]; }
+    var L = T(rd.L), B = T(rd.B), R = T(rd.R), Tt = T(rd.T);
+    var rect = rd.rect.map(T);
+    var rhombus = [L, B, R, Tt];
+
+    /* 감싸는 직사각형 (점선) */
+    wstroke(c, g, rect, 'rgba(201,154,60,.75)', 2, [6, 4]);
+    /* 마름모 */
+    wfill(c, g, rhombus, 'rgba(77,182,172,.34)');
+    wstroke(c, g, rhombus, COL_INK, 3);
+    /* 대각선 */
+    wline(c, g, L, R, COL_GOLD_D, 2, [5, 4]);
+    wline(c, g, B, Tt, COL_GOLD_D, 2, [5, 4]);
+    /* 네 모서리 삼각형 */
+    rd.corners.forEach(function (cn) {
+      var m = T(cn.m);
+      var tri = cn.tri.map(function (pt) { return E.rotateAbout(T(pt), m, 180 * p); });
+      wfill(c, g, tri, 'rgba(244,185,66,.62)');
+      wstroke(c, g, tri, COL_GOLD, 2.6);
+    });
+    if (p >= 0.999) wstroke(c, g, rhombus, COL_CORAL, 5.5);
+    /* 이름표 */
+    var c1 = w2s(g, off[0] - d.d1 / 4, off[1] + 0.95);
+    drawChip(c, W, H, c1.x, c1.y, '대각선 ' + d.d1 + 'cm', chipStyle(ST_GOLD, { fs: 11 }));
+    var c2 = w2s(g, off[0] + 0.5, off[1] + d.d2 / 4);
+    drawChip(c, W, H, c2.x, c2.y, '대각선 ' + d.d2 + 'cm', chipStyle(ST_GOLD, { align: 'left', fs: 11 }));
+    if (p >= 0.999) {
+      var ms = w2s(g, off[0], off[1] - d.d2 / 2 - 0.55);
+      drawChip(c, W, H, ms.x, ms.y, '직사각형 48의 절반 → 8×6÷2 = 24cm²', chipStyle(ST_OK, { fs: 11.5 }));
+    }
+  }
+
+  /* =====================================================================
+     ③ 소크라테스 도전
+     ===================================================================== */
+  var QZ = {
+    idx: 0, stars: [], solved: [], tried: [], hints: 0, solvedNow: false, feedback: null,
+    played: false, confirming: false, confirmT0: 0, confirmP: 0, attempts: 0, result: false, runStars: 0, popIdx: -1
+  };
+  var HINT_TITLES = { 1: '생각의 실마리', 2: '한 걸음 더', 3: '거의 다 왔어요' };
+  var QKEY = 'g5area.q';
+  var CONFIRM_DUR = 1300;
+
+  function loadStars() {
+    QZ.stars = DATA.quiz.map(function (q) {
+      var v = 0;
+      try { v = parseInt(localStorage.getItem(QKEY + q.id + '.stars') || '0', 10); } catch (e) { v = 0; }
+      return (isNaN(v) || v < 0) ? 0 : v;
+    });
+    QZ.solved = QZ.stars.map(function (s) { return s > 0; });
+  }
+
+  function loadQ(i) {
+    QZ.idx = clamp(i, 0, DATA.quiz.length - 1);
+    var q = DATA.quiz[QZ.idx];
+    QZ.tried = [];
+    QZ.hints = 0;
+    QZ.attempts = 0;
+    QZ.solvedNow = !!QZ.solved[QZ.idx];
+    QZ.played = false;
+    QZ.confirming = false;
+    QZ.confirmP = 0;
+    QZ.result = false;
+    QZ.popIdx = -1;
+    if (QZ.solvedNow) {
+      var opt = q.options.filter(function (o) { return o.key === q.correct; })[0];
+      QZ.feedback = { kind: 'ok', text: opt.why + '<br><b>한 줄 정리 — ' + q.summary + '</b>' };
+    } else {
+      QZ.feedback = null;
+    }
+    renderQuiz();
+  }
+
+  function quizCardHTML() {
+    if (QZ.result) return quizResultHTML();
+    var q = DATA.quiz[QZ.idx];
+    var st = QZ.solvedNow;
+    var h = '';
+    h += '<div class="qhead"><span class="qtag ' + (q.tagCls || '') + '">' + q.tag + '</span><span class="qtitle">' + q.title + '</span></div>';
+    h += '<p class="qstory">' + q.story + '</p>';
+    h += '<div class="qask"><span class="k">구하는 것</span><b>' + q.ask + '</b></div>';
+    h += '<div class="opts text">';
+    q.options.forEach(function (o) {
+      var isOk = st && o.key === q.correct;
+      var tried = !isOk && QZ.tried.indexOf(o.key) >= 0;
+      var cls = 'opt textopt' + (isOk ? ' ok' : '') + (tried ? ' tried' : '');
+      h += '<button type="button" class="' + cls + '" data-opt="' + o.key + '"' + (st ? ' disabled' : '') +
+        ' aria-label="보기 ' + o.key + ' ' + escapeHTML(o.text) + '">';
+      h += '<span class="okey">' + o.key + '</span>' + escapeHTML(o.text) + '</button>';
+    });
+    h += '</div>';
+
+    if (QZ.feedback) {
+      h += '<div class="bubble ' + (QZ.feedback.kind === 'ok' ? 'ok' : 'bad') + '">' +
+        mascotSVG(QZ.feedback.kind === 'ok' ? 'happy' : 'think') +
+        '<div class="bwrap"><span class="bt">' + (QZ.feedback.kind === 'ok' ? '정답이에요! 별 스탬프를 받았어요' : '음— 다시 생각해 볼까요?') + '</span><p>' + QZ.feedback.text + '</p></div></div>';
+    }
+
+    h += '<div class="hintbar">';
+    for (var n = 1; n <= 3; n++) {
+      var open = n <= QZ.hints;
+      var dis = st || n > QZ.hints + 1;
+      h += '<button type="button" class="hbtn" data-act="hint" data-n="' + n + '"' + (dis ? ' disabled' : '') +
+        ' aria-expanded="' + open + '">힌트 ' + n + (open ? ' ✓' : '') + '</button>';
+    }
+    h += '</div>';
+    for (var k = 1; k <= QZ.hints; k++) {
+      h += '<div class="hintbox"><h4><span>힌트 ' + k + '</span>' + HINT_TITLES[k] + '</h4><p>' + q.hints[k - 1] + '</p></div>';
+    }
+
+    h += '<div class="confirmbar">';
+    h += '<button type="button" class="btn gold small" data-act="confirm"' + (QZ.confirming ? ' disabled' : '') + '>' +
+      (QZ.played ? '▶ 다시 확인해 보기' : '▶ 직접 확인해 보기') + '</button>';
+    if (QZ.played) h += '<div class="cnote">' + q.confirmNote + '</div>';
+    h += '</div>';
+
+    var last = QZ.idx === DATA.quiz.length - 1;
+    var allDone = QZ.solved.every(Boolean);
+    h += '<div class="qnav">';
+    if (QZ.idx > 0) h += '<button type="button" class="btn small" data-act="prev">◀ 이전 문제</button>';
+    if (st) h += '<button type="button" class="btn primary" data-act="next">' + (last ? (allDone ? '완주 결과 보기 →' : '다음 문제 →') : '다음 문제 →') + '</button>';
+    h += '</div>';
+    return h;
+  }
+
+  function quizResultHTML() {
+    var total = QZ.stars.reduce(function (a, b) { return a + b; }, 0);
+    var allStars = QZ.stars.map(function (s) { return s > 0 ? '★' : '☆'; }).join(' ');
+    return '<div class="result">' + mascotSVG('happy') + '<div class="big">8문제 완주!</div>' +
+      '<p class="body" style="text-align:center">다각형의 둘레와 넓이 공식을 모두 써먹어 8문제를 해결했어요.</p>' +
+      '<div class="stars-big" aria-label="문제별 별">' + allStars + '</div>' +
+      '<div class="rstats"><div class="rstat"><span>이번에 얻은 별</span><b>' + QZ.runStars + '개</b></div>' +
+      '<div class="rstat"><span>모은 별 (전체)</span><b>' + total + '개</b></div></div>' +
+      '<div class="qnav"><button type="button" class="btn small" data-act="review">◀ 문제 다시 보기</button>' +
+      '<button type="button" class="btn primary" data-act="restart">↺ 처음부터 다시 풀기</button></div>' +
+      '<p class="sr-note">별 스탬프는 이 기기에 저장돼요. 다시 풀면 별을 더 모을 수 있어요.</p>' +
+      '</div>';
+  }
+
+  function renderQuiz() {
+    var q = DATA.quiz[QZ.idx];
+    $('#qProgTxt').textContent = QZ.result ? '완주!' : ('문제 ' + (QZ.idx + 1) + ' / ' + DATA.quiz.length);
+    var sh = '';
+    for (var i = 0; i < DATA.quiz.length; i++) {
+      var s = QZ.stars[i];
+      sh += '<span class="star' + (s > 0 ? ' on' : '') + (i === QZ.idx && !QZ.result ? ' cur' : '') + (QZ.popIdx === i ? ' pop' : '') +
+        '" aria-label="문제 ' + (i + 1) + ' 별 ' + s + '개">' + (s > 0 ? '★' : (i + 1)) + '</span>';
+    }
+    $('#qStars').innerHTML = sh;
+    var note = $('#quizStageNote');
+    if (QZ.result) note.innerHTML = '8문제를 모두 풀었어요!';
+    else if (QZ.confirming) note.innerHTML = '확인해 보는 중…';
+    else if (QZ.played) note.innerHTML = q.confirmNote;
+    else note.innerHTML = '그림을 보며 생각해 보세요';
+    var pill = $('#quizPill');
+    if (!QZ.result && QZ.played && !QZ.confirming) { pill.textContent = q.confirmPill; pill.hidden = false; }
+    else pill.hidden = true;
+    $('#quizCard').innerHTML = quizCardHTML();
+    state.dirty.quiz = true;
+  }
+
+  function quizPick(key) {
+    if (QZ.solvedNow || QZ.confirming || QZ.result) return;
+    var q = DATA.quiz[QZ.idx];
+    var opt = q.options.filter(function (o) { return o.key === key; })[0];
+    if (!opt) return;
+    QZ.attempts++;
+    if (key === q.correct) {
+      QZ.solvedNow = true;
+      QZ.solved[QZ.idx] = true;
+      QZ.stars[QZ.idx] += 1;
+      QZ.runStars += 1;
+      QZ.popIdx = QZ.idx;
+      try { localStorage.setItem(QKEY + q.id + '.stars', String(QZ.stars[QZ.idx])); } catch (e) { /* 저장 불가해도 진행 */ }
+      QZ.feedback = { kind: 'ok', text: opt.why + '<br><b>한 줄 정리 — ' + q.summary + '</b>' };
+      QZ.tried = [];
+    } else {
+      if (QZ.tried.indexOf(key) < 0) QZ.tried.push(key);
+      QZ.feedback = { kind: 'bad', text: opt.mis || '다시 한번 그림을 살펴볼까요?' };
+    }
+    renderQuiz();
+  }
+  function quizHint(n) {
+    if (QZ.solvedNow || QZ.result) return;
+    if (n !== QZ.hints + 1) return;
+    QZ.hints = n;
+    renderQuiz();
+  }
+  function quizConfirm() {
+    if (QZ.confirming) return;
+    QZ.confirming = true;
+    QZ.played = true;
+    QZ.confirmT0 = performance.now();
+    QZ.confirmP = 0;
+    renderQuiz();
+  }
+  function quizNext() {
+    var last = QZ.idx === DATA.quiz.length - 1;
+    var allDone = QZ.solved.every(Boolean);
+    if (last) {
+      if (allDone) { QZ.result = true; renderQuiz(); }
+      return;
+    }
+    loadQ(QZ.idx + 1);
+  }
+  function quizRestart() {
+    QZ.solved = DATA.quiz.map(function () { return false; });
+    QZ.runStars = 0;
+    QZ.result = false;
+    loadQ(0);
+  }
+
+  /* ---------- ③ 문제 그림 ---------- */
+  function qFit(localPts, W, H, padT, padB, padX) {
+    var bb = E.bboxOf(localPts);
+    var bw = Math.max(bb.w, 1e-6), bh = Math.max(bb.h, 1e-6);
+    var s = Math.min((W - 2 * padX) / bw, (H - padT - padB) / bh);
+    var ox = (W - bw * s) / 2 - bb.minx * s;
+    var oy = padT + (H - padT - padB - bh * s) / 2 + bb.maxy * s;
+    return { s: s, T: function (p) { return { x: ox + p[0] * s, y: oy - p[1] * s }; } };
+  }
+  function rayRight(V, dx) { return { x: V.x + dx, y: V.y }; }
+
+  /* Q1: 직사각형 둘레 vs 넓이 */
+  function figRect(c, W, H, view, p) {
+    var w = view.w, h = view.h;
+    var tf = qFit([[0, 0], [w, 0], [w, h], [0, h]], W, H, 64, 64, 64);
+    var A = tf.T([0, 0]), B = tf.T([w, 0]), C = tf.T([w, h]), D = tf.T([0, h]);
+    polyScreen(c, [A, B, C, D], { fill: 'rgba(77,182,172,.16)' });
+    /* 안쪽 1cm 칸 눈금 */
+    c.save();
+    c.strokeStyle = 'rgba(31,138,126,.22)'; c.lineWidth = 1;
+    for (var i = 1; i < w; i++) { var t1 = tf.T([i, 0]), t2 = tf.T([i, h]); c.beginPath(); c.moveTo(t1.x, t1.y); c.lineTo(t2.x, t2.y); c.stroke(); }
+    for (var j = 1; j < h; j++) { var s1 = tf.T([0, j]), s2 = tf.T([w, j]); c.beginPath(); c.moveTo(s1.x, s1.y); c.lineTo(s2.x, s2.y); c.stroke(); }
+    c.restore();
+    polyScreen(c, [A, B, C, D], { stroke: COL_INK, lw: 3.2 });
+    if (p >= 0.999) polyScreen(c, [A, B, C, D], { stroke: COL_CORAL, lw: 6 });
+    drawChip(c, W, H, (A.x + C.x) / 2, (A.y + C.y) / 2, '안쪽 넓이 ' + E.fmt(w * h) + 'cm²', chipStyle(ST_MINT, { fs: 12.5 }));
+    drawChip(c, W, H, (A.x + B.x) / 2, A.y + 25, '가로 ' + w + 'cm', chipStyle(ST_PAPER, { fs: 12 }));
+    drawChip(c, W, H, B.x + 10, (A.y + C.y) / 2, '세로 ' + h + 'cm', chipStyle(ST_PAPER, { align: 'left', fs: 12 }));
+
+    if (view.confirm === 'perim' && p > 0) {
+      var P = [A, B, C, D, A];
+      var lens = [w, h, w, h];
+      var total = 2 * (w + h);
+      var target = p * total, acc = 0;
+      for (var k = 0; k < 4; k++) {
+        var f = clamp((target - acc) / lens[k], 0, 1);
+        if (f > 0) {
+          c.save();
+          c.beginPath(); c.moveTo(P[k].x, P[k].y);
+          c.lineTo(P[k].x + (P[k + 1].x - P[k].x) * f, P[k].y + (P[k + 1].y - P[k].y) * f);
+          c.lineCap = 'round'; c.lineWidth = 6.5; c.strokeStyle = COL_CORAL; c.stroke();
+          c.restore();
+        }
+        acc += lens[k];
+      }
+      var acc2 = 0, dot = P[0];
+      for (k = 0; k < 4; k++) {
+        if (target <= acc2 + lens[k] || k === 3) {
+          var f2 = clamp((target - acc2) / lens[k], 0, 1);
+          dot = { x: P[k].x + (P[k + 1].x - P[k].x) * f2, y: P[k].y + (P[k + 1].y - P[k].y) * f2 };
+          break;
+        }
+        acc2 += lens[k];
+      }
+      drawDot(c, dot.x, dot.y, 7.5, COL_CORAL_D);
+      if (p >= 0.999) {
+        drawChip(c, W, H, W / 2, H - 22, '둘레 = ' + w + ' + ' + h + ' + ' + w + ' + ' + h + ' = ' + total + 'cm', chipStyle(ST_GOLD, { fs: 12.5 }));
+      }
+    }
+  }
+
+  /* Q2·Q3: 평행사변형 */
+  function figParaQ(c, W, H, view, p) {
+    var b = view.base, h = view.height, k = view.skew || 3;
+    var tf = qFit([[0, 0], [b, 0], [b + k, h], [k, h]], W, H, 66, 68, 68);
+    var A = tf.T([0, 0]), B = tf.T([b, 0]), C = tf.T([b + k, h]), D = tf.T([k, h]), Ep = tf.T([k, 0]);
+    var ctr = { x: (A.x + B.x + C.x + D.x) / 4, y: (A.y + B.y + C.y + D.y) / 4 };
+    var slantM = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+    var sdx = slantM.x - ctr.x, sdy = slantM.y - ctr.y, sdl = Math.hypot(sdx, sdy) || 1;
+    var slantPos = { x: slantM.x + sdx / sdl * 32, y: slantM.y + sdy / sdl * 32 };
+
+    polyScreen(c, [A, B, C, D], { fill: 'rgba(77,182,172,.16)' });
+    polyScreen(c, [A, B, C, D], { stroke: COL_INK, lw: 3.2 });
+
+    if (view.confirm === 'area' && p > 0) {
+      var slide = easeInOut(clamp((p - 0.15) / 0.85, 0, 1));
+      var dx = b * slide * tf.s;
+      var tri = [A, Ep, D].map(function (pt) { return { x: pt.x + dx, y: pt.y }; });
+      if (slide > 0.001) polyScreen(c, [A, B, C, D], { stroke: 'rgba(201,154,60,.65)', lw: 1.8, dash: [5, 4] });
+      polyScreen(c, [Ep, B, C, D], { fill: 'rgba(77,182,172,.36)' });
+      polyScreen(c, [Ep, B, C, D], { stroke: COL_INK, lw: 3 });
+      polyScreen(c, tri, { fill: 'rgba(244,185,66,.62)' });
+      polyScreen(c, tri, { stroke: COL_GOLD, lw: 2.8 });
+      lineScreen(c, Ep, D, { color: COL_CORAL_D, lw: 2.6, dash: [6, 4] });
+      drawRightAngle(c, Ep, D, rayRight(Ep, 10), 9, COL_GOLD_D, 2.2, 1);
+      if (p >= 0.999) {
+        var E2 = { x: Ep.x + b * tf.s, y: Ep.y };
+        polyScreen(c, [Ep, E2, C, D], { stroke: COL_CORAL, lw: 5.5 });
+        drawChip(c, W, H, W / 2, H - 22, '밑변 ' + b + ' × 높이 ' + h + ' = ' + (b * h) + 'cm²', chipStyle(ST_OK, { fs: 12.5 }));
+      }
+    }
+
+    /* 높이선 + 이름표 */
+    lineScreen(c, D, Ep, { color: COL_GOLD_D, lw: 2.4, dash: [5, 4] });
+    drawRightAngle(c, Ep, D, rayRight(Ep, 10), 9, COL_GOLD_D, 2.2, 1);
+    drawChip(c, W, H, (A.x + B.x) / 2, A.y + 25, '밑변 ' + b + 'cm', chipStyle(ST_PAPER, { fs: 12 }));
+    var hm = { x: (D.x + Ep.x) / 2, y: (D.y + Ep.y) / 2 };
+    var heightBox = drawChip(c, W, H, hm.x - 10, hm.y, '높이 ' + h + 'cm', chipStyle(view.slantMis ? ST_GOLD : ST_PAPER, { align: 'right', fs: 11.5 }));
+    if (view.slantLabel) {
+      var slantBox = drawChip(c, W, H, slantPos.x, slantPos.y, '옆변 ' + Math.round(Math.hypot(k, h) * 10) / 10 + 'cm', chipStyle(ST_LEN, { fs: 11.5 }));
+      if (view.slantMis) {
+        var tr1 = clamp((p - 0.45) / 0.25, 0, 1);
+        if (tr1 > 0) {
+          c.save(); c.globalAlpha = tr1; c.strokeStyle = '#A8331E'; c.lineWidth = 2.6; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(slantBox.x - 2, slantBox.y + slantBox.h + 1); c.lineTo(slantBox.x + slantBox.w + 2, slantBox.y - 2); c.stroke(); c.restore();
+          drawChip(c, W, H, slantPos.x, slantPos.y - 26, '높이 아님!', chipStyle(ST_BAD, { fs: 11, alpha: tr1 }));
+        }
+        var tr2 = clamp((p - 0.6) / 0.25, 0, 1);
+        if (tr2 > 0) drawChip(c, W, H, hm.x - 10, hm.y, '높이 ' + h + 'cm ✓', chipStyle(ST_OK, { align: 'right', fs: 11.5, alpha: tr2 }));
+      }
+    }
+  }
+
+  /* Q4·Q7: 삼각형 (area / reverse) */
+  function figTriQ(c, W, H, view, p) {
+    var b = view.base, h = view.height, t = Math.floor(b / 2);
+    var dbl = E.triDouble(b, h, t);
+    var tf = qFit(dbl.para, W, H, 66, 68, 68);
+    var A = tf.T(dbl.A), B = tf.T(dbl.B), C = tf.T(dbl.C), M = tf.T(dbl.M), A2 = tf.T(dbl.A2);
+    var F = tf.T([t, 0]);
+    var isRev = view.confirm === 'reverse';
+
+    polyScreen(c, [A, B, C], { fill: 'rgba(77,182,172,.16)' });
+    if (p > 0) {
+      var copy = [A, B, C].map(function (pt) { return rotScreen(pt, M, -180 * p); });
+      polyScreen(c, copy, { fill: 'rgba(239,108,87,.30)' });
+      polyScreen(c, copy, { stroke: COL_CORAL_D, lw: 2.8 });
+    }
+    polyScreen(c, [A, B, C], { stroke: COL_INK, lw: 3.2 });
+    if (p >= 0.999) polyScreen(c, [A, B, A2, C], { stroke: COL_CORAL, lw: 5.5 });
+
+    lineScreen(c, C, F, { color: COL_GOLD_D, lw: 2.4, dash: [5, 4] });
+    drawRightAngle(c, F, C, rayRight(F, 10), 9, COL_GOLD_D, 2.2, 1);
+    drawChip(c, W, H, (A.x + B.x) / 2, A.y + 25, '밑변 ' + b + 'cm', chipStyle(ST_PAPER, { fs: 12 }));
+    var hTxt = (isRev && p < 0.999) ? '높이 ?cm' : ('높이 ' + h + 'cm');
+    drawChip(c, W, H, F.x - 10, (C.y + F.y) / 2, hTxt, chipStyle(isRev && p < 0.999 ? ST_GOLD : ST_PAPER, { align: 'right', fs: 11.5 }));
+
+    if (isRev) {
+      var areaPos = tf.T([0.15, h + 0.75]);
+      drawChip(c, W, H, areaPos.x, areaPos.y, '넓이 ' + view.area + 'cm²', chipStyle(ST_MINT, { align: 'left', fs: 12 }));
+      var tr = clamp((p - 0.6) / 0.3, 0, 1);
+      if (tr > 0) {
+        var ppos = tf.T([(b + t + b) / 2 - 1.6, h / 2]);
+        drawChip(c, W, H, ppos.x, ppos.y, view.area + ' × 2 = ' + (view.area * 2) + 'cm²', chipStyle(ST_GOLD, { fs: 11.5, alpha: tr }));
+      }
+      if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, (view.area * 2) + ' ÷ ' + b + ' = ' + h + 'cm', chipStyle(ST_OK, { fs: 12.5 }));
+    } else {
+      if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, b + ' × ' + h + ' ÷ 2 = ' + E.fmt(b * h / 2) + 'cm²', chipStyle(ST_OK, { fs: 12.5 }));
+    }
+  }
+
+  /* Q5: 사다리꼴 */
+  function figTrapQ(c, W, H, view, p) {
+    var a = view.top, b = view.bottom, h = view.height;
+    var dd = E.trapDouble(a, b, h);
+    var tf = qFit(dd.union, W, H, 66, 68, 68);
+    var B1 = tf.T(dd.B1), B2 = tf.T(dd.B2), T1 = tf.T(dd.T1), T2 = tf.T(dd.T2), M = tf.T(dd.M);
+    var base = [B1, B2, T2, T1];
+    var hx = b / 2;
+    var HT = tf.T([hx, h]), HF = tf.T([hx, 0]);
+
+    polyScreen(c, base, { fill: 'rgba(77,182,172,.16)' });
+    if (p > 0) {
+      var copy = base.map(function (pt) { return rotScreen(pt, M, -180 * p); });
+      polyScreen(c, copy, { fill: 'rgba(239,108,87,.30)' });
+      polyScreen(c, copy, { stroke: COL_CORAL_D, lw: 2.8 });
+    }
+    polyScreen(c, base, { stroke: COL_INK, lw: 3.2 });
+    if (p >= 0.999) {
+      var B1p = tf.T(dd.B1p), T1p = tf.T(dd.T1p);
+      polyScreen(c, [B1, T1p, B1p, T1], { stroke: COL_CORAL, lw: 5.5 });
+    }
+    lineScreen(c, HT, HF, { color: COL_GOLD_D, lw: 2.4, dash: [5, 4] });
+    drawRightAngle(c, HF, HT, rayRight(HF, 10), 9, COL_GOLD_D, 2.2, 1);
+    drawChip(c, W, H, (T1.x + T2.x) / 2, T1.y - 20, '윗변 ' + a + 'cm', chipStyle(ST_PAPER, { fs: 12 }));
+    drawChip(c, W, H, (B1.x + B2.x) / 2, B1.y + 25, '아랫변 ' + b + 'cm', chipStyle(ST_PAPER, { fs: 12 }));
+    drawChip(c, W, H, HF.x - 10, (HT.y + HF.y) / 2, '높이 ' + h + 'cm', chipStyle(ST_GOLD, { align: 'right', fs: 11.5 }));
+    if (p >= 0.999) {
+      drawChip(c, W, H, W / 2, H - 22, '(' + a + '+' + b + ') × ' + h + ' ÷ 2 = ' + E.fmt((a + b) * h / 2) + 'cm²', chipStyle(ST_OK, { fs: 12.5 }));
+    }
+  }
+
+  /* Q6: 마름모 */
+  function figRhomQ(c, W, H, view, p) {
+    var d1 = view.d1, d2 = view.d2;
+    var rd = E.rhomDouble(d1, d2);
+    var tf = qFit(rd.rect, W, H, 66, 70, 70);
+    var L = tf.T(rd.L), B = tf.T(rd.B), R = tf.T(rd.R), T = tf.T(rd.T);
+    var corners = rd.corners.map(function (cn) {
+      return { tri: cn.tri.map(tf.T), m: tf.T(cn.m) };
+    });
+
+    if (p > 0.001) polyScreen(c, rd.rect.map(tf.T), { stroke: 'rgba(201,154,60,.8)', lw: 2, dash: p >= 0.999 ? null : [6, 4] });
+    polyScreen(c, [L, B, R, T], { fill: 'rgba(77,182,172,.18)' });
+    lineScreen(c, L, R, { color: COL_GOLD_D, lw: 2.2, dash: [5, 4] });
+    lineScreen(c, B, T, { color: COL_GOLD_D, lw: 2.2, dash: [5, 4] });
+    if (p > 0) {
+      corners.forEach(function (cn) {
+        var tri = cn.tri.map(function (pt) { return rotScreen(pt, cn.m, -180 * p); });
+        polyScreen(c, tri, { fill: 'rgba(244,185,66,.62)' });
+        polyScreen(c, tri, { stroke: COL_GOLD, lw: 2.6 });
+      });
+    }
+    polyScreen(c, [L, B, R, T], { stroke: p >= 0.999 ? COL_CORAL : COL_INK, lw: p >= 0.999 ? 5.5 : 3.2 });
+
+    var lp1 = tf.T([-d1 / 4 - 0.2, 0.6]);
+    drawChip(c, W, H, lp1.x, lp1.y, '한 대각선 ' + d1 + 'cm', chipStyle(ST_LEN, { fs: 11 }));
+    var lp2 = tf.T([0.5, d2 / 4]);
+    drawChip(c, W, H, lp2.x, lp2.y, '다른 대각선 ' + d2 + 'cm', chipStyle(ST_LEN, { align: 'left', fs: 11 }));
+    if (p >= 0.999) {
+      drawChip(c, W, H, W / 2, H - 22, d1 + ' × ' + d2 + ' ÷ 2 = ' + E.fmt(d1 * d2 / 2) + 'cm²', chipStyle(ST_OK, { fs: 12.5 }));
+    }
+  }
+
+  /* Q8: 단위 함정 (300cm × 2m) */
+  function figRectUnitQ(c, W, H, view, p) {
+    var w = view.wm, h = view.hm;
+    var tf = qFit([[0, 0], [w, 0], [w, h], [0, h]], W, H, 68, 72, 68);
+    var A = tf.T([0, 0]), B = tf.T([w, 0]), C = tf.T([w, h]), D = tf.T([0, h]);
+
+    polyScreen(c, [A, B, C, D], { fill: 'rgba(77,182,172,.16)' });
+    var t1 = clamp(p / 0.3, 0, 1);
+    var t2 = clamp((p - 0.3) / 0.7, 0, 1);
+    if (p > 0 && t2 < 1) {
+      /* 환산 뒤 채워지는 부분 */
+      c.save();
+      c.beginPath(); c.rect(A.x, A.y - (A.y - D.y), (B.x - A.x) * t2, A.y - D.y);
+      c.fillStyle = 'rgba(244,185,66,.5)'; c.fill();
+      c.restore();
+    }
+    if (p >= 0.999) polyScreen(c, [A, B, C, D], { fill: 'rgba(244,185,66,.42)' });
+    polyScreen(c, [A, B, C, D], { stroke: p >= 0.999 ? COL_CORAL : COL_INK, lw: p >= 0.999 ? 5.5 : 3.2 });
+
+    /* 아래쪽: 가로 길이 */
+    if (t1 <= 0.4) {
+      drawChip(c, W, H, (A.x + B.x) / 2, A.y + 26, '가로 300cm', chipStyle(ST_GOLD, { fs: 12.5 }));
+    } else {
+      drawChip(c, W, H, (A.x + B.x) / 2, A.y + 26, '300cm = 3m', chipStyle(ST_GOLD, { fs: 12.5 }));
+    }
+    drawChip(c, W, H, B.x + 10, (A.y + C.y) / 2, '세로 2m', chipStyle(ST_PAPER, { align: 'left', fs: 12 }));
+    if (p < 0.999) {
+      drawChip(c, W, H, (A.x + C.x) / 2, (A.y + C.y) / 2, t1 > 0.4 ? '3m × 2m = ?' : '넓이 ? m²', chipStyle(ST_MINT, { fs: 12.5 }));
+    } else {
+      drawChip(c, W, H, (A.x + C.x) / 2, (A.y + C.y) / 2, '3 × 2 = 6m²', chipStyle(ST_OK, { fs: 13.5 }));
+      drawChip(c, W, H, W / 2, H - 22, '300cm × 200cm = 60,000cm² = 6m²', chipStyle(ST_GOLD, { fs: 11.5 }));
+    }
+  }
+
+  function drawQuizFigure(c, W, H, view, p) {
+    if (view.type === 'rect') figRect(c, W, H, view, p);
+    else if (view.type === 'para') figParaQ(c, W, H, view, p);
+    else if (view.type === 'tri' || view.type === 'triRev') figTriQ(c, W, H, view, p);
+    else if (view.type === 'trap') figTrapQ(c, W, H, view, p);
+    else if (view.type === 'rhom') figRhomQ(c, W, H, view, p);
+    else if (view.type === 'rectUnit') figRectUnitQ(c, W, H, view, p);
+  }
+
+  function drawQuiz() {
+    if (state.tab !== 'quiz') return;
+    var cv = $('#cvQuiz');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var q = DATA.quiz[QZ.idx];
+    var p = QZ.confirming ? easeInOut(QZ.confirmP) : (QZ.played ? 1 : 0);
+    drawQuizFigure(m.ctx, m.W, m.H, q.view, p);
+  }
+
+  /* =====================================================================
+     탭 · 이벤트 · 루프
+     ===================================================================== */
+  function setTab(mode) {
+    state.tab = mode;
+    $$('.mtab').forEach(function (b) {
+      var sel = b.getAttribute('data-mode') === mode;
+      b.setAttribute('aria-selected', sel ? 'true' : 'false');
+      b.tabIndex = sel ? 0 : -1;
+    });
+    $('#panelExplore').hidden = mode !== 'explore';
+    $('#panelLab').hidden = mode !== 'lab';
+    $('#panelQuiz').hidden = mode !== 'quiz';
+    document.body.setAttribute('data-tab', mode);
+    if (mode === 'explore') { renderExCard(); drawExplore(); state.dirty.explore = false; }
+    if (mode === 'lab') { renderLab(); drawLab(); state.dirty.lab = false; }
+    if (mode === 'quiz') { renderQuiz(); drawQuiz(); state.dirty.quiz = false; }
+  }
+
+  function markDirtyAll() { state.dirty.explore = true; state.dirty.lab = true; state.dirty.quiz = true; }
+
+  function loop(now) {
+    if (ANIM) {
+      animP = clamp((now - ANIM.t0) / ANIM.dur, 0, 1);
+      if (ANIM.kind === 'lab') {
+        var st = LAB.labs[ANIM.sub];
+        st.prog = ANIM.from + (1 - ANIM.from) * easeInOut(animP);
+        syncLabProgUI();
+        if (state.tab === 'lab') state.dirty.lab = true;
+        if (animP >= 1) {
+          st.prog = 1; st.played = true;
+          ANIM = null; animP = 1;
+          if (state.tab === 'lab') { renderLab(); state.dirty.lab = false; drawLab(); }
+        }
+      }
+      if (ANIM) updateLabHud();
+    }
+    if (QZ.confirming) {
+      QZ.confirmP = clamp((now - QZ.confirmT0) / CONFIRM_DUR, 0, 1);
+      if (state.tab === 'quiz') state.dirty.quiz = true;
+      if (QZ.confirmP >= 1) {
+        QZ.confirming = false;
+        renderQuiz();
+      }
+    }
+    if (state.tab === 'explore' && state.dirty.explore) { drawExplore(); state.dirty.explore = false; }
+    if (state.tab === 'lab' && state.dirty.lab) { drawLab(); state.dirty.lab = false; }
+    if (state.tab === 'quiz' && state.dirty.quiz) { drawQuiz(); state.dirty.quiz = false; }
+    requestAnimationFrame(loop);
+  }
+
+  function wire() {
+    /* 탭 */
+    $$('.mtab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var tabs = $$('.mtab');
+        var i = tabs.indexOf(b);
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[ni].focus();
+        setTab(tabs[ni].getAttribute('data-mode'));
+      });
+    });
+
+    /* ① 둘레·넓이 탐구 */
+    $('#shapeGrid').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-shape]') : null;
+      if (b) exSetShape(b.getAttribute('data-shape'));
+    });
+    $('#exCard').addEventListener('click', function (e) {
+      var nBtn = e.target.closest ? e.target.closest('#regNs [data-n]') : null;
+      if (nBtn) { exSetRegular(parseInt(nBtn.getAttribute('data-n'), 10), null); renderExCard(); return; }
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (act && act.getAttribute('data-act') === 'ex-reveal') { exReveal(); return; }
+      if (e.target.closest && e.target.closest('#tglPerim')) { exToggle('perim'); return; }
+      if (e.target.closest && e.target.closest('#tglArea')) { exToggle('area'); return; }
+      if (e.target.closest && e.target.closest('#exEstGo')) { exEstimate(EX.est.value); return; }
+    });
+    $('#exCard').addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.classList && t.classList.contains('ex-slider')) {
+        if (t.id === 'regSide') {
+          exSetRegular(null, parseInt(t.value, 10));
+          refreshExLive();
+        } else {
+          var key = t.getAttribute('data-key');
+          exSetParam(key, parseInt(t.value, 10));
+        }
+      } else if (t.id === 'exEst') {
+        EX.est.value = parseInt(t.value, 10);
+        var ov = $('#exEstVal');
+        if (ov) ov.textContent = EX.est.value + 'cm²';
+      }
+    });
+
+    /* ② 공식 발견 실험실 */
+    $$('.subtab').forEach(function (b) {
+      b.addEventListener('click', function () { setSub(parseInt(b.getAttribute('data-sub'), 10)); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var tabs = $$('.subtab');
+        var i = tabs.indexOf(b);
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[ni].focus();
+        setSub(parseInt(tabs[ni].getAttribute('data-sub'), 10));
+      });
+    });
+    $('#labCard').addEventListener('click', function (e) {
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'lab-play') labPlay();
+      else if (a === 'lab-reset') labReset();
+    });
+    $('#labCard').addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && t.id === 'labProg') labSetProg(parseInt(t.value, 10) / 100);
+    });
+
+    /* ③ 소크라테스 도전 */
+    $('#quizCard').addEventListener('click', function (e) {
+      var o = e.target.closest ? e.target.closest('[data-opt]') : null;
+      if (o) { if (!o.disabled) quizPick(o.getAttribute('data-opt')); return; }
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act || act.disabled) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'hint') quizHint(parseInt(act.getAttribute('data-n'), 10));
+      else if (a === 'confirm') quizConfirm();
+      else if (a === 'prev') loadQ(QZ.idx - 1);
+      else if (a === 'next') quizNext();
+      else if (a === 'review') { QZ.result = false; renderQuiz(); }
+      else if (a === 'restart') quizRestart();
+    });
+
+    window.addEventListener('resize', markDirtyAll);
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(function () { markDirtyAll(); });
+      ro.observe($('#cvExplore'));
+      ro.observe($('#cvLab'));
+      ro.observe($('#cvQuiz'));
+    }
+  }
+
+  function init() {
+    initExParams();
+    renderShapeGrid();
+    loadStars();
+    LAB.sub = 0;
+    renderLab();
+    loadQ(0);
+    wire();
+    setTab('explore');
+    requestAnimationFrame(loop);
+  }
+
+  /* 테스트용 훅 (검수 스크립트에서만 사용) */
+  window.__g5 = {
+    E: E, DATA: DATA, EX: EX, LAB: LAB, QZ: QZ, LAB_KEYS: LAB_KEYS,
+    tab: function () { return state.tab; },
+    setTab: setTab, setSub: setSub,
+    busy: function () { return !!ANIM || QZ.confirming; },
+    animKind: function () { return ANIM ? ANIM.kind : null; },
+    exGeom: exGeom,
+    exGeomInfo: function () {
+      var cv = $('#cvExplore');
+      var r = cv.getBoundingClientRect();
+      var g = gridGeom(r.width, r.height);
+      var geo = exGeom();
+      return { left: r.left, top: r.top, W: r.width, H: r.height, s: g.s, ox: g.ox, oy: g.oy,
+        pts: geo.worldPts.map(function (p) { return w2s(g, p[0], p[1]); }) };
+    },
+    exSetShape: exSetShape, exSetParam: exSetParam, exSetRegular: exSetRegular,
+    exToggle: exToggle, exSetToggles: exSetToggles, exReveal: exReveal, exEstimate: exEstimate,
+    labPlay: labPlay, labReset: labReset, labSetProg: labSetProg,
+    quizPick: quizPick, quizHint: quizHint, quizConfirm: quizConfirm, quizNext: quizNext,
+    loadQ: loadQ, quizRestart: quizRestart
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
