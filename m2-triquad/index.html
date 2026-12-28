@@ -1,0 +1,2516 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF3E2">
+<title>21math 삼각형·사각형의 성질 실험실 · 중2</title>
+<meta name="description" content="꼭짓점을 끌어 외심과 내심, 외접원과 내접원을 확인하고, 조건을 더해 평행사변형·직사각형·마름모·정사각형으로 변신하며 삼각형과 사각형의 성질을 스스로 발견하는 중2 수학 2-2 「삼각형·사각형의 성질」 인터랙티브 학습 실험실. 21math 이원수학.">
+<style>
+/* 21math 이원수학 · 중2 「삼각형·사각형의 성질」 실험실 (중2-2)
+   ─ 화면의 재료: 따뜻한 크림빛 책상 위에 놓인 "컴퍼스와 자, 색연필".
+     외심·외접원 = 코랄(#EF6C57), 내심·내접원 = 민트(#1F8A7E/4DB6AC),
+     각·직각 = 골드(#B0802A/C99A3C), 대각선 = 코랄/민트, 글씨는 21math 네이비(#16273F). */
+:root{
+  color-scheme: light;
+  --bg:#FBF3E2; --bg-2:#F7EAD1;
+  --paper:#FFFDF6; --paper-2:#FFFAEC; --sheet:#FFFFFF;
+  --ink:#16273F; --ink-2:#3A4A62; --muted:#5B687C;
+  --gold:#C99A3C; --gold-d:#8E6A1C; --navy:#16273F;
+  --mint:#4DB6AC; --mint-l:#80CBC4; --butter:#F4B942; --butter-l:#FFE082;
+  --coral:#EF6C57; --coral-d:#C2452F;
+  --line:rgba(22,39,63,.13); --line-2:rgba(22,39,63,.26);
+  --ok:#0C7457; --ok-bg:#E3F4ED; --ok-ln:rgba(12,116,87,.42);
+  --bad:#A8331E; --bad-bg:#FDECE6; --bad-ln:rgba(184,61,39,.35);
+  --sh:0 1px 0 rgba(22,39,63,.03), 0 16px 34px -26px rgba(22,39,63,.55);
+  --sh-soft:0 1px 0 rgba(22,39,63,.03), 0 8px 20px -16px rgba(22,39,63,.5);
+  --r:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(rgba(201,154,60,.14) 1px, transparent 1.3px), linear-gradient(180deg,#FCF5E6 0%,#F9EFD9 100%);
+  background-size:20px 20px, 100% 100%;background-attachment:fixed;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid rgba(22,39,63,.45);outline-offset:2px}
+.app{max-width:1080px;margin:0 auto;min-height:100dvh;padding:0 10px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+
+/* ---------- topbar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 2px 6px}
+.bmark{width:36px;height:36px;border-radius:11px;background:var(--navy);color:#F3C873;display:grid;place-items:center;font-family:'Jua','Pretendard',sans-serif;font-weight:900;font-size:17px;letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);flex:none}
+.btxt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.btxt b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.btxt i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-chip{margin-left:auto;font-size:11px;font-weight:800;color:var(--gold-d);background:rgba(201,154,60,.13);border:1px solid rgba(201,154,60,.34);padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media (max-width:379px){.top-chip{display:none}}
+
+/* ---------- mode tabs ---------- */
+.modebar{position:sticky;top:0;z-index:40;display:flex;gap:6px;padding:8px 3px 9px;margin:0 -3px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(251,243,226,0))}
+.mtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 3px;border-radius:15px;border:1px solid var(--line);background:rgba(255,253,246,.86);color:var(--ink-2);font-weight:800;font-size:13px;line-height:1.15;cursor:pointer;min-width:0;box-shadow:var(--sh-soft);transition:background .15s,color .15s,box-shadow .15s,transform .1s}
+.mtab:active{transform:scale(.98)}
+.mtab b{white-space:nowrap;font-weight:800}
+.mtab small{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mtab[aria-selected="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy);box-shadow:0 8px 16px -10px rgba(10,22,34,.85)}
+.mtab[aria-selected="true"] small{color:#C7D3E1}
+@media (max-width:359px){.mtab{font-size:11.5px;padding:6px 2px}.mtab small{display:none}.mtab b{white-space:normal;word-break:keep-all;line-height:1.2}}
+
+/* ---------- layout ---------- */
+.panel{min-width:0}
+.grid{display:flex;flex-direction:column;gap:12px;min-width:0}
+.col-stage,.col-card{min-width:0;display:flex;flex-direction:column;gap:10px}
+@media (min-width:860px){
+  .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start}
+  .col-stage{position:sticky;top:64px}
+}
+
+/* ---------- stage ---------- */
+.stage{
+  position:relative;border-radius:22px;overflow:hidden;
+  width:100%;max-width:470px;margin:0 auto;
+  height:clamp(300px, 86vw, 470px);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.95) 0%, rgba(255,250,238,.5) 42%, rgba(255,250,238,0) 70%),
+    linear-gradient(168deg,#FFFBF1 0%, #FBF1DB 58%, #F5E6C8 100%);
+  border:1px solid rgba(201,154,60,.32);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -14px 26px -22px rgba(150,110,40,.35), 0 16px 30px -24px rgba(22,39,63,.5);
+  user-select:none;-webkit-user-select:none;
+}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+@media (min-width:860px){ .stage{height:470px} }
+
+.stagebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:470px;width:100%;margin:0 auto;padding:0 2px}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;background:rgba(255,253,246,.8);border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 7px}
+.lg i{display:inline-block;flex:none}
+.lg-r{width:16px;height:0;border-top:4px solid #1F8A7E;border-radius:2px;position:relative}
+.lg-d{width:20px;height:0;border-top:4px solid #B0802A;border-radius:2px}
+.lg-c{width:20px;height:5px;border-radius:3px;background:var(--coral)}
+.lg-sliceA{width:12px;height:12px;border-radius:3px;background:#F4A48F;border:1.5px solid #C2452F}
+.lg-sliceB{width:12px;height:12px;border-radius:3px;background:#7DCBC2;border:1.5px solid #1F8A7E}
+.stage-tip{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:4px}
+.stage-tip b{color:var(--ink);font-weight:800}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;box-shadow:var(--sh);min-width:0}
+.ctitle{margin:0 0 6px;font-family:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;font-weight:400;font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--navy);display:flex;align-items:center;gap:8px}
+.ctitle .cn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#F6D58F;font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:800;flex:none}
+.body{font-size:13.8px;line-height:1.68;color:var(--ink-2);margin:0}
+.body b{color:var(--ink)}
+.body + .body{margin-top:7px}
+.hl{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%, rgba(255,224,130,.75) 62%);padding:0 1px}
+
+/* problem slip */
+.problem{background:var(--paper-2);border:1px dashed rgba(201,154,60,.5);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.problem .ptag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--gold-d);letter-spacing:.02em;margin-bottom:3px}
+.problem p{margin:0;font-size:13px;line-height:1.62;color:var(--ink)}
+.problem p b{font-weight:800}
+@media (max-width:360px){.problem p{font-size:12.5px}}
+.qask{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(22,39,63,.055);font-size:12.8px;font-weight:700;color:var(--ink-2)}
+.qask b{color:var(--navy);font-weight:800;font-size:13.2px}
+.qask .k{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:2px 7px;white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--sh-soft);transition:transform .1s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#FBF3E2;box-shadow:0 10px 18px -12px rgba(10,22,34,.9)}
+.btn.primary:disabled{background:#B9C1CD;border-color:#B9C1CD;box-shadow:none;cursor:default}
+.btn.gold{background:#FFE9B8;border-color:rgba(201,154,60,.55);color:var(--gold-d)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn-row.tight{margin-top:8px;gap:6px}
+.btn-row.tight .btn{flex:1;min-width:0;padding:0 8px;font-size:12.5px}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,246,.9);font-weight:800;font-size:12.5px;color:var(--ink-2);cursor:pointer;box-shadow:var(--sh-soft);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy)}
+.chip svg{flex:none;display:block}
+
+/* bubble */
+.bubble{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:10px 11px;border-radius:15px 15px 15px 5px;background:#fff;border:1.5px solid var(--line-2);box-shadow:var(--sh-soft);animation:pop .22s ease}
+.bubble.ok{background:var(--ok-bg);border-color:var(--ok-ln)}
+.bubble.bad{background:#FFF7EC;border-color:rgba(201,154,60,.55)}
+.bubble .mascot{flex:none;width:40px;height:40px}
+.bubble .bwrap{min-width:0;flex:1}
+.bubble p{margin:0;font-size:13.3px;line-height:1.6;color:var(--ink)}
+.bubble p b{font-weight:800}
+.bubble .bt{font-size:11.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:1px}
+.bubble .obs{margin-top:7px;padding:8px 9px;border-radius:11px;background:rgba(12,116,87,.09);border:1px solid rgba(12,116,87,.25);font-size:12.8px;line-height:1.58;color:#0B5A45;animation:pop .2s ease}
+.bubble .obs b{color:#084534}
+.bubble .thinkbtn{margin-top:8px}
+@keyframes pop{from{transform:scale(.96) translateY(4px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- mini-box ---------- */
+.mini-box{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:9px 10px 10px;margin-top:11px;min-width:0}
+.cbox-h{display:flex;align-items:baseline;gap:5px;margin:0 1px 6px}
+.cbox-h b{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.cbox-h span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body.small{font-size:12.7px;line-height:1.55}
+.estrow{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}
+.estrow input[type="range"]{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--navy);cursor:pointer;margin:0}
+.estval{flex:none;min-width:54px;text-align:center;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:var(--navy);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:5px 6px}
+.readout{margin-top:9px;padding:9px 11px;border-radius:12px;background:rgba(22,39,63,.055);font-size:12.8px;line-height:1.6;font-weight:600;color:var(--ink);min-height:44px}
+.readout b{font-weight:800;color:var(--navy)}
+.readout.warn{background:#FFF3D9;border:1px solid rgba(201,154,60,.55);color:#7A5A10}
+.readout.good{background:var(--ok-bg);border:1px solid var(--ok-ln);color:#0B5A45}
+.estmsg{margin-top:9px;padding:9px 11px;border-radius:12px;background:#FFF8E3;border:1px solid rgba(201,154,60,.55);font-size:13px;line-height:1.55;font-weight:700;color:var(--ink);animation:pop .22s ease}
+.estmsg b{color:var(--navy);font-weight:800;font-size:14.5px}
+.estmsg.good{background:var(--ok-bg);border-color:var(--ok-ln);color:#0B5A45}
+.estmsg.good b{color:#084534}
+.estmsg.warn{background:#FFF3D9;border-color:rgba(201,154,60,.55);color:#7A5A10}
+
+/* ---------- progress (quiz) ---------- */
+.qprog{display:flex;align-items:center;gap:8px;padding:2px 2px 0;max-width:470px;width:100%;margin:0 auto}
+.qprog-txt{font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.stars{display:flex;gap:4px;margin-left:auto}
+.star{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:rgba(255,253,246,.9);display:grid;place-items:center;font-size:13px;font-weight:800;color:#677385;position:relative}
+.star.on{background:#FFF3D0;border-color:rgba(201,154,60,.6);color:#C08A15}
+.star.cur{box-shadow:0 0 0 2.5px var(--navy)}
+.star.pop{animation:starpop .5s ease}
+@keyframes starpop{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-10deg)}100%{transform:scale(1)}}
+@media (max-width:359px){ .star{width:24px;height:24px;font-size:11.5px} }
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.qtag{font-size:11.5px;font-weight:800;color:var(--gold-d);background:rgba(201,154,60,.14);border:1px solid rgba(201,154,60,.38);border-radius:999px;padding:3px 9px}
+.qtag.reverse{color:#B0503B;background:rgba(239,108,87,.12);border-color:rgba(239,108,87,.4)}
+.qtitle{font-family:'Jua','Pretendard',sans-serif;font-size:17px;color:var(--navy);line-height:1.2}
+.qstory{margin:0;font-size:13.8px;line-height:1.66;color:var(--ink)}
+.qstory b{font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:7px 6px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;box-shadow:var(--sh-soft);transition:transform .08s,border-color .12s,background .12s}
+.opt:active{transform:scale(.98)}
+.opt .okey{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#F6D58F;font-size:11.5px;font-weight:800;display:grid;place-items:center;line-height:1}
+.opt.tried{border-color:var(--bad-ln);background:var(--bad-bg)}
+.opt.tried .okey{background:var(--bad)}
+.opt.tried::after{content:'다시 생각';position:absolute;right:6px;top:7px;font-size:10px;font-weight:800;color:var(--bad);background:#fff;border:1px solid var(--bad-ln);border-radius:999px;padding:1px 6px}
+.opt.ok{border-color:var(--ok-ln);background:var(--ok-bg);box-shadow:0 0 0 2.5px rgba(12,116,87,.25)}
+.opt.ok .okey{background:var(--ok)}
+.opt.ok::after{content:'정답 ✓';position:absolute;right:6px;top:7px;font-size:10px;font-weight:800;color:var(--ok);background:#fff;border:1px solid var(--ok-ln);border-radius:999px;padding:1px 6px}
+.opt:disabled{cursor:default}
+.opts.text{grid-template-columns:1fr;gap:7px}
+.opt.textopt{flex-direction:row;align-items:center;justify-content:flex-start;min-height:50px;padding:8px 12px 8px 42px;text-align:left;font-size:13.5px;font-weight:800;color:var(--ink)}
+.opt.textopt .okey{left:9px;top:50%;transform:translateY(-50%)}
+.opt.textopt.tried::after,.opt.textopt.ok::after{top:50%;transform:translateY(-50%)}
+@media (max-width:359px){ .opt.textopt{font-size:12.8px;padding-left:38px} }
+
+.hintbar{display:flex;gap:6px;margin-top:10px}
+.hbtn{flex:1;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-weight:800;font-size:12.3px;color:var(--ink-2);cursor:pointer;white-space:nowrap;box-shadow:var(--sh-soft)}
+.hbtn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.hbtn[aria-expanded="true"]{background:#FFF3D6;border-color:rgba(201,154,60,.6);color:var(--gold-d)}
+.hintbox{margin-top:8px;border-radius:14px;border:1px solid rgba(201,154,60,.45);background:#FFFAEA;padding:10px 11px;animation:pop .22s ease}
+.hintbox h4{margin:0 0 4px;font-size:12px;font-weight:800;color:var(--gold-d);display:flex;align-items:center;gap:6px}
+.hintbox h4 span{font-size:10.5px;background:var(--gold-d);color:#fff;border-radius:6px;padding:1px 6px}
+.hintbox p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+
+.confirmbar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.confirmbar .btn{flex:1;min-width:170px}
+.confirmbar .cnote{flex-basis:100%;font-size:11.8px;color:var(--muted);font-weight:600;line-height:1.5}
+
+.result{text-align:center;padding:4px 0 2px}
+.result .mascot{width:76px;height:76px;margin:0 auto 2px;display:block}
+.result .big{font-family:'Jua','Pretendard',sans-serif;font-size:25px;color:var(--navy);line-height:1.25;margin:4px 0 2px}
+.result p{text-align:left}
+.result .stars-big{font-size:24px;letter-spacing:2px;color:#D39A17;line-height:1.3}
+.result .rstats{display:flex;justify-content:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.rstat{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:92px}
+.rstat span{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.rstat b{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.sr-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+.discov{margin-top:10px;border-radius:14px;border:1.5px solid rgba(201,154,60,.6);background:linear-gradient(180deg,#FFF8E3,#FFEFC4);padding:11px 12px;text-align:left;animation:pop .25s ease}
+.discov .dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--gold-d);margin-bottom:3px}
+.discov p{margin:0;font-size:13.4px;line-height:1.62;font-weight:700;color:var(--ink)}
+.discov .eq{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;color:var(--navy);margin-top:4px;line-height:1.4}
+.dsub{margin:6px 0 0;font-size:12.8px;line-height:1.55;font-weight:700;color:var(--ink-2)}
+.dsub b{color:var(--ink)}
+.qnav{display:flex;gap:8px;margin-top:10px}
+.qnav .btn{flex:1}
+
+/* =====================================================================
+   중1 다각형·부채꼴 실험실 전용
+   ===================================================================== */
+.stage-hud{position:absolute;left:9px;top:9px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:none;max-width:calc(100% - 18px)}
+.hud-item{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--ink-2);background:rgba(255,253,246,.93);border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 8px;white-space:nowrap;box-shadow:var(--sh-soft);transition:opacity .15s}
+.hud-item i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.hud-r i{background:#1F8A7E}
+.hud-d i{background:#C99A3C}
+.hud-c i{background:var(--coral)}
+.hud-item b{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:15.5px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+@media (max-width:359px){.hud-item{font-size:10.3px;padding:4px 7px 4px 6px}.hud-item b{font-size:13.5px}.stage-hud{gap:4px}}
+
+.stage-pill{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);background:#FFF3D0;border:1.5px solid rgba(201,154,60,.7);color:#7A5A10;font-weight:800;font-size:12.3px;line-height:1.35;padding:6px 12px;border-radius:14px;text-align:center;box-shadow:0 6px 14px -10px rgba(22,39,63,.5);pointer-events:none;animation:pop .22s ease}
+.stage-pill.good{background:var(--ok-bg);border-color:var(--ok-ln);color:#0B5A45}
+.stage-pill.bad{background:#FFF7EC;border-color:rgba(201,154,60,.7);color:#8A4A12}
+
+/* 슬라이더 라벨 */
+.sld-lab{flex:none;min-width:56px;font-size:12px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+@media (max-width:359px){.sld-lab{min-width:48px;font-size:11.3px}}
+.ex-slider{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--navy);cursor:pointer;margin:0}
+
+/* 분할 수 눈금 라벨 */
+.ticks4{display:flex;justify-content:space-between;margin:0 60px 0 65px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2}
+@media (max-width:359px){.ticks4{margin:0 54px 0 54px}}
+
+/* 원주율 고르기 + 비교표 */
+.pichip{font-size:13px;padding:0 13px}
+.pichip b{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:15px}
+.pi-table{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.pit-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.6);font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.pit-row.sel{border-color:rgba(201,154,60,.7);background:#FFF8E3;box-shadow:0 0 0 1.5px rgba(201,154,60,.28)}
+.pit-pi{flex:none;font-weight:800;color:#fff;background:#8A7A5C;border-radius:7px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.pit-row.sel .pit-pi{background:var(--navy)}
+.pit-calc{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.pit-diff{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pit-row.sel .pit-diff{color:var(--gold-d)}
+@media (max-width:359px){.pit-row{font-size:11.3px;padding:5px 7px}.pit-diff{font-size:10.2px}}
+
+/* 실시간 읽기 줄 */
+.readout .rd-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.readout .rd-line + .rd-line{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(22,39,63,.14)}
+.rd-k{font-size:10.5px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;white-space:nowrap;flex:none}
+.rd-k-r{background:#1F8A7E}
+.rd-k-d{background:#B0802A}
+.rd-k-c{background:var(--coral-d)}
+.rd-k-n{background:var(--navy)}
+.readout .rd-line b{font-size:15px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.rd-note{font-size:11.5px;font-weight:600;color:var(--muted)}
+.rd-eq{font-variant-numeric:tabular-nums}
+
+/* 실험실: 정사각형 어림 비교 토글 (전체 너비) */
+.tgl{flex:1;min-width:0;min-height:54px;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:6px;padding:5px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;color:#677385;font-weight:800;cursor:pointer;box-shadow:var(--sh-soft);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.tgl:active{transform:scale(.98)}
+.tgl i{width:14px;height:14px;border-radius:4px;border:2.5px solid currentColor;display:block}
+.tgl b{font-size:13.5px;white-space:nowrap}
+.tgl small{grid-column:1 / -1;font-size:10.3px;font-weight:700;white-space:nowrap;text-align:center;line-height:1.3}
+.tgl.tgl-area[aria-pressed="true"]{background:#E6F5F1;border-color:rgba(31,138,126,.72);color:#0C5B52}
+.tgl.tgl-area[aria-pressed="true"] i{background:var(--mint);border-color:#1F8A7E}
+.tgl[aria-pressed="false"]{background:rgba(255,253,246,.55);box-shadow:none;border-style:dashed}
+.tgl[aria-pressed="false"] i{background:transparent}
+.tgl-wide{width:100%}
+
+/* 발견 카드 */
+.discov .eq{margin-top:5px}
+.discov .dgrid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.discov .dline{font-size:12.8px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.discov .dline b{color:var(--navy);font-weight:800}
+
+/* 실험실 안내 캡션 */
+.lab-lead{font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:8px}
+.lab-lead b{color:var(--navy)}
+
+
+/* =====================================================================
+   중1 다각형·부채꼴 실험실 전용
+   ===================================================================== */
+.hud-n i { background: var(--navy); }
+.hud-sum i { background: var(--gold); }
+.hud-ex i { background: var(--butter); }
+.hud-x i { background: var(--gold); }
+.lg-in { width: 12px; height: 12px; border-radius: 3px; background: rgba(77,182,172,.55); border: 1.5px solid #1F8A7E; }
+.lg-ex { width: 12px; height: 12px; border-radius: 3px; background: rgba(244,185,66,.75); border: 1.5px solid #B0802A; }
+.lg-tri { width: 12px; height: 12px; border-radius: 3px; background: #F4A48F; border: 1.5px solid #C2452F; }
+.lg-arc { width: 20px; height: 5px; border-radius: 3px; background: var(--coral); }
+.lg-ang { width: 14px; height: 14px; border-radius: 50%; background: transparent; border: 3px solid var(--gold); }
+
+/* 변 개수 눈금 라벨 (3~12) */
+.ticksN { display: flex; justify-content: space-between; margin: 0 62px 0 66px; font-size: 9.8px; font-weight: 700; color: var(--muted); line-height: 1.2; letter-spacing: -.02em }
+@media (max-width:359px) { .ticksN { margin: 0 56px 0 56px; font-size: 8.8px } }
+
+/* 실험 모드 고르기 (2개 토글) */
+.modes2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px }
+.tgl.tgl-mode { min-height: 58px; grid-template-columns: auto; grid-auto-flow: row; justify-items: center; row-gap: 1px; padding: 7px 5px; text-align: center }
+.tgl.tgl-mode i { display: none }
+.tgl.tgl-mode b { font-size: 12.8px; white-space: nowrap; line-height: 1.25 }
+.tgl.tgl-mode small { font-size: 10.2px; white-space: nowrap; line-height: 1.25 }
+.tgl.tgl-mode[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #FBF3E2; box-shadow: 0 8px 16px -10px rgba(10,22,34,.85) }
+.tgl.tgl-mode[aria-pressed="true"] small { color: #C7D3E1 }
+.tgl.tgl-mode[aria-pressed="false"] { border-style: solid }
+@media (max-width:359px) { .tgl.tgl-mode b { font-size: 11.8px } .tgl.tgl-mode small { font-size: 9.4px } }
+
+/* 정비례 비교 토글 (전체 너비) */
+.tgl.tgl-prop[aria-pressed="true"] { background: #FFF3D0; border-color: rgba(201,154,60,.75); color: var(--gold-d) }
+.tgl.tgl-prop[aria-pressed="true"] i { background: var(--butter); border-color: #B0802A }
+
+/* 정비례 비교표 */
+.prop-table { margin-top: 9px; display: flex; flex-direction: column; gap: 4px }
+.prop-row { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.08fr; gap: 4px; align-items: center; padding: 6px 7px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.62); font-size: 11.8px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.35 }
+.prop-row > span { min-width: 0; overflow-wrap: anywhere }
+.prop-row.prop-head { background: rgba(22,39,63,.07); border-color: rgba(22,39,63,.16); color: var(--ink-2); font-size: 10.8px; font-weight: 800; text-align: center; padding: 5px 4px }
+.prop-row:not(.prop-head) { text-align: center }
+.prop-row .pr-ang { font-weight: 800; color: var(--navy) }
+.prop-row em { display: block; font-style: normal; font-size: 10.4px; font-weight: 800; color: var(--ok); white-space: nowrap }
+.prop-row em.no { color: var(--bad) }
+.prop-note { margin: 8px 1px 0; font-size: 12.4px; line-height: 1.58; font-weight: 700; color: var(--ink-2) }
+.prop-note b { color: var(--navy) }
+.prop-note .okt { color: var(--ok) }
+.prop-note .not { color: var(--bad) }
+@media (max-width:359px) { .prop-row { font-size: 10.8px; padding: 5px 4px; gap: 2px } .prop-row.prop-head { font-size: 9.8px } .prop-row em { font-size: 9.4px } }
+
+/* =====================================================================
+   중2 「삼각형·사각형의 성질」 실험실 전용
+   ===================================================================== */
+/* HUD 색 */
+.hud-type i, .hud-kind i { background: var(--navy); }
+.hud-o i { background: var(--coral); }
+.hud-i i { background: #1F8A7E; }
+.hud-diag i { background: linear-gradient(90deg, var(--coral) 50%, #1F8A7E 50%); }
+
+/* 범례 아이콘 */
+.lg-circ { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #EF6C57; background: rgba(239,108,87,.14); }
+.lg-perp { width: 18px; height: 0; border-top: 2.5px dashed #EF6C57; }
+.lg-inc { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #1F8A7E; background: rgba(77,182,172,.20); }
+.lg-bis { width: 18px; height: 0; border-top: 2.5px dashed #1F8A7E; }
+.lg-ac { width: 18px; height: 4px; border-radius: 2px; background: var(--coral); }
+.lg-bd { width: 18px; height: 4px; border-radius: 2px; background: #1F8A7E; }
+.lg-markp { width: 14px; height: 12px; background:
+  linear-gradient(135deg, transparent 45%, var(--navy) 45%, var(--navy) 60%, transparent 60%) center/100% 100% no-repeat; opacity: .8; }
+.lg-marke { width: 14px; height: 12px; background:
+  linear-gradient(90deg, transparent 42%, var(--gold-d) 42%, var(--gold-d) 58%, transparent 58%) center/100% 100% no-repeat; }
+
+/* 삼각형 프리셋 칩 */
+.presets { display: flex; gap: 6px; flex-wrap: nowrap; }
+.presets .chip { flex: 1; justify-content: center; padding: 0 5px; font-size: 12.6px; min-width: 0; }
+@media (max-width: 359px) { .presets .chip { font-size: 11.5px; padding: 0 3px; } }
+
+/* 외심·내심 토글 색 */
+#exCirc[aria-pressed="true"] { background: #FFF1EC; border-color: rgba(239,108,87,.7); color: #A8331E; }
+#exCirc[aria-pressed="true"] small { color: #8A4A3A; }
+#exInc[aria-pressed="true"] { background: #E6F5F1; border-color: rgba(31,138,126,.7); color: #0C5B52; }
+#exInc[aria-pressed="true"] small { color: #2E6A61; }
+
+/* 조건 버튼 (사각형 변신) */
+.conds { display: flex; flex-direction: column; gap: 7px; }
+.cond { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 11px; border-radius: 14px; border: 1.5px solid var(--line-2); background: #fff; color: var(--ink); text-align: left; cursor: pointer; box-shadow: var(--sh-soft); transition: background .15s, border-color .15s, transform .1s, opacity .15s; }
+.cond:active { transform: scale(.99); }
+.cond > i { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2.5px solid #9AA6B8; background: #fff; display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 900; color: #fff; line-height: 1; }
+.cond > span { display: flex; flex-direction: column; min-width: 0; line-height: 1.28; }
+.cond b { font-size: 13.2px; font-weight: 800; word-break: keep-all; }
+.cond small { font-size: 11px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.cond[aria-pressed="true"] { background: #EAF5F2; border-color: rgba(31,138,126,.7); box-shadow: 0 0 0 1.5px rgba(31,138,126,.18); }
+.cond[aria-pressed="true"] > i { background: #1F8A7E; border-color: #1F8A7E; }
+.cond[aria-pressed="true"] > i::after { content: '✓'; }
+.cond[aria-pressed="true"] small { color: #0C5B52; }
+.cond:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.cond.auto { border-style: dashed; }
+@media (max-width: 359px) { .cond b { font-size: 12.4px; } .cond small { font-size: 10.4px; } .cond { padding: 7px 9px; gap: 8px; } }
+
+/* 성질 체크리스트 */
+.chk-group-t { font-size: 11px; font-weight: 800; color: var(--gold-d); margin: 6px 1px 3px; letter-spacing: .01em; }
+.chk-group-t:first-child { margin-top: 0; }
+.chk-list { display: flex; flex-direction: column; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.chk { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 11px; border: 1px solid var(--line); background: rgba(255,255,255,.65); font-size: 12.6px; font-weight: 700; line-height: 1.38; color: var(--muted); }
+.chk .mk { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #EEF1F5; color: #8B97A8; font-size: 12.5px; font-weight: 900; line-height: 1; }
+.chk.yes { border-color: var(--ok-ln); background: var(--ok-bg); color: #0B5A45; }
+.chk.yes .mk { background: var(--ok); color: #fff; }
+.chk.yes b { color: #084534; }
+.chk b { font-weight: 800; }
+@media (max-width: 359px) { .chk { font-size: 11.8px; padding: 5px 7px; } }
+
+/* 포함 관계 벤 다이어그램 */
+.venn { display: block; width: 100%; height: auto; margin-top: 2px; }
+.venn .vbox { fill: rgba(255,253,246,.7); stroke: rgba(22,39,63,.22); stroke-width: 1.4; }
+.venn .vpara { fill: rgba(201,154,60,.08); stroke: rgba(201,154,60,.55); stroke-width: 1.5; }
+.venn .vrect { fill: rgba(239,108,87,.10); stroke: rgba(239,108,87,.55); stroke-width: 1.5; }
+.venn .vrh { fill: rgba(77,182,172,.16); stroke: rgba(31,138,126,.55); stroke-width: 1.5; }
+.venn .vlens { fill: rgba(22,39,63,.18); }
+.venn .vn rect { fill: rgba(255,255,255,.0); }
+.venn .vn text { font-family: 'Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif; font-size: 11.5px; font-weight: 800; text-anchor: middle; fill: var(--ink-2); }
+.venn .vn.on rect { fill: var(--navy); }
+.venn .vn.on text { fill: #FBF3E2; }
+
+/* 발견 카드 강조선 */
+.discov .dgrid { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 6px; }
+.discov .dline { font-size: 12.8px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+.discov .dline b { color: var(--navy); font-weight: 800; }
+.mini-box + .mini-box { margin-top: 9px; }
+.kind-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.8px; font-weight: 700; color: var(--ink-2); }
+.kind-line b { color: var(--navy); font-weight: 800; font-size: 14px; }
+
+/* ① 무대 밑 띠(필) — HUD 칩과 겹치지 않게 아래쪽에 */
+#exPill, #labPill { top: auto; bottom: 10px; }
+.hud-ang-a i { background: var(--gold); }
+.hud-ang-o i { background: var(--coral); }
+.hud-ang-i i { background: #1F8A7E; }
+
+/* 좁은 화면: 탐구 HUD 2줄에 들어가게 다듬기 */
+@media (max-width: 359px) {
+  #exHud { left: 6px; top: 6px; gap: 3px; max-width: calc(100% - 12px); }
+  #exHud .hud-item { font-size: 9.8px; padding: 3px 6px 3px 5px; gap: 4px; }
+  #exHud .hud-item b { font-size: 12.5px; }
+  #exHud .hud-item i { width: 8px; height: 8px; }
+}
+
+</style>
+</head>
+<body data-tab="explore">
+<div class="app">
+  <header class="topbar">
+    <span class="bmark" aria-hidden="true">21</span>
+    <span class="btxt"><b>21math 이원수학</b><i>삼각형·사각형의 성질 실험실 · 중2-2</i></span>
+    <span class="top-chip">외심·내심 · 사각형</span>
+  </header>
+
+  <nav class="modebar" role="tablist" aria-label="활동 고르기">
+    <button class="mtab" type="button" role="tab" id="tabExplore" data-mode="explore" aria-selected="true" aria-controls="panelExplore"><b>① 외심·내심 탐구</b><small>꼭짓점 드래그</small></button>
+    <button class="mtab" type="button" role="tab" id="tabLab" data-mode="lab" aria-selected="false" aria-controls="panelLab" tabindex="-1"><b>② 사각형 변신 실험실</b><small>조건 추가 · 포함 관계</small></button>
+    <button class="mtab" type="button" role="tab" id="tabQuiz" data-mode="quiz" aria-selected="false" aria-controls="panelQuiz" tabindex="-1"><b>③ 소크라테스 도전</b><small>8문제 · 별 스탬프</small></button>
+  </nav>
+
+  <!-- ================= ① 삼각형의 외심·내심 탐구 ================= -->
+  <section class="panel" id="panelExplore" role="tabpanel" aria-labelledby="tabExplore">
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvExplore" aria-label="꼭짓점 A·B·C를 끌어 외심과 내심, 외접원과 내접원이 움직이는 것을 보는 실험 그림"></canvas>
+          <div class="stage-hud" id="exHud">
+            <span class="hud-item hud-type" id="hudType"><i></i><b id="hudTypeVal">예각삼각형</b></span>
+            <span class="hud-item hud-o" id="hudO"><i></i>외심 <b id="hudOVal">내부</b></span>
+            <span class="hud-item hud-i" id="hudI"><i></i>내심 <b id="hudIVal">내부</b></span>
+            <span class="hud-item hud-ang-a" id="hudAngAItem"><i></i>∠A <b id="hudAngA">60.3°</b></span>
+            <span class="hud-item hud-ang-o" id="hudAngOItem"><i></i>∠BOC <b id="hudAngO">120.6°</b></span>
+            <span class="hud-item hud-ang-i" id="hudAngIItem"><i></i>∠BIC <b id="hudAngI">120.2°</b></span>
+          </div>
+          <div class="stage-pill" id="exPill" hidden></div>
+        </div>
+        <div class="stagebar">
+          <span class="lg"><i class="lg-circ"></i>외접원</span>
+          <span class="lg"><i class="lg-perp"></i>수직이등분선</span>
+          <span class="lg"><i class="lg-inc"></i>내접원</span>
+          <span class="lg"><i class="lg-bis"></i>각의 이등분선</span>
+          <span class="stage-tip" id="exTip">꼭짓점을 끌어 보세요</span>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="exCard">
+          <h3 class="ctitle"><span class="cn">1</span>삼각형의 외심과 내심</h3>
+          <p class="body">꼭짓점 <b>A·B·C</b>를 손가락으로 끌어 <span class="hl">예각·직각·둔각삼각형</span>으로 바꿔 보세요. 외심 <b>O</b>와 내심 <b>I</b>가 어디로 움직이는지, 두 원은 왜 그렇게 그려지는지 눈으로 확인해요.</p>
+          <div id="exSoc" aria-live="polite"></div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>삼각형 모양 정하기</b><span>끌거나 칩을 눌러도 바뀌어요</span></div>
+            <div class="chips presets" role="group" aria-label="삼각형 모양 프리셋">
+              <button type="button" class="chip" data-act="ex-preset" data-v="acute" aria-pressed="true">예각삼각형</button>
+              <button type="button" class="chip" data-act="ex-preset" data-v="right" aria-pressed="false">직각삼각형</button>
+              <button type="button" class="chip" data-act="ex-preset" data-v="obtuse" aria-pressed="false">둔각삼각형</button>
+            </div>
+            <div class="modes2" style="margin-top:8px">
+              <button type="button" class="tgl tgl-mode" id="exCirc" data-act="ex-circ" aria-pressed="true"><b>외심 O · 외접원</b><small>수직이등분선의 교점</small></button>
+              <button type="button" class="tgl tgl-mode" id="exInc" data-act="ex-inc" aria-pressed="true"><b>내심 I · 내접원</b><small>각의 이등분선의 교점</small></button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="exPlayCirc" data-act="ex-play-circ">▶ 외접원 그리기</button>
+              <button type="button" class="btn gold" id="exPlayInc" data-act="ex-play-inc">▶ 내접원 그리기</button>
+              <button type="button" class="btn small" id="exReset" data-act="ex-reset">↺ 처음으로</button>
+            </div>
+          </div>
+
+          <div class="readout" id="exRead" aria-live="polite"></div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>생각 열기</b><span>왜 그럴까? 힌트를 하나씩 열어 보세요</span></div>
+            <div class="hintbar" id="exHintBar">
+              <button type="button" class="hbtn" data-act="ex-hint" data-n="1" aria-expanded="false">힌트 1</button>
+              <button type="button" class="hbtn" data-act="ex-hint" data-n="2" aria-expanded="false" disabled>힌트 2</button>
+              <button type="button" class="hbtn" data-act="ex-hint" data-n="3" aria-expanded="false" disabled>힌트 3</button>
+            </div>
+            <div id="exHints"></div>
+          </div>
+          <div id="exDiscov"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ② 사각형 성질·변신 계보 실험실 ================= -->
+  <section class="panel" id="panelLab" role="tabpanel" aria-labelledby="tabLab" hidden>
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvLab" aria-label="조건을 추가할 때마다 사각형이 평행사변형·직사각형·마름모·정사각형으로 변신하는 것을 보는 실험 그림"></canvas>
+          <div class="stage-hud" id="labHud">
+            <span class="hud-item hud-kind" id="hudKind"><i></i><b id="hudKindVal">일반 사각형</b></span>
+            <span class="hud-item hud-diag" id="hudDiag"><i></i>AC <b id="hudAC">6.4</b> · BD <b id="hudBD">4.5</b></span>
+          </div>
+          <div class="stage-pill" id="labPill" hidden></div>
+        </div>
+        <div class="stagebar">
+          <span class="lg"><i class="lg-ac"></i>대각선 AC</span>
+          <span class="lg"><i class="lg-bd"></i>대각선 BD</span>
+          <span class="lg"><i class="lg-markp"></i>평행 표시</span>
+          <span class="lg"><i class="lg-marke"></i>같은 길이 표시</span>
+          <span class="stage-tip" id="labTip">조건을 하나씩 켜 보세요</span>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="labCard">
+          <h3 class="ctitle"><span class="cn">2</span>사각형 변신 계보 실험실</h3>
+          <p class="body">일반 사각형에서 시작해 조건을 <b>하나씩 추가</b>해 보세요. 대각선이 서로를 이등분하면 <span class="hl">평행사변형</span>, 여기에 직각이나 수직 조건이 더해지면 어떤 도형으로 변신할까요?</p>
+          <div id="labBubble" aria-live="polite"></div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>조건 추가하기</b><span>켤수록 도형이 변신해요!</span></div>
+            <div class="conds" id="labConds">
+              <button type="button" class="cond" data-act="lab-cond" data-i="0" aria-pressed="false"><i></i><span><b>① 대각선이 서로를 이등분한다</b><small>평행사변형이 되는 첫 조건</small></span></button>
+              <button type="button" class="cond" data-act="lab-cond" data-i="1" aria-pressed="false" disabled><i></i><span><b>② 대각선의 길이가 같다</b><small>어떤 도형이 될까?</small></span></button>
+              <button type="button" class="cond" data-act="lab-cond" data-i="2" aria-pressed="false" disabled><i></i><span><b>③ 대각선이 서로 수직이다</b><small>어떤 도형이 될까?</small></span></button>
+              <button type="button" class="cond" data-act="lab-cond" data-i="3" aria-pressed="false" disabled><i></i><span><b>④ 한 내각이 직각이다</b><small>어떤 도형이 될까?</small></span></button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn primary" id="labPlay" data-act="lab-play">▶ 계보 따라 변신!</button>
+              <button type="button" class="btn small" id="labReset" data-act="lab-reset">↺ 일반 사각형으로</button>
+            </div>
+          </div>
+
+          <div class="readout" id="labRead" aria-live="polite"></div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>성질 체크리스트</b><span>지금 도형에 맞으면 ✓, 아니면 ✗</span></div>
+            <div class="chk-list-wrap" id="labChecks"></div>
+          </div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>사각형 포함 관계</b><span>지금 도형이 속한 곳이 진해져요</span></div>
+            <svg class="venn" viewBox="0 0 340 168" role="img" aria-label="사각형 안에 평행사변형, 그 안에 겹치는 직사각형과 마름모, 그 교집합이 정사각형인 포함 관계 그림">
+              <rect class="vbox" x="2" y="2" width="336" height="164" rx="16"></rect>
+              <rect class="vpara" x="44" y="28" width="290" height="132" rx="14"></rect>
+              <ellipse class="vrect" cx="130" cy="102" rx="82" ry="48"></ellipse>
+              <ellipse class="vrh" cx="212" cy="102" rx="82" ry="48"></ellipse>
+              <clipPath id="vnClip"><ellipse cx="130" cy="102" rx="82" ry="48"></ellipse></clipPath>
+              <ellipse class="vlens" cx="212" cy="102" rx="82" ry="48" clip-path="url(#vnClip)"></ellipse>
+              <g id="vn-quad" class="vn on"><rect x="10" y="8" width="54" height="22" rx="11"></rect><text x="37" y="23.5">사각형</text></g>
+              <g id="vn-para" class="vn on"><rect x="52" y="34" width="84" height="22" rx="11"></rect><text x="94" y="49.5">평행사변형</text></g>
+              <g id="vn-rect" class="vn"><rect x="62" y="90" width="58" height="24" rx="12"></rect><text x="91" y="106.5">직사각형</text></g>
+              <g id="vn-rh" class="vn"><rect x="228" y="90" width="48" height="24" rx="12"></rect><text x="252" y="106.5">마름모</text></g>
+              <g id="vn-square" class="vn"><rect x="140" y="90" width="62" height="24" rx="12"></rect><text x="171" y="106.5">정사각형</text></g>
+            </svg>
+          </div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>생각 열기</b><span>왜 그럴까? 힌트를 하나씩 열어 보세요</span></div>
+            <div class="hintbar" id="labHintBar">
+              <button type="button" class="hbtn" data-act="lab-hint" data-n="1" aria-expanded="false">힌트 1</button>
+              <button type="button" class="hbtn" data-act="lab-hint" data-n="2" aria-expanded="false" disabled>힌트 2</button>
+              <button type="button" class="hbtn" data-act="lab-hint" data-n="3" aria-expanded="false" disabled>힌트 3</button>
+            </div>
+            <div id="labHints"></div>
+          </div>
+          <div id="labDiscov"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ③ 소크라테스 도전 ================= -->
+  <section class="panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvQuiz" aria-label="문제의 삼각형·사각형 그림 — 직접 확인해 보기로 답을 확인할 수 있어요"></canvas>
+          <div class="stage-pill" id="quizPill" hidden></div>
+        </div>
+        <div class="stagebar">
+          <span class="stage-tip" id="quizStageNote" style="margin-left:0">그림을 보며 생각해 보세요</span>
+        </div>
+        <div class="qprog">
+          <span class="qprog-txt" id="qProgTxt">문제 1 / 8</span>
+          <div class="stars" id="qStars" aria-label="별 스탬프"></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="quizCard"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>window.M2TRIQUAD_DATA = {"title":"21math 삼각형·사각형의 성질 실험실 · 중2","explore":{"unit":10,"viewHalf":64,"bounds":{"x":44,"y":42},"centerMax":{"x":56,"y":52},"minArea":150,"presets":{"acute":[[-14,-34],[-40,16],[26,28]],"right":[[-30,-24],[24,-24],[24,24]],"obtuse":[[0,-24],[-40,6],[40,6]]},"hints":["수직이등분선 위의 점은 선분의 두 끝점에서 같은 거리에 있어요. (삼각형의 합동으로 설명할 수 있어요!)","외심 O는 두 변의 수직이등분선이 만나는 점 → OA=OB, OB=OC. 따라서 OA=OB=OC!","그래서 O를 중심으로 A를 지나는 원은 B, C도 지나요(외접원). 내심 I는 세 각의 이등분선의 교점이라 세 변까지의 거리가 모두 같아요."]},"lab":{"a":4.6,"bDefault":3.0,"thetaDefault":68,"thetaRight":90,"w0":[0.9,0.55],"durations":{"toggle":700,"seqStep":900},"hints":["평행사변형의 두 대각선은 서로를 이등분해요. 두 대각선을 반으로 나눈 조각 4개를 비교해 보세요.","대각선의 길이가 같아지면 어떤 각이 달라질까요? 대각선이 서로 수직이 되면 변의 길이는 어떻게 될까요?","한 내각이 90°가 되면 대각선의 길이도 같아져요(직사각형). 대각선이 수직이 되면 네 변의 길이가 같아져요(마름모)."]},"quiz":[{"id":1,"tag":"이등변삼각형","tagCls":"","title":"꼭지각의 크기는?","story":"이등변삼각형 ABC에서 <b>AB=AC</b>이고 ∠B=68°예요. 꼭지각 <b>∠A</b>의 크기는 몇 도일까요?","ask":"∠A의 크기","options":[{"key":"A","text":"44°","why":"AB=AC이므로 꼭짓점 A를 사이에 둔 두 변이 같고, 그렇다면 밑각인 <b>∠B와 ∠C가 같아요</b>. ∠C=68°이니 ∠A = 180° − 68° − 68° = 44°예요."},{"key":"B","text":"68°","mis":"이등변삼각형이라고 해서 <b>세 각이 모두 같은 것은 아니에요</b>. AB=AC이면 꼭짓점 A를 사이에 둔 두 변이 같으니 같아지는 것은 <b>∠B와 ∠C</b>(두 밑각)! ∠A는 꼭지각이라 크기가 달라요."},{"key":"C","text":"112°","mis":"180°−68°=112°는 밑각 <b>하나만</b> 빼고 계산한 값이에요. 밑각은 ∠B, ∠C 두 개가 있고 둘이 같으니 68°를 두 번 빼야 해요."},{"key":"D","text":"136°","mis":"68°×2=136°는 <b>두 밑각의 합</b>이에요. 꼭지각 ∠A는 180°에서 그 합을 빼야 하니 180°−136°예요."}],"correct":"A","hints":["AB=AC — 꼭짓점 A에 모인 두 변이 같아요. 그러면 어느 두 각의 크기가 같을까요?","두 밑각 ∠B와 ∠C가 같아요. ∠B=68°이니 ∠C도 68°!","삼각형 세 각의 합은 180°. ∠A = 180° − 68° − 68° = ?"],"confirmNote":"∠C=∠B=68° (이등변삼각형) → ∠A = 180° − 2×68° = 44°","confirmPill":"180° − 68° − 68° = 44°","summary":"이등변삼각형: 두 밑각의 크기가 같다 · 꼭지각의 이등분선은 밑변을 수직이등분한다","view":{"type":"isoAngle","apex":44,"base":68}},{"id":2,"tag":"직각삼각형 합동","tagCls":"","title":"빗변과 예각이 같을 때","story":"두 직각삼각형 ABC와 DEF에서 ∠C=∠F=90°, 빗변 AB=DE, ∠B=∠E예요. 두 삼각형이 합동임을 보이는 조건으로 알맞은 것은?","ask":"합동 조건","options":[{"key":"A","text":"RHA 합동 (직각·빗변·한 예각)","why":"직각끼리 같고(R), 빗변끼리 같고(H), 한 예각끼리 같으니(A) <b>RHA 합동</b>이에요. ∠A = 90°−∠B = 90°−∠E = ∠D까지 함께 같아져요."},{"key":"B","text":"RHS 합동 (직각·빗변·다른 한 변)","mis":"RHS는 빗변과 <b>다른 한 변(S)</b>이 같을 때예요. 여기서 같다고 준 것은 변이 아니라 <b>예각 ∠B=∠E</b>예요."},{"key":"C","text":"SAS 합동 (두 변과 그 끼인각)","mis":"같다고 준 것은 빗변 하나와 각 하나뿐이에요. 두 변이 같다는 조건이 없으니 SAS라고 할 수 없어요."},{"key":"D","text":"SSS 합동 (세 변)","mis":"세 변이 같다는 조건은 어디에도 없어요. 빗변 하나와 예각 하나만 주어졌어요."}],"correct":"A","hints":["주어진 세 가지를 하나씩 따져 보세요: 직각, 빗변, 그리고 예각.","R은 직각(Right angle), H는 빗변(Hypotenuse)이에요. 나머지 A와 S 중 여기서 더 주어진 것은 무엇일까요?","직각 + 빗변 + 한 예각 → RHA 합동! RHS는 빗변과 '다른 한 변'이 같을 때예요."],"confirmNote":"∠C=∠F=90°(R) · 빗변 AB=DE(H) · 예각 ∠B=∠E(A) → RHA 합동","confirmPill":"RHA 합동 (직각·빗변·예각)","summary":"직각삼각형 합동 조건: RHA(빗변+한 예각) · RHS(빗변+다른 한 변)","view":{"type":"rha"}},{"id":3,"tag":"직각삼각형 합동","tagCls":"","title":"빗변과 한 변이 같을 때","story":"두 직각삼각형 ABC와 DEF에서 ∠C=∠F=90°, 빗변 AB=DE, AC=DF예요. 두 삼각형이 합동임을 보이는 조건으로 알맞은 것은?","ask":"합동 조건","options":[{"key":"A","text":"RHS 합동 (직각·빗변·다른 한 변)","why":"직각끼리 같고(R), 빗변끼리 같고(H), 빗변이 아닌 한 변끼리 같으니(S: AC=DF) <b>RHS 합동</b>이에요."},{"key":"B","text":"RHA 합동 (직각·빗변·한 예각)","mis":"RHA는 빗변과 <b>예각</b>이 같을 때예요. 여기서는 각이 아니라 변 AC=DF가 같다고 했으니 RHS!"},{"key":"C","text":"SAS 합동 (두 변과 그 끼인각)","mis":"주어진 두 변은 빗변 AB와 변 AC예요. 그 끼인각은 ∠A인데 ∠A가 같다는 조건이 없으니 SAS라고 할 수 없어요."},{"key":"D","text":"ASA 합동 (한 변과 그 양 끝각)","mis":"각은 직각 ∠C와 ∠F 하나씩만 같아요. 나머지 각이 같다는 조건이 없으니 ASA가 아니에요. 빗변과 다른 한 변 → RHS!"}],"correct":"A","hints":["직각(R)과 빗변(H)은 이미 같아요. 더 주어진 것은 각일까요, 변일까요?","AC=DF — 빗변이 아닌 한 변(S)이 같네요.","R + H + S → RHS 합동! 빗변과 다른 한 변이 같을 때예요."],"confirmNote":"∠C=∠F=90°(R) · 빗변 AB=DE(H) · 변 AC=DF(S) → RHS 합동","confirmPill":"RHS 합동 (직각·빗변·한 변)","summary":"직각삼각형 합동 조건: RHA(빗변+한 예각) · RHS(빗변+다른 한 변)","view":{"type":"rhs"}},{"id":4,"tag":"외심·내심의 위치","tagCls":"reverse","title":"옳은 설명은?","story":"외심 O와 내심 I의 위치에 대한 설명이에요. <b>항상 옳은 것</b>은 무엇일까요?","ask":"항상 옳은 설명","options":[{"key":"A","text":"직각삼각형의 외심은 빗변의 중점이다","why":"직각삼각형의 외심은 <b>빗변의 중점</b>에 와요. 빗변을 지름으로 하는 원이 세 꼭짓점을 모두 지나고, 그 원의 중심이 바로 빗변의 중점이 돼요."},{"key":"B","text":"둔각삼각형의 외심은 삼각형 내부에 있다","mis":"둔각삼각형의 외심은 삼각형 <b>외부</b>에 있어요. 외심이 내부에 있는 것은 <b>예각</b>삼각형일 때예요."},{"key":"C","text":"예각삼각형의 외심은 삼각형 외부에 있다","mis":"반대예요! 예각삼각형의 외심은 삼각형 <b>내부</b>에 있어요."},{"key":"D","text":"내심은 둔각삼각형일 때 삼각형 외부에 있다","mis":"내심은 세 각의 이등분선의 교점이라 어떤 삼각형에서도 <b>항상 내부</b>에 있어요."}],"correct":"A","hints":["외심은 세 변의 수직이등분선의 교점, 내심은 세 각의 이등분선의 교점이에요. 외접원·내접원이 삼각형과 어떻게 만나는지 생각해 보세요.","빗변을 지름으로 하는 원을 그리면 직각삼각형의 세 꼭짓점이 모두 그 위에 있어요. 그 원의 중심은 어디일까요?","예각삼각형 → 외심 내부 · 직각삼각형 → 빗변의 중점 · 둔각삼각형 → 외심 외부! 내심은 항상 내부."],"confirmNote":"예각 → 외심 내부 · 직각 → 빗변의 중점 · 둔각 → 외심 외부 · 내심은 항상 내부","confirmPill":"직각삼각형의 외심 = 빗변의 중점 ✓","summary":"외심: 예각 내부 · 직각 빗변 중점 · 둔각 외부 / 내심: 항상 내부","view":{"type":"circPos"}},{"id":5,"tag":"외심의 각","tagCls":"","title":"∠BOC의 크기","story":"삼각형 ABC의 외심이 O일 때, ∠A=50°예요. ∠BOC의 크기는 몇 도일까요?","ask":"∠BOC의 크기","options":[{"key":"A","text":"100°","why":"외심 O는 외접원의 중심이에요. ∠A는 호 BC에 대한 원주각, ∠BOC는 같은 호에 대한 중심각이라 중심각은 원주각의 2배! ∠BOC = 2∠A = 2×50° = 100°예요."},{"key":"B","text":"50°","mis":"∠BOC가 ∠A와 같다고 생각했어요. O는 외접원의 중심! ∠A는 원주각, ∠BOC는 중심각이라 중심각이 2배예요."},{"key":"C","text":"115°","mis":"115° = 90° + ½×50°는 <b>내심 I</b>에 대한 ∠BIC의 크기예요! 외심일 때는 ∠BOC = 2∠A = 100°예요."},{"key":"D","text":"130°","mis":"130° = 180° − 50°예요. ∠BOC는 ∠A와 보각(180°−∠A) 관계가 아니에요. 외접원의 중심각 ∠BOC = 2∠A = 100°!"}],"correct":"A","hints":["외심 O는 외접원의 중심이에요. ∠BOC와 ∠A는 각각 같은 호 BC에 대한 중심각과 원주각이에요.","중심각은 같은 호의 원주각의 2배! ∠BOC = 2 × ∠A","2 × 50° = ?"],"confirmNote":"외심: ∠BOC = 2∠A = 2×50° = 100°","confirmPill":"∠BOC = 2∠A = 100°","summary":"외심: ∠BOC = 2∠A / 내심: ∠BIC = 90° + ½∠A","view":{"type":"circAngle","A":50}},{"id":6,"tag":"내심의 각","tagCls":"reverse","title":"∠BIC의 크기","story":"삼각형 ABC의 내심이 I일 때, ∠A=64°예요. ∠BIC의 크기는 몇 도일까요?","ask":"∠BIC의 크기","options":[{"key":"A","text":"122°","why":"△IBC에서 ∠IBC=½∠B, ∠ICB=½∠C예요. ∠B+∠C = 180°−64° = 116° → ∠BIC = 180° − ½×116° = 122° = 90° + ½∠A예요."},{"key":"B","text":"128°","mis":"128° = 2×64°는 <b>외심 O</b>에 대한 ∠BOC의 크기예요! 내심은 ∠BIC = 90° + ½∠A = 122°예요."},{"key":"C","text":"116°","mis":"116° = 180° − 64°예요. ∠BIC는 180° − (½∠B + ½∠C)라서 ∠B+∠C를 <b>반으로 나눈</b> 58°를 빼야 해요: 180° − 58° = 122°."},{"key":"D","text":"58°","mis":"58° = ½(180°−64°)예요. 이건 ∠BIC가 아니라 ∠IBC + ∠ICB의 합이에요! 180° − 58° = 122°."}],"correct":"A","hints":["△IBC를 보세요. BI는 ∠B의 이등분선, CI는 ∠C의 이등분선이라 ∠IBC = ½∠B, ∠ICB = ½∠C예요.","∠B + ∠C = 180° − ∠A = 116°. 그 절반씩의 합은 58°.","∠BIC = 180° − 58° = ? (= 90° + ½∠A)"],"confirmNote":"내심: ∠BIC = 90° + ½∠A = 90° + 32° = 122°","confirmPill":"∠BIC = 90° + ½∠A = 122°","summary":"내심: ∠BIC = 90° + ½∠A","view":{"type":"inAngle","A":64}},{"id":7,"tag":"평행사변형의 조건","tagCls":"","title":"평행사변형이 되려면?","story":"사각형 ABCD가 <b>평행사변형</b>이라고 할 수 있는 조건이 <b>아닌 것</b>은 무엇일까요?","ask":"옳지 않은 조건","options":[{"key":"A","text":"두 대각선의 길이가 같다","why":"두 대각선의 길이가 같아도 평행사변형이 아닐 수 있어요(등변사다리꼴). 평행사변형에 '두 대각선의 길이가 같다'를 더하면 <b>직사각형</b>이 돼요."},{"key":"B","text":"두 쌍의 대변이 각각 평행하다","mis":"이것은 평행사변형의 뜻 그 자체예요. 옳은 조건이에요."},{"key":"C","text":"두 쌍의 대변의 길이가 각각 같다","mis":"두 쌍의 대변이 각각 같으면 평행사변형이에요. 옳은 조건이에요."},{"key":"D","text":"두 대각선이 서로를 이등분한다","mis":"두 대각선이 서로를 이등분하면 평행사변형이에요. 옳은 조건이에요."}],"correct":"A","hints":["평행사변형이 되는 조건을 떠올려 보세요: 대변(평행·길이), 대각, 대각선.","평행사변형 조건 다섯 가지: ① 두 쌍의 대변이 평행 ② 두 쌍의 대변의 길이가 같다 ③ 한 쌍의 대변이 평행하고 그 길이가 같다 ④ 두 쌍의 대각의 크기가 같다 ⑤ 두 대각선이 서로를 이등분한다","대각선의 '길이'가 같다는 것은 평행사변형 조건이 아니에요. 대각선은 '서로를 이등분'해야 평행사변형!"],"confirmNote":"대각선 길이가 같아도 평행사변형은 아니에요(등변사다리꼴) — 그건 직사각형 조건!","confirmPill":"두 대각선의 길이가 같다 ✗ (→ 직사각형 조건)","summary":"평행사변형 조건: ①대변 평행(2쌍) ②대변 같음(2쌍) ③한 쌍 평행+같음 ④대각 같음(2쌍) ⑤대각선 서로 이등분","view":{"type":"paraCond"}},{"id":8,"tag":"정사각형의 조건","tagCls":"reverse","title":"직사각형 → 정사각형","story":"직사각형 ABCD에 조건을 <b>하나 더</b>했더니 정사각형이 되었어요. 더한 조건으로 알맞은 것은?","ask":"더한 조건","options":[{"key":"A","text":"이웃한 두 변의 길이가 같다","why":"직사각형은 네 각이 모두 직각이에요. 여기에 이웃한 두 변의 길이가 같으면 네 변의 길이가 모두 같아져 정사각형이 돼요."},{"key":"B","text":"두 대각선의 길이가 같다","mis":"직사각형은 <b>이미</b> 두 대각선의 길이가 같아요. 새로 더해지는 조건이 아니에요."},{"key":"C","text":"한 내각이 직각이다","mis":"직사각형은 <b>이미</b> 네 내각이 모두 직각이에요."},{"key":"D","text":"두 대각선이 서로를 이등분한다","mis":"직사각형(평행사변형)은 <b>이미</b> 두 대각선이 서로를 이등분해요."}],"correct":"A","hints":["직사각형이 이미 가지고 있는 성질은 새로 더할 조건이 될 수 없어요. 무엇을 이미 가지고 있을까요?","직사각형: 네 각이 직각 · 두 대각선의 길이가 같음 · 두 대각선이 서로를 이등분. 빠진 것은 변의 길이에 대한 것이에요.","네 변의 길이가 모두 같아지려면 '이웃한 두 변의 길이가 같다'를 더해요."],"confirmNote":"직사각형 + 이웃한 두 변 같음 → 정사각형 (마름모 + 한 내각 직각 / 대각선 길이 같음 → 정사각형)","confirmPill":"직사각형 + 이웃한 두 변 같음 = 정사각형","summary":"정사각형 = 직사각형의 성질 + 마름모의 성질 (네 각 직각 + 네 변 같음)","view":{"type":"sqCond"}}]};</script>
+<script>
+/* =====================================================================
+   M2TRIQUAD — 중2 「삼각형·사각형의 성질」 수학 엔진 (DOM 없음)
+   - 삼각형: 세 각(angleAt) · 외심 circumcenter(세 변의 수직이등분선 교점) ·
+     내심 incenter(세 각의 이등분선 교점) · 외접원 반지름 R = abc/(4K) ·
+     내접원 반지름 r = K/s · 점의 위치('in'|'edge'|'out') · 삼각형 종류(예각·직각·둔각)
+   - 외심 각: ∠BOC = 2∠A (A≤90°) / 360°−2∠A (A 둔각) · ∠AOB = 2∠C · ∠AOC = 2∠B
+   - 내심 각: ∠BIC = 90° + ½∠A (항상)
+   - 사각형: 평행사변형 계열의 꼭짓점(quadVerts) · 성질 9종(quadProps) · 분류(kind)
+     A=(0,0), B=(a,0), D=(b cosθ, −b sinθ), C = A+u+v+(1−p1)·w0
+     p1=1 → 평행사변형, θ=90° → 직사각형, b=a → 마름모, 둘 다 → 정사각형
+   모든 각도는 도(deg). 화면 좌표(y 아래)에서도 각도·평행·수직 판정이 그대로 성립한다.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var PI = Math.PI, DEG = PI / 180;
+  var RIGHT_TOL = 0.05;          /* 직각 판정 허용오차(도) — 끌 때 1.5° 안이면 직각으로 스냅한다 */
+  var EPS = 1e-7;                /* 길이·평행·수직 정밀 허용오차(상대) */
+
+  function sub(a, b) { return { x: a.x - b.x, y: a.y - b.y }; }
+  function add(a, b) { return { x: a.x + b.x, y: a.y + b.y }; }
+  function mul(a, k) { return { x: a.x * k, y: a.y * k }; }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+  function dot(a, b) { return a.x * b.x + a.y * b.y; }
+  function cross(a, b) { return a.x * b.y - a.y * b.x; }
+
+  function roundN(v, n) {
+    var p = Math.pow(10, n);
+    return Math.round(v * p + 1e-9) / p;
+  }
+  function fmt(v, n) {
+    if (n == null) n = 2;
+    var r = roundN(v, n);
+    if (Math.abs(r - Math.round(r)) < 1e-9) return String(Math.round(r));
+    return r.toFixed(n).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function isInt(v) { return Math.abs(v - Math.round(v)) < 1e-9; }
+  function degStr(v) { return isInt(v) ? (Math.round(v) + '°') : (fmt(v, 1) + '°'); }
+
+  /* ---------- 1. 삼각형 ---------- */
+  /* ∠QPR (0~180°) */
+  function angleAt(P, Q, R) {
+    var v1 = sub(Q, P), v2 = sub(R, P);
+    return Math.atan2(Math.abs(cross(v1, v2)), dot(v1, v2)) / DEG;
+  }
+  function triAngles(A, B, C) {
+    return [angleAt(A, B, C), angleAt(B, C, A), angleAt(C, A, B)];
+  }
+  function sideLengths(A, B, C) {
+    return { a: dist(B, C), b: dist(C, A), c: dist(A, B) };
+  }
+  function areaTri(A, B, C) {
+    return Math.abs(cross(sub(B, A), sub(C, A))) / 2;
+  }
+  /* 세 변의 수직이등분선의 교점 = 외접원의 중심 */
+  function circumcenter(A, B, C) {
+    var d = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+    var aa = A.x * A.x + A.y * A.y, bb = B.x * B.x + B.y * B.y, cc = C.x * C.x + C.y * C.y;
+    return {
+      x: (aa * (B.y - C.y) + bb * (C.y - A.y) + cc * (A.y - B.y)) / d,
+      y: (aa * (C.x - B.x) + bb * (A.x - C.x) + cc * (B.x - A.x)) / d
+    };
+  }
+  /* 세 각의 이등분선의 교점 = 내접원의 중심 (a·A + b·B + c·C)/(a+b+c) */
+  function incenter(A, B, C) {
+    var s = sideLengths(A, B, C), p = s.a + s.b + s.c;
+    return {
+      x: (s.a * A.x + s.b * B.x + s.c * C.x) / p,
+      y: (s.a * A.y + s.b * B.y + s.c * C.y) / p
+    };
+  }
+  function circumradius(A, B, C) {
+    var s = sideLengths(A, B, C);
+    return s.a * s.b * s.c / (4 * areaTri(A, B, C));
+  }
+  function inradius(A, B, C) {
+    var s = sideLengths(A, B, C);
+    return areaTri(A, B, C) / ((s.a + s.b + s.c) / 2);
+  }
+  /* 점 P가 삼각형 ABC의 내부·변 위·외부 어디인지 */
+  function pointWhere(P, A, B, C) {
+    var c1 = cross(sub(B, A), sub(P, A));
+    var c2 = cross(sub(C, B), sub(P, B));
+    var c3 = cross(sub(A, C), sub(P, C));
+    var eps = 1e-7 * Math.max(1, dist(A, B) * dist(A, B));
+    if (Math.abs(c1) <= eps || Math.abs(c2) <= eps || Math.abs(c3) <= eps) return 'edge';
+    return (c1 > 0 && c2 > 0 && c3 > 0) || (c1 < 0 && c2 < 0 && c3 < 0) ? 'in' : 'out';
+  }
+  function triType(angles) {
+    var mx = Math.max(angles[0], angles[1], angles[2]);
+    if (Math.abs(mx - 90) <= RIGHT_TOL) return 'right';
+    return mx < 90 ? 'acute' : 'obtuse';
+  }
+  /* 직각인 꼭짓점 index(0=A,1=B,2=C), 없으면 -1 */
+  function rightVertex(angles) {
+    for (var i = 0; i < 3; i++) if (Math.abs(angles[i] - 90) <= RIGHT_TOL) return i;
+    return -1;
+  }
+  /* 외심 O에서 ∠BOC (OB·OC 사이 작은 각, 0~180°) */
+  function centralBOC(A, B, C) {
+    var O = circumcenter(A, B, C);
+    return angleAt(O, B, C);
+  }
+  /* ∠A만 알 때의 ∠BOC: A≤90° → 2A, A 둔각 → 360° − 2A */
+  function bocFromA(Adeg) { return Adeg <= 90 + 1e-9 ? 2 * Adeg : 360 - 2 * Adeg; }
+  /* ∠A만 알 때의 ∠BIC: 항상 90° + ½A */
+  function bicFromA(Adeg) { return 90 + Adeg / 2; }
+  /* 점 P에서 직선 AB에 내린 수선의 발 */
+  function footOnLine(P, A, B) {
+    var ab = sub(B, A), t = dot(sub(P, A), ab) / dot(ab, ab);
+    return add(A, mul(ab, t));
+  }
+  /* 꼭짓점 A·B·C를 끌 수 있는지: 무대 안 + 너무 납작하지 않음 + 외심이 무대 안 */
+  function triOk(A, B, C, cfg) {
+    var bd = cfg.bounds, cm = cfg.centerMax;
+    var pts = [A, B, C], i;
+    for (i = 0; i < 3; i++) {
+      if (Math.abs(pts[i].x) > bd.x || Math.abs(pts[i].y) > bd.y) return false;
+    }
+    if (areaTri(A, B, C) < cfg.minArea) return false;
+    var O = circumcenter(A, B, C);
+    if (Math.abs(O.x) > cm.x || Math.abs(O.y) > cm.y) return false;
+    return true;
+  }
+
+  /* ---------- 2. 사각형 ---------- */
+  /* 평행사변형 계열: q = {a, b, theta, p1, w0:[wx,wy]} */
+  function quadVerts(q) {
+    var th = q.theta * DEG, k = 1 - (q.p1 == null ? 1 : q.p1);
+    var A = { x: 0, y: 0 };
+    var B = { x: q.a, y: 0 };
+    var D = { x: q.b * Math.cos(th), y: -q.b * Math.sin(th) };
+    var C = { x: q.a + D.x + k * q.w0[0], y: D.y + k * q.w0[1] };
+    return [A, B, C, D];
+  }
+  /* 두 대각선 AC·BD의 교점 */
+  function diagInter(A, C, B, D) {
+    var r = sub(C, A), s = sub(D, B);
+    var den = cross(r, s);
+    if (Math.abs(den) < 1e-12) return null;
+    var t = cross(sub(B, A), s) / den;
+    return add(A, mul(r, t));
+  }
+  /* 사각형 ABCD의 성질 전부 (정밀 허용오차 — 정확히 그 성질을 가질 때만 true) */
+  function quadProps(P) {
+    var A = P[0], B = P[1], C = P[2], D = P[3];
+    var AB = sub(B, A), BC = sub(C, B), CD = sub(D, C), DA = sub(A, D);
+    var AC = sub(C, A), BD = sub(D, B);
+    var lAB = dist(A, B), lBC = dist(B, C), lCD = dist(C, D), lDA = dist(D, A);
+    var lAC = dist(A, C), lBD = dist(B, D);
+    var angs = [angleAt(A, B, D), angleAt(B, C, A), angleAt(C, D, B), angleAt(D, A, C)];
+    var par1 = Math.abs(cross(AB, CD)) <= EPS * lAB * lCD;   /* AB ∥ DC */
+    var par2 = Math.abs(cross(BC, DA)) <= EPS * lBC * lDA;   /* BC ∥ AD */
+    var eqOppSides = Math.abs(lAB - lCD) <= EPS * Math.max(lAB, lCD) &&
+                     Math.abs(lBC - lDA) <= EPS * Math.max(lBC, lDA);
+    var eqOppAngles = Math.abs(angs[0] - angs[2]) <= 1e-4 && Math.abs(angs[1] - angs[3]) <= 1e-4;
+    var mAC = mid(A, C), mBD = mid(B, D);
+    var diagBisect = Math.abs(mAC.x - mBD.x) <= EPS && Math.abs(mAC.y - mBD.y) <= EPS;
+    var eqDiag = Math.abs(lAC - lBD) <= EPS * Math.max(lAC, lBD);
+    var perpDiag = Math.abs(dot(AC, BD)) <= EPS * lAC * lBD;
+    var rightAngles = Math.abs(angs[0] - 90) <= 1e-4 && Math.abs(angs[1] - 90) <= 1e-4 &&
+                      Math.abs(angs[2] - 90) <= 1e-4 && Math.abs(angs[3] - 90) <= 1e-4;
+    var eqAdjacent = Math.abs(lAB - lDA) <= EPS * Math.max(lAB, lDA);   /* 이웃한 두 변 AB, AD */
+    var eqAllSides = eqAdjacent && eqOppSides;
+    var isPara = par1 && par2 && eqOppSides && eqOppAngles && diagBisect;
+    var isRect = isPara && rightAngles && eqDiag;
+    var isRhomb = isPara && eqAllSides && perpDiag;
+    var isSquare = isRect && isRhomb;
+    var kind = isSquare ? 'square' : isRect ? 'rectangle' : isRhomb ? 'rhombus' : isPara ? 'parallelogram' : 'quad';
+    return {
+      pts: P, angles: angs, sides: [lAB, lBC, lCD, lDA], diag: [lAC, lBD],
+      par1: par1, par2: par2, parPairs: par1 && par2,
+      eqOppSides: eqOppSides, eqOppAngles: eqOppAngles, diagBisect: diagBisect,
+      eqDiag: eqDiag, perpDiag: perpDiag, rightAngles: rightAngles,
+      eqAdjacent: eqAdjacent, eqAllSides: eqAllSides,
+      isPara: isPara, isRect: isRect, isRhomb: isRhomb, isSquare: isSquare,
+      kind: kind, midAC: mAC, midBD: mBD, inter: diagInter(A, C, B, D)
+    };
+  }
+  /* 조건 on[0..3] → 사각형 목표 매개변수
+     on[0] 대각선 서로 이등분(평행사변형) · on[1] 대각선 길이 같음 · on[2] 대각선 수직 · on[3] 한 내각 직각 */
+  function labTargets(on, cfg) {
+    var para = !!on[0];
+    var rect = para && (!!on[1] || !!on[3]);
+    var rh = para && !!on[2];
+    return {
+      p1: para ? 1 : 0,
+      theta: rect ? cfg.thetaRight : cfg.thetaDefault,
+      b: rh ? cfg.a : cfg.bDefault
+    };
+  }
+  /* 사각형 성질 체크리스트 9종: [키, 이름] */
+  var CHECKS = [
+    ['parPairs', '두 쌍의 대변이 평행하다'],
+    ['eqOppSides', '두 쌍의 대변의 길이가 같다'],
+    ['eqOppAngles', '두 쌍의 대각의 크기가 같다'],
+    ['diagBisect', '두 대각선이 서로를 이등분한다'],
+    ['eqDiag', '두 대각선의 길이가 같다'],
+    ['rightAngles', '한 내각이 직각이다 (네 각이 90°)'],
+    ['perpDiag', '두 대각선이 서로 수직이다'],
+    ['eqAdjacent', '이웃한 두 변의 길이가 같다'],
+    ['eqAllSides', '네 변의 길이가 모두 같다']
+  ];
+  var KIND_NAMES = { quad: '일반 사각형', parallelogram: '평행사변형', rectangle: '직사각형', rhombus: '마름모', square: '정사각형' };
+
+  window.M2TRIQUAD = {
+    PI: PI, DEG: DEG, RIGHT_TOL: RIGHT_TOL, EPS: EPS,
+    sub: sub, add: add, mul: mul, dist: dist, mid: mid, dot: dot, cross: cross,
+    roundN: roundN, fmt: fmt, isInt: isInt, degStr: degStr,
+    angleAt: angleAt, triAngles: triAngles, sideLengths: sideLengths, areaTri: areaTri,
+    circumcenter: circumcenter, incenter: incenter,
+    circumradius: circumradius, inradius: inradius,
+    pointWhere: pointWhere, triType: triType, rightVertex: rightVertex,
+    centralBOC: centralBOC, bocFromA: bocFromA, bicFromA: bicFromA, footOnLine: footOnLine,
+    triOk: triOk,
+    quadVerts: quadVerts, diagInter: diagInter, quadProps: quadProps, labTargets: labTargets,
+    CHECKS: CHECKS, KIND_NAMES: KIND_NAMES
+  };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   21math 이원수학 · 중2 「삼각형·사각형의 성질」 실험실 (중2-2)
+   - 외부 라이브러리·폰트·네트워크 요청 0 (canvas 2D 자체 렌더)
+   - ① 삼각형의 외심·내심 탐구: 꼭짓점 3개 드래그(예각·직각·둔각 + 직각 스냅) ·
+      외접원/수직이등분선 · 내접원/각의 이등분선 · ∠BOC=2∠A vs ∠BIC=90°+½∠A 실시간 ·
+      ▶ 외접원/내접원 그리기 애니메이션 · 3단계 힌트
+   - ② 사각형 성질·변신 계보 실험실: 조건 4개 토글(대각선 이등분·길이 같음·수직·직각) →
+      일반 사각형→평행사변형→직사각형/마름모→정사각형 실시간 변신 · 성질 체크리스트 ✓/✗ ·
+      포함 관계 · 계보 따라 변신 시퀀스 · 3단계 힌트
+   - ③ 소크라테스 도전(8문항 · 별 스탬프 m2triquad.q{id}.stars)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var DATA = window.M2TRIQUAD_DATA;
+  var E = window.M2TRIQUAD;
+  var DEG = Math.PI / 180;
+  var EX_CFG = DATA.explore;
+  var LAB_CFG = DATA.lab;
+  var EX_CY_OFF = 8;   /* 무대 가운데를 아래로 살짝 내려 HUD(2줄)를 피한다 */
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]);
+    });
+  }
+  function easeInOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+
+  var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  var COL_INK = '#16273F', COL_INK2 = '#3A4A62', COL_MUTED = '#5B687C';
+  var COL_CORAL = '#EF6C57', COL_CORAL_D = '#C2452F';
+  var COL_MINT = '#4DB6AC', COL_MINT_D = '#1F8A7E', COL_MINT_DD = '#0C5B52';
+  var COL_GOLD = '#C99A3C', COL_GOLD_D = '#8E6A1C', COL_GOLD_DD = '#7A5A10';
+  var COL_NAVY = '#16273F';
+  var ST_GOLD = { bg: '#FFF3D0', border: 'rgba(201,154,60,.62)', fg: '#7A5A10' };
+  var ST_CORAL = { bg: '#FFF1EC', border: 'rgba(239,108,87,.58)', fg: '#A8331E' };
+  var ST_MINT = { bg: '#E6F5F1', border: 'rgba(31,138,126,.55)', fg: COL_MINT_DD };
+  var ST_NAVY = { bg: 'rgba(255,253,246,.96)', border: 'rgba(22,39,63,.30)', fg: COL_INK };
+  var ST_PAPER = { bg: '#FFFDF6', border: 'rgba(22,39,63,.3)', fg: COL_INK };
+
+  function chipStyle(base, extra) {
+    var o = {}, k;
+    for (k in base) o[k] = base[k];
+    if (extra) for (k in extra) o[k] = extra[k];
+    return o;
+  }
+
+  /* ---------- 마스코트 "도형 요정 세모" (삼각자) ---------- */
+  function mascotSVG(kind) {
+    var eyes, mouth, extra = '';
+    if (kind === 'happy') {
+      eyes = '<path d="M14.6 27.2q3.2-3.2 6.4 0" stroke="#16273F" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+             '<path d="M26.8 27.2q3.2-3.2 6.4 0" stroke="#16273F" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+      mouth = '<path d="M19.4 32.6q4.6 4.6 9.2 0" stroke="#16273F" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    } else if (kind === 'think') {
+      eyes = '<circle cx="17.8" cy="27" r="2.3" fill="#16273F"/><circle cx="29.8" cy="27" r="2.3" fill="#16273F"/>' +
+             '<circle cx="18.7" cy="26.1" r="0.8" fill="#fff"/><circle cx="30.7" cy="26.1" r="0.8" fill="#fff"/>';
+      mouth = '<path d="M20.8 32.8h6.4" stroke="#16273F" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+      extra = '<text x="37" y="16" font-size="13" font-weight="800" fill="#C99A3C" font-family="Jua, sans-serif">?</text>';
+    } else {
+      eyes = '<circle cx="17.8" cy="27.2" r="2.3" fill="#16273F"/><circle cx="29.8" cy="27.2" r="2.3" fill="#16273F"/>' +
+             '<circle cx="18.7" cy="26.3" r="0.8" fill="#fff"/><circle cx="30.7" cy="26.3" r="0.8" fill="#fff"/>';
+      mouth = '<path d="M20.4 32.6q3.6 2.8 7.2 0" stroke="#16273F" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg class="mascot" viewBox="0 0 48 48" role="img" aria-label="도형 요정 세모">' +
+      '<path d="M24 4.6 L43.4 39.6 Q44.9 42.6 41.4 42.6 L6.6 42.6 Q3.1 42.6 4.6 39.6 Z" fill="#FFD98A" stroke="#16273F" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M12 37.2 L15.2 37.2 M32.8 37.2 L36 37.2" stroke="rgba(194,69,47,.45)" stroke-width="1.7" stroke-linecap="round"/>' +
+      eyes + mouth +
+      '<circle cx="11.3" cy="32.4" r="2" fill="#EF6C57" opacity=".5"/><circle cx="36.7" cy="32.4" r="2" fill="#EF6C57" opacity=".5"/>' +
+      extra + '</svg>';
+  }
+
+  /* =====================================================================
+     캔버스 그리기 도우미
+     ===================================================================== */
+  function setupCanvas(cv) {
+    var rect = cv.getBoundingClientRect();
+    var W = rect.width, H = rect.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var bw = Math.max(1, Math.round(W * dpr)), bh = Math.max(1, Math.round(H * dpr));
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    return { ctx: c, W: W, H: H };
+  }
+  function rr(c, x, y, w, h, r) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function drawDot(c, x, y, r, fill, stroke) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = fill || COL_INK; c.fill();
+    c.lineWidth = 2; c.strokeStyle = stroke || '#FFFDF6'; c.stroke();
+    c.restore();
+  }
+  function labelText(c, x, y, text, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.font = (opt.weight || 800) + ' ' + (opt.fs || 12.5) + 'px ' + FONT;
+    c.textAlign = opt.align || 'center';
+    c.textBaseline = 'middle';
+    if (opt.halo !== false) {
+      c.lineWidth = opt.haloW || 4;
+      c.strokeStyle = 'rgba(255,253,246,.94)';
+      c.lineJoin = 'round';
+      c.strokeText(text, x, y);
+    }
+    c.fillStyle = opt.fg || COL_INK;
+    c.fillText(text, x, y);
+    c.restore();
+  }
+  /* 둥근 알약 칩. 너무 넓으면 글자를 줄여 무대 안에 들어오게 한다. */
+  function drawChip(c, W, H, x, y, text, st) {
+    st = st || {};
+    var fs = st.fs || 12.5;
+    c.save();
+    if (st.alpha != null) c.globalAlpha *= st.alpha;
+    var tw, padX, h, w;
+    for (var tries = 0; tries < 8; tries++) {
+      c.font = '800 ' + fs + 'px ' + FONT;
+      tw = c.measureText(text).width;
+      padX = fs * 0.60; h = fs * 1.72; w = tw + padX * 2;
+      if (w <= W - 12 || fs <= 8.6) break;
+      fs -= 0.5;
+    }
+    var lx = x - w / 2;
+    lx = clamp(lx, 4, Math.max(4, W - w - 4));
+    var ly = clamp(y - h / 2, 4, Math.max(4, H - h - 4));
+    rr(c, lx, ly, w, h, h / 2);
+    c.fillStyle = st.bg || '#FFFDF6'; c.fill();
+    c.lineWidth = st.lw || 1.4; c.strokeStyle = st.border || 'rgba(201,154,60,.6)'; c.stroke();
+    c.fillStyle = st.fg || COL_INK;
+    c.font = '800 ' + fs + 'px ' + FONT;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(text, lx + w / 2, ly + h / 2 + fs * 0.06);
+    c.restore();
+    return { x: lx, y: ly, w: w, h: h };
+  }
+  function lineScreen(c, A, B, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y);
+    c.lineCap = opt.cap || 'round'; c.lineWidth = opt.lw || 2.2; c.strokeStyle = opt.color || COL_GOLD_D;
+    if (opt.dash) c.setLineDash(opt.dash);
+    c.stroke();
+    c.restore();
+  }
+  function fillCircle(c, cx, cy, R, fill, stroke, lw) {
+    c.save();
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.lineWidth = lw || 3; c.strokeStyle = stroke; c.stroke(); }
+    c.restore();
+  }
+  function ringArc(c, cx, cy, R, a0, a1, color, lw, alpha) {
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.beginPath();
+    c.arc(cx, cy, R, a0, a1, false);
+    c.lineWidth = lw; c.strokeStyle = color; c.lineCap = 'round';
+    c.stroke();
+    c.restore();
+  }
+  /* 꼭짓점 V에서 P1, P2 방향 사이의 작은 각(≤180°) 호·쐐기. mid(각 이등분 방향)를 돌려준다. */
+  function arcAt(c, V, P1, P2, rad, opt) {
+    var a1 = Math.atan2(P1.y - V.y, P1.x - V.x);
+    var a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
+    var d = a2 - a1;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d < -Math.PI) d += 2 * Math.PI;
+    var mid = a1 + d / 2;
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    if (opt.fill) {
+      c.beginPath(); c.moveTo(V.x, V.y); c.arc(V.x, V.y, rad, a1, a1 + d, d < 0); c.closePath();
+      c.fillStyle = opt.fill; c.fill();
+    }
+    if (opt.stroke) {
+      c.beginPath(); c.arc(V.x, V.y, rad, a1, a1 + d, d < 0);
+      c.lineWidth = opt.lw || 2.2; c.strokeStyle = opt.stroke; c.lineCap = 'round'; c.stroke();
+    }
+    c.restore();
+    return { mid: mid, d: d, a1: a1 };
+  }
+  /* 꼭짓점 V의 직각 표시 (V→P1, V→P2 사이) */
+  function rightAngleMark(c, V, P1, P2, size, color, alpha) {
+    var u1 = { x: P1.x - V.x, y: P1.y - V.y }, u2 = { x: P2.x - V.x, y: P2.y - V.y };
+    var l1 = Math.hypot(u1.x, u1.y) || 1, l2 = Math.hypot(u2.x, u2.y) || 1;
+    u1 = { x: u1.x / l1, y: u1.y / l1 }; u2 = { x: u2.x / l2, y: u2.y / l2 };
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.beginPath();
+    c.moveTo(V.x + u1.x * size, V.y + u1.y * size);
+    c.lineTo(V.x + (u1.x + u2.x) * size, V.y + (u1.y + u2.y) * size);
+    c.lineTo(V.x + u2.x * size, V.y + u2.y * size);
+    c.lineWidth = 2.2; c.strokeStyle = color || COL_GOLD_D; c.lineJoin = 'round'; c.lineCap = 'round';
+    c.stroke();
+    c.restore();
+  }
+  /* 선분 PQ의 tPos 자리에 n개의 길이 같음 눈금(⊥ 짧은 선) */
+  function tickOnSeg(c, P, Q, n, color, size, alpha, tPos) {
+    var dx = Q.x - P.x, dy = Q.y - P.y, L = Math.hypot(dx, dy) || 1;
+    var ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    var tp = tPos == null ? 0.5 : tPos;
+    var mx = P.x + dx * tp, my = P.y + dy * tp;
+    var gap = size * 0.95;
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.lineWidth = 2.4; c.strokeStyle = color || COL_GOLD_D; c.lineCap = 'round';
+    for (var k = 0; k < n; k++) {
+      var off = (k - (n - 1) / 2) * gap;
+      var cx = mx + ux * off, cy = my + uy * off;
+      c.beginPath();
+      c.moveTo(cx - nx * size, cy - ny * size);
+      c.lineTo(cx + nx * size, cy + ny * size);
+      c.stroke();
+    }
+    c.restore();
+  }
+  /* 선분 PQ의 tPos 자리에 n개의 평행 화살표(›) */
+  function chevronOnSeg(c, P, Q, n, color, size, alpha, tPos) {
+    var dx = Q.x - P.x, dy = Q.y - P.y, L = Math.hypot(dx, dy) || 1;
+    var ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    var tp = tPos == null ? 0.5 : tPos;
+    var mx = P.x + dx * tp, my = P.y + dy * tp;
+    var gap = size * 1.15;
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.lineWidth = 2.4; c.strokeStyle = color || COL_NAVY; c.lineCap = 'round'; c.lineJoin = 'round';
+    for (var k = 0; k < n; k++) {
+      var off = (k - (n - 1) / 2) * gap;
+      var cx = mx + ux * off, cy = my + uy * off;
+      c.beginPath();
+      c.moveTo(cx - ux * size + nx * size, cy - uy * size + ny * size);
+      c.lineTo(cx + ux * size * 0.9, cy + uy * size * 0.9);
+      c.lineTo(cx - ux * size - nx * size, cy - uy * size - ny * size);
+      c.stroke();
+    }
+    c.restore();
+  }
+  /* 선분 VU(직선)와 선분 PQ의 교점 */
+  function lineSegInter(V, U, P, Q) {
+    var r = E.sub(U, V), s = E.sub(Q, P);
+    var den = E.cross(r, s);
+    if (Math.abs(den) < 1e-12) return P;
+    var t = E.cross(E.sub(P, V), s) / den;
+    return E.add(V, E.mul(r, t));
+  }
+  function polyPath(c, pts) {
+    c.beginPath();
+    c.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+    c.closePath();
+  }
+  function drawPoly(c, pts, fill, stroke, lw, alpha) {
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    polyPath(c, pts);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.lineWidth = lw || 3.2; c.strokeStyle = stroke; c.lineJoin = 'round'; c.stroke(); }
+    c.restore();
+  }
+  /* 경계 상자 → 화면 맞춤 (world → px) */
+  function fitPts(W, H, pts, padL, padT, padR, padB) {
+    var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+    pts.forEach(function (p) {
+      if (p.x < minx) minx = p.x; if (p.x > maxx) maxx = p.x;
+      if (p.y < miny) miny = p.y; if (p.y > maxy) maxy = p.y;
+    });
+    var bw = Math.max(1e-6, maxx - minx), bh = Math.max(1e-6, maxy - miny);
+    var s = Math.min((W - padL - padR) / bw, (H - padT - padB) / bh);
+    var ox = padL + ((W - padL - padR) - s * bw) / 2 - minx * s;
+    var oy = padT + ((H - padT - padB) - s * bh) / 2 - miny * s;
+    var fn = function (p) { return { x: ox + p.x * s, y: oy + p.y * s }; };
+    fn.s = s;
+    return fn;
+  }
+  function fitBox(pts, x0, y0, bw, bh, pad) {
+    var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+    pts.forEach(function (p) {
+      if (p.x < minx) minx = p.x; if (p.x > maxx) maxx = p.x;
+      if (p.y < miny) miny = p.y; if (p.y > maxy) maxy = p.y;
+    });
+    var w = Math.max(1e-6, maxx - minx), h = Math.max(1e-6, maxy - miny);
+    var s = Math.min((bw - 2 * pad) / w, (bh - 2 * pad) / h);
+    var ox = x0 + (bw - s * w) / 2 - minx * s;
+    var oy = y0 + (bh - s * h) / 2 - miny * s;
+    return function (p) { return { x: ox + p.x * s, y: oy + p.y * s }; };
+  }
+  /* 점 V에서 멀어지는 방향(무게중심 반대)으로 라벨 위치 */
+  function outLabel(V, cx, cy, d) {
+    var dx = V.x - cx, dy = V.y - cy, L = Math.hypot(dx, dy) || 1;
+    return { x: V.x + dx / L * d, y: V.y + dy / L * d };
+  }
+
+  /* 탭·필 라 공용 타이머 */
+  var pillTimers = {};
+  function showPill(sel, text, cls, ms) {
+    var el = $(sel);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'stage-pill' + (cls ? ' ' + cls : '');
+    el.hidden = false;
+    state.dirty.explore = true; state.dirty.lab = true; state.dirty.quiz = true;
+    if (pillTimers[sel]) clearTimeout(pillTimers[sel]);
+    pillTimers[sel] = setTimeout(function () {
+      el.hidden = true;
+      state.dirty.explore = true; state.dirty.lab = true; state.dirty.quiz = true;
+    }, ms || 2400);
+  }
+
+  /* =====================================================================
+     상태
+     ===================================================================== */
+  var state = { tab: 'explore', dirty: { explore: true, lab: true, quiz: true } };
+
+  /* =====================================================================
+     ① 삼각형의 외심·내심 탐구
+     ===================================================================== */
+  var TYPE_NAMES = { acute: '예각삼각형', right: '직각삼각형', obtuse: '둔각삼각형' };
+  var HYP_NAMES = ['BC', 'CA', 'AB'];
+  var EX_HINTS = EX_CFG.hints;
+
+  function presetPts(name) {
+    return EX_CFG.presets[name].map(function (p) { return { x: p[0], y: p[1] }; });
+  }
+  var EX = {
+    pts: presetPts('acute'),
+    preset: 'acute',
+    showCirc: true, showInc: true,
+    anim: null, animT0: 0, animP: 0,
+    played: { circ: false, inc: false },
+    hints: 0, soc: 'idle',
+    drag: -1
+  };
+
+  function exGeom() {
+    var A = EX.pts[0], B = EX.pts[1], C = EX.pts[2];
+    var angs = E.triAngles(A, B, C);
+    var O = E.circumcenter(A, B, C), I = E.incenter(A, B, C);
+    var R = E.circumradius(A, B, C), r = E.inradius(A, B, C);
+    var type = E.triType(angs);
+    var ow = E.pointWhere(O, A, B, C);
+    var iw = E.pointWhere(I, A, B, C);
+    var rv = E.rightVertex(angs);
+    return {
+      A: A, B: B, C: C, angs: angs, O: O, I: I, R: R, r: r, type: type,
+      ow: ow, iw: iw, rv: rv,
+      boc: E.centralBOC(A, B, C), bic: E.angleAt(I, B, C),
+      bocExp: E.bocFromA(angs[0]), bicExp: E.bicFromA(angs[0]), maxAng: Math.max(angs[0], angs[1], angs[2])
+    };
+  }
+  function exPresetMatch(pts) {
+    var names = ['acute', 'right', 'obtuse'];
+    for (var k = 0; k < names.length; k++) {
+      var pre = EX_CFG.presets[names[k]], ok = true;
+      for (var i = 0; i < 3; i++) {
+        if (Math.abs(pre[i][0] - pts[i].x) > 1e-6 || Math.abs(pre[i][1] - pts[i].y) > 1e-6) { ok = false; break; }
+      }
+      if (ok) return names[k];
+    }
+    return null;
+  }
+  function exOWhereText(g) {
+    if (g.ow === 'in') return '내부';
+    if (g.ow === 'edge') return '빗변 ' + HYP_NAMES[g.rv >= 0 ? g.rv : 0] + '의 중점';
+    return '외부';
+  }
+  function exOShort(g) { return g.ow === 'in' ? '내부' : g.ow === 'edge' ? '빗변 위' : '외부'; }
+
+  function exSocHTML() {
+    var g = exGeom();
+    var s = EX.soc;
+    if (s === 'circ') {
+      return '<div class="bubble ok">' + mascotSVG('happy') +
+        '<div class="bwrap"><span class="bt">발견했어요!</span><p>수직이등분선 위의 점은 양 끝점에서 같은 거리 → O는 A·B·C에서 모두 같은 거리(<b>OA=OB=OC=R</b>)! 그래서 O를 중심으로 A를 지나는 원은 B, C도 지나요(외접원).</p></div></div>';
+    }
+    if (s === 'inc') {
+      return '<div class="bubble ok">' + mascotSVG('happy') +
+        '<div class="bwrap"><span class="bt">발견했어요!</span><p>각의 이등분선 위의 점은 두 변에서 같은 거리 → I는 세 변에서 모두 같은 거리(<b>r</b>)! 그래서 I를 중심으로 세 변에 닿는 원(내접원)이 그려져요.</p></div></div>';
+    }
+    if (s === 'obtuse') {
+      return '<div class="bubble bad">' + mascotSVG('think') +
+        '<div class="bwrap"><span class="bt">어? 외심이 밖으로!</span><p><b>둔각삼각형</b>에서는 외심 O가 삼각형 <b>외부</b>로 나갔어요! 내심 I는 그대로 안쪽이네요. O가 밖에 있어도 외접원은 A·B·C를 모두 지나요. 빗변 대신 가장 긴 변을 지름으로 하는 원을 생각해 보세요.</p></div></div>';
+    }
+    if (s === 'right') {
+      return '<div class="bubble">' + mascotSVG('think') +
+        '<div class="bwrap"><span class="bt">직각삼각형!</span><p>외심 O가 <b>빗변 위(중점)</b>에 딱! 빗변을 지름으로 하는 원을 그리면 세 꼭짓점 A·B·C가 모두 그 위에 있어요. 그 원의 중심은 어디일까요?</p></div></div>';
+    }
+    if (s === 'acute') {
+      return '<div class="bubble">' + mascotSVG('think') +
+        '<div class="bwrap"><span class="bt">예각삼각형</span><p>외심 O는 세 변의 수직이등분선이 만나는 곳 — 삼각형 <b>안쪽</b>에 있네요. 내심 I는 어떤 모양에서도 <b>항상 안쪽</b>! 꼭짓점을 끌어 둔각삼각형으로 바꾸면 O가 어디로 갈까요?</p></div></div>';
+    }
+    return '<div class="bubble">' + mascotSVG('think') +
+      '<div class="bwrap"><span class="bt">꼭짓점을 끌어 보세요</span><p>꼭짓점 <b>A·B·C</b>를 끌어 예각·직각·둔각삼각형을 만들어 보세요. 수직이등분선의 교점(외심 O)과 각의 이등분선의 교점(내심 I)은 각각 어디에 있을까요?</p></div></div>';
+  }
+
+  function exReadHTML() {
+    var g = exGeom(), a = g.angs[0];
+    var h = '';
+    h += '<div class="rd-line"><span class="rd-k rd-k-n">삼각형</span><b>' + TYPE_NAMES[g.type] + '</b> <span class="rd-note">가장 큰 각 ' + E.degStr(g.maxAng) + '</span></div>';
+    var angEq;
+    if (a <= 90 + 1e-9) angEq = '∠BOC = ' + E.degStr(g.boc) + ' = 2∠A ✓';
+    else angEq = '∠BOC = ' + E.degStr(g.boc) + ' = 360° − 2∠A ✓ <span class="rd-note">(2∠A = ' + E.degStr(2 * a) + '는 O의 큰 쪽 각)</span>';
+    h += '<div class="rd-line"><span class="rd-k rd-k-c">외심 O</span><b>' + exOWhereText(g) + '</b> <span class="rd-eq">∠A = ' + E.degStr(a) + ' → ' + angEq + '</span></div>';
+    h += '<div class="rd-line"><span class="rd-k rd-k-r">내심 I</span><b>항상 내부 ✓</b> <span class="rd-eq">∠BIC = ' + E.degStr(g.bic) + ' = 90° + ½∠A ✓</span></div>';
+    h += '<div class="rd-line"><span class="rd-k rd-k-d">반지름</span> 외접원 R = ' + (g.R / 10).toFixed(1) + 'cm · 내접원 r = ' + (g.r / 10).toFixed(1) + 'cm <span class="rd-note">(OA = OB = OC, 세 변까지의 거리)</span></div>';
+    return h;
+  }
+
+  function exDiscovHTML() {
+    if (!EX.played.circ && !EX.played.inc) return '';
+    return '<div class="discov"><div class="dt">발견한 성질 — 외심과 내심</div><div class="dgrid">' +
+      '<div class="dline"><b>외심 O</b> = 세 변의 수직이등분선의 교점 → OA=OB=OC (외접원의 중심)</div>' +
+      '<div class="dline">예각삼각형 → 내부 · 직각삼각형 → 빗변의 중점 · 둔각삼각형 → 외부</div>' +
+      '<div class="dline"><b>내심 I</b> = 세 각의 이등분선의 교점 → 세 변까지의 거리가 모두 r (내접원의 중심) · 항상 내부</div>' +
+      '<div class="dline">외심: ∠BOC = 2∠A (A가 둔각이면 360°−2∠A) · 내심: ∠BIC = 90° + ½∠A</div>' +
+      '</div></div>';
+  }
+
+  var EX_HINT_TITLES = { 1: '생각의 실마리', 2: '한 걸음 더', 3: '거의 다 왔어요' };
+  function syncExUI() {
+    var g = exGeom();
+    $('#hudTypeVal').textContent = TYPE_NAMES[g.type];
+    $('#hudOVal').textContent = exOShort(g);
+    $('#hudIVal').textContent = '내부';
+    $('#hudAngA').textContent = E.degStr(g.angs[0]);
+    $('#hudAngO').textContent = E.degStr(g.boc);
+    $('#hudAngI').textContent = E.degStr(g.bic);
+    $('#exSoc').innerHTML = exSocHTML();
+    $('#exRead').innerHTML = exReadHTML();
+    $$('#exCard [data-act="ex-preset"]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-v') === EX.preset ? 'true' : 'false');
+    });
+    $('#exCirc').setAttribute('aria-pressed', EX.showCirc ? 'true' : 'false');
+    $('#exInc').setAttribute('aria-pressed', EX.showInc ? 'true' : 'false');
+    var hh = '';
+    for (var n = 1; n <= 3; n++) {
+      var btn = $('#exHintBar .hbtn[data-n="' + n + '"]');
+      var open = n <= EX.hints;
+      btn.disabled = n > EX.hints + 1;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = '힌트 ' + n + (open ? ' ✓' : '');
+      if (open) hh += '<div class="hintbox"><h4><span>힌트 ' + n + '</span>' + EX_HINT_TITLES[n] + '</h4><p>' + EX_HINTS[n - 1] + '</p></div>';
+    }
+    $('#exHints').innerHTML = hh;
+    $('#exDiscov').innerHTML = exDiscovHTML();
+    $('#exTip').textContent = EX.anim ? '그리는 중…' : (EX.drag >= 0 ? '끄는 중…' : '꼭짓점을 끌어 보세요');
+    state.dirty.explore = true;
+  }
+
+  function exAfterMove() {
+    EX.preset = exPresetMatch(EX.pts);
+    var g = exGeom();
+    EX.soc = g.type;   /* acute | right | obtuse */
+  }
+  function exSetPreset(name) {
+    if (!EX_CFG.presets[name]) return;
+    EX.anim = null;
+    EX.pts = presetPts(name);
+    EX.preset = name;
+    var g = exGeom();
+    EX.soc = g.type;
+    syncExUI();
+    var msg = g.type === 'right' ? '직각삼각형! 외심 = 빗변 ' + HYP_NAMES[g.rv] + '의 중점'
+      : g.type === 'obtuse' ? '둔각삼각형! 외심은 삼각형 외부' : '예각삼각형! 외심은 삼각형 내부';
+    showPill('#exPill', msg, g.type === 'obtuse' ? 'bad' : (g.type === 'right' ? 'good' : ''), 2200);
+  }
+  function exToggleCirc() {
+    EX.showCirc = !EX.showCirc;
+    if (!EX.showCirc && EX.anim === 'circ') EX.anim = null;
+    syncExUI();
+  }
+  function exToggleInc() {
+    EX.showInc = !EX.showInc;
+    if (!EX.showInc && EX.anim === 'inc') EX.anim = null;
+    syncExUI();
+  }
+  function exPlay(kind) {
+    if (EX.anim) return;
+    if (kind === 'circ') { EX.showCirc = true; }
+    else { EX.showInc = true; }
+    EX.anim = kind;
+    EX.animT0 = performance.now();
+    EX.animP = 0;
+    showPill('#exPill', kind === 'circ' ? '수직이등분선 → 외접원을 그려요' : '각의 이등분선 → 내접원을 그려요', '', 1800);
+    syncExUI();
+  }
+  function exReset() {
+    EX.anim = null;
+    EX.pts = presetPts('acute');
+    EX.preset = 'acute';
+    EX.showCirc = true; EX.showInc = true;
+    EX.played = { circ: false, inc: false };
+    EX.hints = 0;
+    EX.soc = 'idle';
+    EX.drag = -1;
+    syncExUI();
+  }
+  function exHint(n) {
+    if (n !== EX.hints + 1) return;
+    EX.hints = n;
+    syncExUI();
+  }
+  /* 끌 때 직각 스냅 (1.5° 안이면 정확히 90°로) */
+  function exSnapCandidate(pts, i) {
+    var SNAP = 1.5;
+    var angs = E.triAngles(pts[0], pts[1], pts[2]);
+    var out = null;
+    if (Math.abs(angs[i] - 90) < SNAP && Math.abs(angs[i] - 90) > 1e-9) {
+      var o1 = pts[(i + 1) % 3], o2 = pts[(i + 2) % 3];
+      var M = { x: (o1.x + o2.x) / 2, y: (o1.y + o2.y) / 2 };
+      var R = Math.hypot(o2.x - o1.x, o2.y - o1.y) / 2;
+      var P = pts[i], dd = Math.hypot(P.x - M.x, P.y - M.y) || 1;
+      out = pts.slice();
+      out[i] = { x: M.x + (P.x - M.x) * R / dd, y: M.y + (P.y - M.y) * R / dd };
+      return out;
+    }
+    for (var v = 0; v < 3; v++) {
+      if (v === i) continue;
+      if (Math.abs(angs[v] - 90) < SNAP && Math.abs(angs[v] - 90) > 1e-9) {
+        var q = pts[3 - v - i];
+        var Vv = pts[v];
+        var tx = q.x - Vv.x, ty = q.y - Vv.y, tl = Math.hypot(tx, ty) || 1;
+        var nx = -ty / tl, ny = tx / tl;
+        var Pi = pts[i];
+        var k = (Pi.x - Vv.x) * nx + (Pi.y - Vv.y) * ny;
+        out = pts.slice();
+        out[i] = { x: Vv.x + nx * k, y: Vv.y + ny * k };
+        return out;
+      }
+    }
+    return null;
+  }
+
+  /* ---------- ① 무대 그리기 ---------- */
+  function drawExplore() {
+    if (state.tab !== 'explore') return;
+    var cv = $('#cvExplore');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv), c = m.ctx, W = m.W, H = m.H;
+    var g = exGeom();
+    var s = Math.min(W, H) / (2 * EX_CFG.viewHalf);
+    var cx = W / 2, cy = H / 2 + EX_CY_OFF;
+    function P(p) { return { x: cx + p.x * s, y: cy + p.y * s }; }
+    var A = P(g.A), B = P(g.B), C = P(g.C), O = P(g.O), I = P(g.I);
+    var V = [A, B, C];
+    var pCirc = EX.anim === 'circ' ? easeInOut(EX.animP) : 1;
+    var pInc = EX.anim === 'inc' ? easeInOut(EX.animP) : 1;
+    var Rp = g.R * s, rp = g.r * s;
+
+    /* 1. 외접원 */
+    if (EX.showCirc) {
+      fillCircle(c, O.x, O.y, Rp, 'rgba(239,108,87,.075)', null);
+      c.save();
+      c.beginPath(); c.arc(O.x, O.y, Rp, 0, Math.PI * 2);
+      c.lineWidth = 2.8; c.strokeStyle = COL_CORAL; c.stroke();
+      c.restore();
+      if (EX.anim === 'circ') ringArc(c, O.x, O.y, Rp, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pCirc, COL_CORAL_D, 4.4, 1);
+    }
+    /* 2. 삼각형 면 */
+    drawPoly(c, [A, B, C], '#FFF9EC', null);
+    /* 3. 내접원 */
+    if (EX.showInc) {
+      fillCircle(c, I.x, I.y, rp, 'rgba(77,182,172,.14)', null);
+      c.save();
+      c.beginPath(); c.arc(I.x, I.y, rp, 0, Math.PI * 2);
+      c.lineWidth = 2.8; c.strokeStyle = '#1F8A7E'; c.stroke();
+      c.restore();
+      if (EX.anim === 'inc') ringArc(c, I.x, I.y, rp, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pInc, COL_MINT_DD, 4.4, 1);
+    }
+    /* 4. 수직이등분선 */
+    if (EX.showCirc) {
+      var al = EX.anim === 'circ' ? 0.2 + 0.8 * pCirc : 0.9;
+      [[A, B], [B, C], [C, A]].forEach(function (pr) {
+        var Mx = (pr[0].x + pr[1].x) / 2, My = (pr[0].y + pr[1].y) / 2;
+        var dx = pr[1].x - pr[0].x, dy = pr[1].y - pr[0].y, L = Math.hypot(dx, dy) || 1;
+        var nx = -dy / L, ny = dx / L, ext = Math.max(W, H) * 1.2;
+        lineScreen(c, { x: Mx - nx * ext, y: My - ny * ext }, { x: Mx + nx * ext, y: My + ny * ext },
+          { color: COL_CORAL, lw: 1.8, dash: [7, 5], alpha: al });
+        drawDot(c, Mx, My, 3.2, COL_CORAL, '#FFFDF6');
+      });
+    }
+    /* 5. 각의 이등분선 (꼭짓점 → 내심 → 맞은변) */
+    if (EX.showInc) {
+      var al2 = EX.anim === 'inc' ? 0.2 + 0.8 * pInc : 0.92;
+      var opp = [[B, C], [C, A], [A, B]];
+      var frac = EX.anim === 'inc' ? Math.max(0.08, pInc) : 1;
+      for (var k = 0; k < 3; k++) {
+        var F = lineSegInter(V[k], I, opp[k][0], opp[k][1]);
+        var Fp = { x: V[k].x + (F.x - V[k].x) * frac, y: V[k].y + (F.y - V[k].y) * frac };
+        lineScreen(c, V[k], Fp, { color: '#1F8A7E', lw: 1.9, dash: [6, 4], alpha: al2 });
+      }
+    }
+    /* 6. 삼각형 테두리 */
+    drawPoly(c, [A, B, C], null, COL_NAVY, 3.2);
+
+    /* 7. 각 표시 (값은 위 HUD 칩에 색으로 맞춰 보여 준다) */
+    var rA = clamp(0.22 * Math.min(E.dist(A, B), E.dist(A, C)), 20, 34);
+    arcAt(c, A, B, C, rA, { fill: 'rgba(201,154,60,.22)', stroke: COL_GOLD, lw: 2.6 });
+    if (EX.showCirc) {
+      var rO = Math.min(46, Rp * 0.55);
+      arcAt(c, O, B, C, rO, { fill: 'rgba(239,108,87,.15)', stroke: COL_CORAL_D, lw: 2.6, alpha: EX.anim === 'circ' ? Math.max(0.15, pCirc) : 1 });
+    }
+    if (EX.showInc) {
+      var rI = Math.min(28, rp * 0.8);
+      arcAt(c, I, B, C, rI, { fill: 'rgba(77,182,172,.20)', stroke: COL_MINT_DD, lw: 2.6, alpha: EX.anim === 'inc' ? Math.max(0.15, pInc) : 1 });
+    }
+    /* 7b. 애니메이션 보조선: 반지름 OA=OB=OC / 내심→세 변의 수선 */
+    if (EX.anim === 'circ' && pCirc > 0.15) {
+      var rAl = clamp((pCirc - 0.15) / 0.35, 0, 1);
+      [A, B, C].forEach(function (Vp) {
+        lineScreen(c, O, Vp, { color: COL_CORAL_D, lw: 1.8, dash: [4, 4], alpha: rAl * 0.9 });
+      });
+      [A, B, C].forEach(function (Vp) {
+        var Mx = (O.x + Vp.x) / 2, My = (O.y + Vp.y) / 2;
+        var dx = Vp.x - O.x, dy = Vp.y - O.y, L = Math.hypot(dx, dy) || 1;
+        var nx = -dy / L, ny = dx / L, t = 5;
+        c.save(); c.globalAlpha *= rAl; c.beginPath();
+        c.moveTo(Mx - nx * t, My - ny * t); c.lineTo(Mx + nx * t, My + ny * t);
+        c.lineWidth = 2.4; c.strokeStyle = COL_CORAL_D; c.lineCap = 'round'; c.stroke(); c.restore();
+      });
+    }
+    if (EX.anim === 'inc' && pInc > 0.15) {
+      var fAl = clamp((pInc - 0.15) / 0.35, 0, 1);
+      var opp2 = [[A, B], [B, C], [C, A]];
+      opp2.forEach(function (pr) {
+        var F = E.footOnLine(I, pr[0], pr[1]);
+        lineScreen(c, I, F, { color: COL_MINT_DD, lw: 2, alpha: fAl * 0.95 });
+        rightAngleMark(c, F, I, pr[0], 9, COL_MINT_DD, fAl);
+      });
+    }
+
+    /* 8. 점과 이름 */
+    var Gc = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+    var names = ['A', 'B', 'C'];
+    for (var i = 0; i < 3; i++) {
+      var v = V[i];
+      var lp = outLabel(v, Gc.x, Gc.y, 25);
+      if (lp.y < 80) { var side = v.x <= W / 2 ? -1 : 1; lp = { x: v.x + side * 24, y: v.y + 4 }; }
+      lp.x = clamp(lp.x, 14, W - 14); lp.y = clamp(lp.y, 30, H - 14);
+      labelText(c, lp.x, lp.y, names[i], { fs: 15.5, weight: 900, fg: COL_NAVY, haloW: 5 });
+      c.save();
+      if (EX.drag === i) {
+        c.beginPath(); c.arc(v.x, v.y, 18, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(201,154,60,.28)'; c.fill();
+      }
+      c.beginPath(); c.arc(v.x, v.y, 11, 0, Math.PI * 2);
+      c.fillStyle = '#FFFDF6'; c.fill(); c.lineWidth = 2.6; c.strokeStyle = COL_NAVY; c.stroke();
+      c.beginPath(); c.arc(v.x, v.y, 4.6, 0, Math.PI * 2);
+      c.fillStyle = COL_NAVY; c.fill();
+      c.restore();
+    }
+    var dOI = Math.hypot(O.x - I.x, O.y - I.y);
+    var oOff = { x: 14, y: -14 }, iOff = { x: -14, y: 15 };
+    if (EX.showCirc && EX.showInc && dOI < 62) {
+      var ux = (O.x - I.x) / (dOI || 1), uy = (O.y - I.y) / (dOI || 1);
+      oOff = { x: ux * 20, y: uy * 20 }; iOff = { x: -ux * 20, y: -uy * 20 };
+    }
+    if (EX.showCirc) {
+      drawDot(c, O.x, O.y, 6.8, COL_CORAL, '#FFFDF6');
+      labelText(c, clamp(O.x + oOff.x, 12, W - 12), clamp(O.y + oOff.y, 30, H - 12), 'O', { fs: 15.5, weight: 900, fg: COL_CORAL_D, haloW: 5 });
+    }
+    if (EX.showInc) {
+      drawDot(c, I.x, I.y, 6.8, '#1F8A7E', '#FFFDF6');
+      labelText(c, clamp(I.x + iOff.x, 12, W - 12), clamp(I.y + iOff.y, 30, H - 12), 'I', { fs: 15.5, weight: 900, fg: COL_MINT_DD, haloW: 5 });
+    }
+  }
+
+  /* =====================================================================
+     ② 사각형 성질·변신 계보 실험실
+     ===================================================================== */
+  var KIND_NAMES = E.KIND_NAMES;
+  var LAB_HINTS = LAB_CFG.hints;
+  var LAB = {
+    on: [false, false, false, false],
+    cur: { p1: 0, theta: LAB_CFG.thetaDefault, b: LAB_CFG.bDefault },
+    anim: null,
+    seq: null, seqT0: 0, seqIdx: 0,
+    hints: 0, playedSeq: false
+  };
+
+  function labCurVerts() {
+    return E.quadVerts({ a: LAB_CFG.a, b: LAB.cur.b, theta: LAB.cur.theta, p1: LAB.cur.p1, w0: LAB_CFG.w0 });
+  }
+  function labKind() { return E.quadProps(labCurVerts()).kind; }
+
+  function labBubbleHTML() {
+    var pr = E.quadProps(labCurVerts());
+    var k = pr.kind;
+    if (k === 'square') {
+      return '<div class="bubble ok">' + mascotSVG('happy') + '<div class="bwrap"><span class="bt">정사각형 완성!</span><p>직사각형의 성질(네 각이 직각 · 대각선 길이 같음)과 마름모의 성질(네 변이 같음 · 대각선 수직)을 <b>모두</b> 가져요. 조건을 모두 만족하면 성질 체크리스트도 <b>9개 모두 ✓</b>!</p></div></div>';
+    }
+    if (k === 'rectangle') {
+      return '<div class="bubble ok">' + mascotSVG('happy') + '<div class="bwrap"><span class="bt">직사각형으로 변신!</span><p>평행사변형에 <b>한 내각이 직각</b>이 되면 대각선의 길이도 <b>같아져요</b>. "한 내각이 직각"과 "두 대각선의 길이가 같다"는 평행사변형에서 <b>같은 조건</b>이에요.</p></div></div>';
+    }
+    if (k === 'rhombus') {
+      return '<div class="bubble ok">' + mascotSVG('happy') + '<div class="bwrap"><span class="bt">마름모로 변신!</span><p>평행사변형에 <b>두 대각선이 수직</b>이 되면 이웃한 두 변의 길이가 같아지고, 결국 <b>네 변이 모두 같아져요</b>. 두 조건은 같은 조건이에요.</p></div></div>';
+    }
+    if (k === 'parallelogram') {
+      return '<div class="bubble">' + mascotSVG('think') + '<div class="bwrap"><span class="bt">평행사변형!</span><p>대각선이 서로를 <b>이등분</b>하니 평행사변형이 되었어요! 두 쌍의 대변도 평행·같아졌지요. 이제 ②·③·④ 중 하나를 더하면 어떤 도형이 될까요?</p></div></div>';
+    }
+    return '<div class="bubble">' + mascotSVG('think') + '<div class="bwrap"><span class="bt">일반 사각형에서 시작!</span><p>아직 두 대각선이 서로를 이등분하지 않아요. 조건 <b>①</b>을 켜면 어떤 도형으로 변신할까요? 먼저 눈으로 예상해 보세요.</p></div></div>';
+  }
+
+  function labDesc(k) {
+    if (k === 'square') return '네 내각이 직각이고 네 변의 길이가 같아요 — 직사각형 + 마름모!';
+    if (k === 'rectangle') return '대각선의 길이가 같고, 네 내각이 직각이에요.';
+    if (k === 'rhombus') return '대각선이 서로 수직이고, 네 변의 길이가 같아요.';
+    if (k === 'parallelogram') return '두 대각선이 서로를 이등분하고, 두 쌍의 대변이 평행·같아요.';
+    return '아직 아무 조건도 만족하지 않아요. 조건 ①을 켜 볼까요?';
+  }
+  function labReadHTML() {
+    var pr = E.quadProps(labCurVerts());
+    var k = pr.kind;
+    var h = '';
+    h += '<div class="rd-line"><span class="rd-k rd-k-n">지금 도형</span><b>' + KIND_NAMES[k] + '</b> <span class="rd-note">' + labDesc(k) + '</span></div>';
+    h += '<div class="rd-line"><span class="rd-k rd-k-c">대각선</span> AC = ' + E.fmt(pr.diag[0], 2) + 'cm · BD = ' + E.fmt(pr.diag[1], 2) + 'cm' +
+      (pr.eqDiag ? ' <b>길이 같음 ✓</b>' : ' <span class="rd-note">길이 다름</span>') +
+      (pr.diagBisect ? ' · <b>서로 이등분 ✓</b>' : ' · <span class="rd-note">서로 이등분 ✗</span>') +
+      (pr.perpDiag ? ' · <b>서로 수직 ✓</b>' : '') + '</div>';
+    return h;
+  }
+  function labChecksHTML() {
+    var pr = E.quadProps(labCurVerts());
+    var g1 = E.CHECKS.slice(0, 4), g2 = E.CHECKS.slice(4);
+    function rows(list) {
+      return '<ul class="chk-list">' + list.map(function (c) {
+        var ok = !!pr[c[0]];
+        return '<li class="chk' + (ok ? ' yes' : '') + '"><span class="mk">' + (ok ? '✓' : '✗') + '</span><span>' + c[1] + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    return '<div class="chk-group-t">평행사변형의 성질 (하나라도 ✓면 평행사변형!)</div>' + rows(g1) +
+      '<div class="chk-group-t">직사각형 · 마름모 · 정사각형의 성질</div>' + rows(g2);
+  }
+  function labVenn() {
+    var pr = E.quadProps(labCurVerts());
+    var q = $('#panelLab');
+    function set(id, on) { var el = $(id, q); if (el) el.classList.toggle('on', !!on); }
+    set('#vn-quad', true);
+    set('#vn-para', pr.isPara);
+    set('#vn-rect', pr.isRect);
+    set('#vn-rh', pr.isRhomb);
+    set('#vn-square', pr.isSquare);
+  }
+  function labDiscovHTML() {
+    if (!LAB.playedSeq) return '';
+    return '<div class="discov"><div class="dt">발견한 필요충분조건</div><div class="dgrid">' +
+      '<div class="dline"><b>평행사변형</b> ⟺ 두 대각선이 서로를 이등분 (⟺ 두 쌍의 대변 평행 · 대변 같음 · 대각 같음)</div>' +
+      '<div class="dline"><b>직사각형</b> ⟺ 평행사변형 + 한 내각이 직각 ⟺ 평행사변형 + 두 대각선의 길이가 같다</div>' +
+      '<div class="dline"><b>마름모</b> ⟺ 평행사변형 + 이웃한 두 변이 같다 ⟺ 평행사변형 + 두 대각선이 서로 수직</div>' +
+      '<div class="dline"><b>정사각형</b> = 직사각형의 성질(네 각 직각) + 마름모의 성질(네 변 같음)</div>' +
+      '</div></div>';
+  }
+
+  function syncLabUI() {
+    var pr = E.quadProps(labCurVerts());
+    $('#hudKindVal').textContent = KIND_NAMES[pr.kind];
+    $('#hudAC').textContent = E.fmt(pr.diag[0], 1);
+    $('#hudBD').textContent = E.fmt(pr.diag[1], 1);
+    $$('#labConds .cond').forEach(function (b) {
+      var i = parseInt(b.getAttribute('data-i'), 10);
+      b.setAttribute('aria-pressed', LAB.on[i] ? 'true' : 'false');
+      b.disabled = i > 0 && !LAB.on[0];
+    });
+    $('#labBubble').innerHTML = labBubbleHTML();
+    $('#labRead').innerHTML = labReadHTML();
+    $('#labChecks').innerHTML = labChecksHTML();
+    labVenn();
+    var hh = '';
+    for (var n = 1; n <= 3; n++) {
+      var btn = $('#labHintBar .hbtn[data-n="' + n + '"]');
+      var open = n <= LAB.hints;
+      btn.disabled = n > LAB.hints + 1;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = '힌트 ' + n + (open ? ' ✓' : '');
+      if (open) hh += '<div class="hintbox"><h4><span>힌트 ' + n + '</span>' + EX_HINT_TITLES[n] + '</h4><p>' + LAB_HINTS[n - 1] + '</p></div>';
+    }
+    $('#labHints').innerHTML = hh;
+    $('#labDiscov').innerHTML = labDiscovHTML();
+    $('#labTip').textContent = (LAB.anim || LAB.seq) ? '변신 중…' : '조건을 하나씩 켜 보세요';
+    state.dirty.lab = true;
+  }
+
+  function labStartAnim(on) {
+    LAB.on = on.slice();
+    LAB.anim = {
+      from: { p1: LAB.cur.p1, theta: LAB.cur.theta, b: LAB.cur.b },
+      to: E.labTargets(on, LAB_CFG),
+      t0: performance.now(),
+      dur: LAB_CFG.durations.toggle
+    };
+    syncLabUI();
+  }
+  function labToggle(i) {
+    if (LAB.seq) LAB.seq = null;
+    var on = LAB.on.slice();
+    if (i === 0) {
+      if (on[0]) on = [false, false, false, false];
+      else on[0] = true;
+    } else {
+      if (!on[0]) return;
+      if (i === 1 || i === 3) {
+        var v = !(on[1] || on[3]);
+        on[1] = v; on[3] = v;
+      } else if (i === 2) {
+        on[2] = !on[2];
+      }
+    }
+    labStartAnim(on);
+  }
+  function labPlaySeq(now) {
+    if (LAB.anim || LAB.seq) return;
+    LAB.on = [false, false, false, false];
+    LAB.cur = { p1: 0, theta: LAB_CFG.thetaDefault, b: LAB_CFG.bDefault };
+    LAB.playedSeq = false;
+    LAB.seq = [
+      { t: 0, on: [true, false, false, false] },
+      { t: 980, on: [true, true, false, true] },
+      { t: 1960, on: [true, true, true, true] }
+    ];
+    LAB.seqT0 = now; LAB.seqIdx = 0;
+    syncLabUI();
+  }
+  function labReset() {
+    if (LAB.seq) LAB.seq = null;
+    LAB.anim = null;
+    LAB.on = [false, false, false, false];
+    LAB.cur = { p1: 0, theta: LAB_CFG.thetaDefault, b: LAB_CFG.bDefault };
+    LAB.hints = 0;
+    LAB.playedSeq = false;
+    syncLabUI();
+  }
+  function labHint(n) {
+    if (n !== LAB.hints + 1) return;
+    LAB.hints = n;
+    syncLabUI();
+  }
+
+  /* ---------- ② 무대 매핑·그리기 ---------- */
+  var LAB_WX0 = -0.5, LAB_WX1 = 7.1, LAB_WY0 = -5.2, LAB_WY1 = 0.9;
+  var LAB_PADL = 14, LAB_PADR = 14, LAB_PADT = 52, LAB_PADB = 34;
+  function labMap(W, H) {
+    var s = Math.min((W - LAB_PADL - LAB_PADR) / (LAB_WX1 - LAB_WX0), (H - LAB_PADT - LAB_PADB) / (LAB_WY1 - LAB_WY0));
+    var ox = LAB_PADL + ((W - LAB_PADL - LAB_PADR) - s * (LAB_WX1 - LAB_WX0)) / 2 - LAB_WX0 * s;
+    var oy = LAB_PADT + ((H - LAB_PADT - LAB_PADB) - s * (LAB_WY1 - LAB_WY0)) / 2 - LAB_WY0 * s;
+    var fn = function (p) { return { x: ox + p.x * s, y: oy + p.y * s }; };
+    fn.s = s;
+    return fn;
+  }
+  function labScreenOf(worldP) {
+    var cv = $('#cvLab');
+    var r = cv.getBoundingClientRect();
+    var M = labMap(r.width, r.height);
+    var p = M(worldP);
+    return { x: r.left + p.x, y: r.top + p.y };
+  }
+
+  function drawLab() {
+    if (state.tab !== 'lab') return;
+    var cv = $('#cvLab');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv), c = m.ctx, W = m.W, H = m.H;
+    var Pw = labCurVerts();
+    var pr = E.quadProps(Pw);
+    var M = labMap(W, H);
+    var A = M(Pw[0]), B = M(Pw[1]), C = M(Pw[2]), D = M(Pw[3]);
+    var Q = [A, B, C, D];
+    var Gc = { x: (A.x + B.x + C.x + D.x) / 4, y: (A.y + B.y + C.y + D.y) / 4 };
+    var sPx = M.s;
+
+    /* 1. 사각형 면·테두리 */
+    drawPoly(c, Q, '#FFF9EC', null);
+
+    /* 2. 대각선 */
+    lineScreen(c, A, C, { color: COL_CORAL, lw: 2.6 });
+    lineScreen(c, B, D, { color: '#1F8A7E', lw: 2.6 });
+
+    /* 3. 평행 표시 (대변, 변의 34% 자리) */
+    if (pr.par1) { chevronOnSeg(c, A, B, 1, COL_NAVY, 6.5, 0.85, 0.32); chevronOnSeg(c, D, C, 1, COL_NAVY, 6.5, 0.85, 0.32); }
+    if (pr.par2) { chevronOnSeg(c, B, C, 2, COL_NAVY, 6.5, 0.85, 0.32); chevronOnSeg(c, A, D, 2, COL_NAVY, 6.5, 0.85, 0.32); }
+
+    /* 4. 변의 길이 눈금 (변의 68% 자리) */
+    if (pr.eqAllSides) {
+      tickOnSeg(c, A, B, 1, COL_GOLD_D, 6.5, 1, 0.68); tickOnSeg(c, B, C, 1, COL_GOLD_D, 6.5, 1, 0.68);
+      tickOnSeg(c, C, D, 1, COL_GOLD_D, 6.5, 1, 0.68); tickOnSeg(c, D, A, 1, COL_GOLD_D, 6.5, 1, 0.68);
+    } else if (pr.eqOppSides) {
+      tickOnSeg(c, A, B, 1, COL_GOLD_D, 6.5, 1, 0.68); tickOnSeg(c, D, C, 1, COL_GOLD_D, 6.5, 1, 0.68);
+      tickOnSeg(c, B, C, 2, COL_GOLD_D, 6.5, 1, 0.68); tickOnSeg(c, A, D, 2, COL_GOLD_D, 6.5, 1, 0.68);
+    }
+
+    /* 5. 대각선 성질 표시 */
+    var X = pr.inter ? M(pr.inter) : null;
+    if (pr.eqDiag) {
+      tickOnSeg(c, A, C, 2, COL_CORAL_D, 6, 0.95);
+      tickOnSeg(c, B, D, 2, COL_MINT_DD, 6, 0.95);
+    }
+    if (pr.perpDiag && X) {
+      rightAngleMark(c, X, A, B, 15, COL_NAVY, 0.95);
+      drawDot(c, X.x, X.y, 3.4, COL_NAVY, '#FFFDF6');
+    }
+    if (pr.diagBisect && X) {
+      drawDot(c, X.x, X.y, 5.2, COL_NAVY, '#FFFDF6');
+      c.save(); c.beginPath(); c.arc(X.x, X.y, 11, 0, Math.PI * 2);
+      c.lineWidth = 2.2; c.strokeStyle = 'rgba(22,39,63,.55)'; c.stroke(); c.restore();
+      tickOnSeg(c, A, X, 1, COL_CORAL_D, 6); tickOnSeg(c, X, C, 1, COL_CORAL_D, 6);
+      tickOnSeg(c, B, X, 2, COL_MINT_DD, 6); tickOnSeg(c, X, D, 2, COL_MINT_DD, 6);
+    } else if (!pr.diagBisect && pr.isPara === false) {
+      /* 두 대각선의 중점이 서로 다름을 보여 준다 */
+      var mAC = M(pr.midAC), mBD = M(pr.midBD);
+      c.save();
+      c.beginPath(); c.arc(mAC.x, mAC.y, 6, 0, Math.PI * 2); c.lineWidth = 2.4; c.strokeStyle = COL_CORAL_D; c.fillStyle = '#FFFDF6'; c.fill(); c.stroke();
+      c.beginPath(); c.arc(mBD.x, mBD.y, 6, 0, Math.PI * 2); c.lineWidth = 2.4; c.strokeStyle = COL_MINT_DD; c.fillStyle = '#FFFDF6'; c.fill(); c.stroke();
+      c.restore();
+    }
+
+    /* 6. 사각형 테두리 */
+    drawPoly(c, Q, null, COL_NAVY, 3.2);
+
+    /* 7. 각 표시 */
+    if (pr.rightAngles) {
+      rightAngleMark(c, A, B, D, 14, COL_GOLD_D); rightAngleMark(c, B, C, A, 14, COL_GOLD_D);
+      rightAngleMark(c, C, D, B, 14, COL_GOLD_D); rightAngleMark(c, D, A, C, 14, COL_GOLD_D);
+    } else {
+      var rA = clamp(0.2 * Math.min(E.dist(A, B), E.dist(A, D)), 18, 30);
+      var arcA = arcAt(c, A, B, D, rA, { fill: 'rgba(201,154,60,.22)', stroke: COL_GOLD, lw: 2.2 });
+      labelText(c, A.x + Math.cos(arcA.mid) * (rA + 14), A.y + Math.sin(arcA.mid) * (rA + 14), E.degStr(pr.angles[0]),
+        { fs: 11.5, fg: COL_GOLD_DD, haloW: 5 });
+    }
+
+    /* 8. 꼭짓점과 이름 */
+    var names = ['A', 'B', 'C', 'D'];
+    for (var i = 0; i < 4; i++) {
+      var lp = outLabel(Q[i], Gc.x, Gc.y, 22);
+      lp.x = clamp(lp.x, 12, W - 12); lp.y = clamp(lp.y, 28, H - 10);
+      labelText(c, lp.x, lp.y, names[i], { fs: 15, weight: 900, fg: COL_NAVY, haloW: 5 });
+      drawDot(c, Q[i].x, Q[i].y, 5.4, COL_NAVY, '#FFFDF6');
+    }
+
+    /* 9. 크기 비교 보조 캡션 (무대 띠가 떠 있는 동안에는 가린다) */
+    if ($('#labPill').hidden) {
+      if (!pr.diagBisect) {
+        labelText(c, W / 2, H - 14, '두 대각선의 중점(○)이 서로 다르면 평행사변형이 아니에요', { fs: 11, fg: COL_MUTED });
+      } else if (pr.eqDiag && pr.perpDiag) {
+        labelText(c, W / 2, H - 14, '대각선: 길이 같음 ✓ · 서로 수직 ✓ · 서로 이등분 ✓', { fs: 11.5, fg: COL_MINT_DD });
+      } else if (pr.eqDiag) {
+        labelText(c, W / 2, H - 14, '대각선: 길이 같음 ✓ · 서로 이등분 ✓', { fs: 11.5, fg: COL_CORAL_D });
+      } else if (pr.perpDiag) {
+        labelText(c, W / 2, H - 14, '대각선: 서로 수직 ✓ · 서로 이등분 ✓', { fs: 11.5, fg: COL_MINT_DD });
+      } else {
+        labelText(c, W / 2, H - 14, '대각선: 서로 이등분 ✓', { fs: 11.5, fg: COL_NAVY });
+      }
+    }
+  }
+  function labPillFor(kind) {
+    if (kind === 'parallelogram') return '평행사변형! 대각선이 서로를 이등분 ✓';
+    if (kind === 'rectangle') return '직사각형! 한 내각 직각 ⇔ 대각선 길이 같음';
+    if (kind === 'rhombus') return '마름모! 대각선 수직 ⇔ 이웃한 두 변 같음';
+    if (kind === 'square') return '정사각형! 직사각형 + 마름모의 성질';
+    return '일반 사각형으로 돌아왔어요';
+  }
+
+  /* =====================================================================
+     ③ 소크라테스 도전
+     ===================================================================== */
+  var QZ = {
+    idx: 0, stars: [], solved: [], tried: [], hints: 0, solvedNow: false, feedback: null,
+    played: false, confirming: false, confirmT0: 0, confirmP: 0, attempts: 0, result: false, runStars: 0, popIdx: -1
+  };
+  var HINT_TITLES = { 1: '생각의 실마리', 2: '한 걸음 더', 3: '거의 다 왔어요' };
+  var QKEY = 'm2triquad.q';
+  var CONFIRM_DUR = 1600;
+
+  function loadStars() {
+    QZ.stars = DATA.quiz.map(function (q) {
+      var v = 0;
+      try { v = parseInt(localStorage.getItem(QKEY + q.id + '.stars') || '0', 10); } catch (e) { v = 0; }
+      return (isNaN(v) || v < 0) ? 0 : v;
+    });
+    QZ.solved = QZ.stars.map(function (s) { return s > 0; });
+  }
+  function loadQ(i) {
+    QZ.idx = clamp(i, 0, DATA.quiz.length - 1);
+    var q = DATA.quiz[QZ.idx];
+    QZ.tried = [];
+    QZ.hints = 0;
+    QZ.attempts = 0;
+    QZ.solvedNow = !!QZ.solved[QZ.idx];
+    QZ.played = false;
+    QZ.confirming = false;
+    QZ.confirmP = 0;
+    QZ.result = false;
+    QZ.popIdx = -1;
+    if (QZ.solvedNow) {
+      var opt = q.options.filter(function (o) { return o.key === q.correct; })[0];
+      QZ.feedback = { kind: 'ok', text: opt.why + '<br><b>한 줄 정리 — ' + q.summary + '</b>' };
+    } else {
+      QZ.feedback = null;
+    }
+    renderQuiz();
+  }
+  function quizCardHTML() {
+    if (QZ.result) return quizResultHTML();
+    var q = DATA.quiz[QZ.idx];
+    var st = QZ.solvedNow;
+    var h = '';
+    h += '<div class="qhead"><span class="qtag ' + (q.tagCls || '') + '">' + q.tag + '</span><span class="qtitle">' + q.title + '</span></div>';
+    h += '<p class="qstory">' + q.story + '</p>';
+    h += '<div class="qask"><span class="k">구하는 것</span><b>' + q.ask + '</b></div>';
+    h += '<div class="opts text">';
+    q.options.forEach(function (o) {
+      var isOk = st && o.key === q.correct;
+      var tried = !isOk && QZ.tried.indexOf(o.key) >= 0;
+      var cls = 'opt textopt' + (isOk ? ' ok' : '') + (tried ? ' tried' : '');
+      h += '<button type="button" class="' + cls + '" data-opt="' + o.key + '"' + (st ? ' disabled' : '') +
+        ' aria-label="보기 ' + o.key + ' ' + escapeHTML(o.text) + '">';
+      h += '<span class="okey">' + o.key + '</span>' + escapeHTML(o.text) + '</button>';
+    });
+    h += '</div>';
+    if (QZ.feedback) {
+      h += '<div class="bubble ' + (QZ.feedback.kind === 'ok' ? 'ok' : 'bad') + '">' +
+        mascotSVG(QZ.feedback.kind === 'ok' ? 'happy' : 'think') +
+        '<div class="bwrap"><span class="bt">' + (QZ.feedback.kind === 'ok' ? '정답이에요! 별 스탬프를 받았어요' : '음— 다시 생각해 볼까요?') + '</span><p>' + QZ.feedback.text + '</p></div></div>';
+    }
+    h += '<div class="hintbar">';
+    for (var n = 1; n <= 3; n++) {
+      var open = n <= QZ.hints;
+      var dis = st || n > QZ.hints + 1;
+      h += '<button type="button" class="hbtn" data-act="hint" data-n="' + n + '"' + (dis ? ' disabled' : '') +
+        ' aria-expanded="' + open + '">힌트 ' + n + (open ? ' ✓' : '') + '</button>';
+    }
+    h += '</div>';
+    for (var k = 1; k <= QZ.hints; k++) {
+      h += '<div class="hintbox"><h4><span>힌트 ' + k + '</span>' + HINT_TITLES[k] + '</h4><p>' + q.hints[k - 1] + '</p></div>';
+    }
+    h += '<div class="confirmbar">';
+    h += '<button type="button" class="btn gold small" data-act="confirm"' + (QZ.confirming ? ' disabled' : '') + '>' +
+      (QZ.played ? '▶ 다시 확인해 보기' : '▶ 직접 확인해 보기') + '</button>';
+    if (QZ.played) h += '<div class="cnote">' + q.confirmNote + '</div>';
+    h += '</div>';
+    var last = QZ.idx === DATA.quiz.length - 1;
+    var allDone = QZ.solved.every(Boolean);
+    h += '<div class="qnav">';
+    if (QZ.idx > 0) h += '<button type="button" class="btn small" data-act="prev">◀ 이전 문제</button>';
+    if (st) h += '<button type="button" class="btn primary" data-act="next">' + (last ? (allDone ? '완주 결과 보기 →' : '다음 문제 →') : '다음 문제 →') + '</button>';
+    h += '</div>';
+    return h;
+  }
+  function quizResultHTML() {
+    var total = QZ.stars.reduce(function (a, b) { return a + b; }, 0);
+    var allStars = QZ.stars.map(function (s) { return s > 0 ? '★' : '☆'; }).join(' ');
+    return '<div class="result">' + mascotSVG('happy') + '<div class="big">8문제 완주!</div>' +
+      '<p class="body" style="text-align:center">이등변삼각형·직각삼각형 합동·외심과 내심·사각형의 성질을 모두 써먹어 8문제를 해결했어요.</p>' +
+      '<div class="stars-big" aria-label="문제별 별">' + allStars + '</div>' +
+      '<div class="rstats"><div class="rstat"><span>이번에 얻은 별</span><b>' + QZ.runStars + '개</b></div>' +
+      '<div class="rstat"><span>모은 별 (전체)</span><b>' + total + '개</b></div></div>' +
+      '<div class="qnav"><button type="button" class="btn small" data-act="review">◀ 문제 다시 보기</button>' +
+      '<button type="button" class="btn primary" data-act="restart">↺ 처음부터 다시 풀기</button></div>' +
+      '<p class="sr-note">별 스탬프는 이 기기에 저장돼요. 다시 풀면 별을 더 모을 수 있어요.</p>' +
+      '</div>';
+  }
+  function renderQuiz() {
+    var q = DATA.quiz[QZ.idx];
+    $('#qProgTxt').textContent = QZ.result ? '완주!' : ('문제 ' + (QZ.idx + 1) + ' / ' + DATA.quiz.length);
+    var sh = '';
+    for (var i = 0; i < DATA.quiz.length; i++) {
+      var s = QZ.stars[i];
+      sh += '<span class="star' + (s > 0 ? ' on' : '') + (i === QZ.idx && !QZ.result ? ' cur' : '') + (QZ.popIdx === i ? ' pop' : '') +
+        '" aria-label="문제 ' + (i + 1) + ' 별 ' + s + '개">' + (s > 0 ? '★' : (i + 1)) + '</span>';
+    }
+    $('#qStars').innerHTML = sh;
+    var note = $('#quizStageNote');
+    if (QZ.result) note.innerHTML = '8문제를 모두 풀었어요!';
+    else if (QZ.confirming) note.innerHTML = '확인해 보는 중…';
+    else if (QZ.played) note.innerHTML = q.confirmNote;
+    else note.innerHTML = '그림을 보며 생각해 보세요';
+    var pill = $('#quizPill');
+    if (!QZ.result && QZ.played && !QZ.confirming) { pill.textContent = q.confirmPill; pill.hidden = false; }
+    else pill.hidden = true;
+    $('#quizCard').innerHTML = quizCardHTML();
+    state.dirty.quiz = true;
+  }
+  function quizPick(key) {
+    if (QZ.solvedNow || QZ.confirming || QZ.result) return;
+    var q = DATA.quiz[QZ.idx];
+    var opt = q.options.filter(function (o) { return o.key === key; })[0];
+    if (!opt) return;
+    QZ.attempts++;
+    if (key === q.correct) {
+      QZ.solvedNow = true;
+      QZ.solved[QZ.idx] = true;
+      QZ.stars[QZ.idx] += 1;
+      QZ.runStars += 1;
+      QZ.popIdx = QZ.idx;
+      try { localStorage.setItem(QKEY + q.id + '.stars', String(QZ.stars[QZ.idx])); } catch (e) { /* 저장 불가해도 진행 */ }
+      QZ.feedback = { kind: 'ok', text: opt.why + '<br><b>한 줄 정리 — ' + q.summary + '</b>' };
+      QZ.tried = [];
+    } else {
+      if (QZ.tried.indexOf(key) < 0) QZ.tried.push(key);
+      QZ.feedback = { kind: 'bad', text: opt.mis || '다시 한번 그림을 살펴볼까요?' };
+    }
+    renderQuiz();
+  }
+  function quizHint(n) {
+    if (QZ.solvedNow || QZ.result) return;
+    if (n !== QZ.hints + 1) return;
+    QZ.hints = n;
+    renderQuiz();
+  }
+  function quizConfirm() {
+    if (QZ.confirming) return;
+    QZ.confirming = true;
+    QZ.played = true;
+    QZ.confirmT0 = performance.now();
+    QZ.confirmP = 0;
+    renderQuiz();
+  }
+  function quizNext() {
+    var last = QZ.idx === DATA.quiz.length - 1;
+    var allDone = QZ.solved.every(Boolean);
+    if (last) {
+      if (allDone) { QZ.result = true; renderQuiz(); }
+      return;
+    }
+    loadQ(QZ.idx + 1);
+  }
+  function quizRestart() {
+    QZ.solved = DATA.quiz.map(function () { return false; });
+    QZ.runStars = 0;
+    QZ.result = false;
+    loadQ(0);
+  }
+
+  /* ---------- ③ 문제 그림 (8종 view) ---------- */
+  function figIsoAngle(c, W, H, v, p) {
+    var half = 2.2 * Math.tan(v.apex * DEG / 2);
+    var Aw = { x: 0, y: -1.1 }, Bw = { x: -half, y: 1.1 }, Cw = { x: half, y: 1.1 };
+    var M = fitPts(W, H, [Aw, Bw, Cw], 58, 74, 58, 86);
+    var A = M(Aw), B = M(Bw), C = M(Cw);
+    drawPoly(c, [A, B, C], '#FFF9EC', COL_NAVY, 3.2);
+    tickOnSeg(c, A, B, 1, COL_GOLD_D, 7, 1, 0.5); tickOnSeg(c, A, C, 1, COL_GOLD_D, 7, 1, 0.5);
+    drawChip(c, W, H, W / 2, 50, 'AB = AC', chipStyle(ST_GOLD, { fs: 12 }));
+    var rA = clamp(0.26 * Math.min(E.dist(A, B), E.dist(A, C)), 18, 30);
+    var arcB = arcAt(c, B, A, C, rA, { fill: 'rgba(201,154,60,.24)', stroke: COL_GOLD, lw: 2.4 });
+    labelText(c, B.x + Math.cos(arcB.mid) * (rA + 13), B.y + Math.sin(arcB.mid) * (rA + 13), v.base + '°', { fs: 13, fg: COL_GOLD_DD, haloW: 5 });
+    var aC = clamp((p - 0.15) / 0.25, 0, 1);
+    if (aC > 0) {
+      var arcC = arcAt(c, C, A, B, rA, { fill: 'rgba(201,154,60,.24)', stroke: COL_GOLD, lw: 2.4, alpha: aC });
+      labelText(c, C.x + Math.cos(arcC.mid) * (rA + 13), C.y + Math.sin(arcC.mid) * (rA + 13), v.base + '°', { fs: 13, fg: COL_GOLD_DD, haloW: 5, alpha: aC });
+    }
+    var arcA = arcAt(c, A, B, C, rA, { fill: 'rgba(201,154,60,.24)', stroke: COL_GOLD, lw: 2.4 });
+    var aA = clamp((p - 0.5) / 0.25, 0, 1);
+    if (p <= 0) labelText(c, A.x + Math.cos(arcA.mid) * (rA + 15), A.y + Math.sin(arcA.mid) * (rA + 15), '?', { fs: 16, fg: COL_NAVY });
+    else labelText(c, A.x + Math.cos(arcA.mid) * (rA + 15), A.y + Math.sin(arcA.mid) * (rA + 15), Math.round(v.apex) + '°', { fs: 14.5, fg: COL_CORAL_D, haloW: 5, alpha: aA });
+    labelText(c, A.x - 24, A.y + 2, 'A', { fs: 15, weight: 900, fg: COL_NAVY, haloW: 5 });
+    labelText(c, B.x - 16, B.y + 18, 'B', { fs: 15, weight: 900, fg: COL_NAVY, haloW: 5 });
+    labelText(c, C.x + 16, C.y + 18, 'C', { fs: 15, weight: 900, fg: COL_NAVY, haloW: 5 });
+    if (p > 0.85) drawChip(c, W, H, W / 2, H - 20, '∠C = 68° → ∠A = 180° − 68° − 68° = 44°', chipStyle(ST_NAVY, { fs: 11.8 }));
+    else drawChip(c, W, H, W / 2, H - 20, '▶ 밑각 ∠C의 크기를 확인해 보세요', chipStyle(ST_PAPER, { fs: 11.8 }));
+  }
+
+  function figRightCong(c, W, H, mode, p) {
+    var w = 1.55, h = 1.2, gap = 0.7;
+    var C1 = { x: 0, y: 0 }, A1 = { x: w, y: 0 }, B1 = { x: 0, y: -h };
+    var F1 = { x: w + gap, y: 0 }, D1 = { x: 2 * w + gap, y: 0 }, E1 = { x: w + gap, y: -h };
+    var fit = fitPts(W, H, [C1, A1, B1, F1, D1, E1], 26, 80, 26, 112);
+    var C = fit(C1), A = fit(A1), B = fit(B1), F = fit(F1), D = fit(D1), Ep = fit(E1);
+    var tri1 = [A, B, C], tri2 = [D, Ep, F];
+    drawPoly(c, tri1, '#FFF9EC', COL_NAVY, 3.2);
+    drawPoly(c, tri2, '#FFF9EC', COL_NAVY, 3.2);
+    if (p > 0) {
+      var hl = clamp(p / 0.35, 0, 1);
+      drawPoly(c, tri1, null, 'rgba(201,154,60,.9)', 4.6, hl);
+      drawPoly(c, tri2, null, 'rgba(201,154,60,.9)', 4.6, hl);
+    }
+    var rs = clamp(0.17 * E.dist(A, C), 10, 18);
+    rightAngleMark(c, C, A, B, rs, COL_GOLD_D); rightAngleMark(c, F, D, Ep, rs, COL_GOLD_D);
+    // 빗변 AB = DE
+    tickOnSeg(c, A, B, 1, COL_CORAL_D, 7); tickOnSeg(c, D, Ep, 1, COL_CORAL_D, 7);
+    // 글자
+    var g1 = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+    var g2 = { x: (D.x + Ep.x + F.x) / 3, y: (D.y + Ep.y + F.y) / 3 };
+    var pairs = [[A, 'A', g1], [B, 'B', g1], [C, 'C', g1], [D, 'D', g2], [Ep, 'E', g2], [F, 'F', g2]];
+    pairs.forEach(function (t) {
+      var lp = outLabel(t[0], t[2].x, t[2].y, 20);
+      lp.y = clamp(lp.y, 12, H - 12);
+      labelText(c, lp.x, lp.y, t[1], { fs: 14.5, weight: 900, fg: COL_NAVY, haloW: 5 });
+    });
+    if (mode === 'rha') {
+      var arc1 = arcAt(c, B, A, C, 26, { fill: 'rgba(201,154,60,.26)', stroke: COL_GOLD, lw: 2.4 });
+      var arc2 = arcAt(c, Ep, D, F, 26, { fill: 'rgba(201,154,60,.26)', stroke: COL_GOLD, lw: 2.4 });
+      labelText(c, B.x + Math.cos(arc1.mid) * 42, B.y + Math.sin(arc1.mid) * 42, '∠B', { fs: 12, fg: COL_GOLD_DD });
+      labelText(c, Ep.x + Math.cos(arc2.mid) * 42, Ep.y + Math.sin(arc2.mid) * 42, '∠E', { fs: 12, fg: COL_GOLD_DD });
+      drawChip(c, W, H, W / 2, 50, '주어진 것: ∠C=∠F=90° · AB=DE · ∠B=∠E', chipStyle(ST_GOLD, { fs: 10.8 }));
+      drawChip(c, W, H, W / 2, H - 78, '빗변 AB = DE (H) · 예각 ∠B = ∠E (A)', chipStyle(ST_CORAL, { fs: 11.2, alpha: 0.35 + 0.65 * clamp(p * 2, 0, 1) }));
+      var st = ['① 직각(R): ∠C = ∠F = 90°', '② 빗변(H): AB = DE', '③ 한 예각(A): ∠B = ∠E', '⇒ RHA 합동!'];
+      proofSteps(c, W, H, st, p, COL_CORAL_D);
+    } else {
+      tickOnSeg(c, A, C, 2, COL_MINT_DD, 7); tickOnSeg(c, D, F, 2, COL_MINT_DD, 7);
+      drawChip(c, W, H, W / 2, 50, '주어진 것: ∠C=∠F=90° · AB=DE · AC=DF', chipStyle(ST_GOLD, { fs: 10.8 }));
+      drawChip(c, W, H, W / 2, H - 78, '빗변 AB = DE (H) · 다른 한 변 AC = DF (S)', chipStyle(ST_MINT, { fs: 11.2, alpha: 0.35 + 0.65 * clamp(p * 2, 0, 1) }));
+      var st2 = ['① 직각(R): ∠C = ∠F = 90°', '② 빗변(H): AB = DE', '③ 다른 한 변(S): AC = DF', '⇒ RHS 합동!'];
+      proofSteps(c, W, H, st2, p, COL_MINT_DD);
+    }
+  }
+  function proofSteps(c, W, H, steps, p, color) {
+    if (p <= 0) return;
+    var n = steps.length;
+    for (var i = 0; i < n; i++) {
+      var th = (i + 0.35) / n;
+      var al = clamp((p - th) / 0.18, 0, 1);
+      if (al <= 0) continue;
+      var last = i === n - 1;
+      labelText(c, W / 2, H - 58 + i * 15, steps[i], { fs: last ? 13.5 : 11.8, fg: last ? color : COL_INK, weight: last ? 900 : 800, alpha: al, haloW: 4 });
+    }
+  }
+
+  function figCircPos(c, W, H, v, p) {
+    var presets = [EX_CFG.presets.acute, EX_CFG.presets.right, EX_CFG.presets.obtuse];
+    var names = ['예각삼각형', '직각삼각형', '둔각삼각형'];
+    var answers = ['외심 O → 내부 ✓', '외심 O → 빗변의 중점 ✓', '외심 O → 외부 ✓'];
+    var ansCol = [COL_MINT_DD, COL_CORAL_D, COL_CORAL_D];
+    var rowH = (H - 46 - 30) / 3;
+    var leftW = Math.min(W * 0.46, rowH * 1.55);
+    for (var r = 0; r < 3; r++) {
+      var y0 = 46 + r * rowH;
+      var Aw = { x: presets[r][0][0], y: presets[r][0][1] }, Bw = { x: presets[r][1][0], y: presets[r][1][1] }, Cw = { x: presets[r][2][0], y: presets[r][2][1] };
+      var Ow = E.circumcenter(Aw, Bw, Cw), Rw = E.circumradius(Aw, Bw, Cw);
+      var all = [Aw, Bw, Cw, { x: Ow.x - Rw, y: Ow.y - Rw }, { x: Ow.x + Rw, y: Ow.y + Rw }];
+      var fit = fitBox(all, 8, y0, leftW, rowH, 8);
+      var A = fit(Aw), B = fit(Bw), C = fit(Cw), O = fit(Ow);
+      var rr2 = Rw * fit.s || (E.dist(O, A));
+      var al = p <= 0 ? 0 : clamp((p - r * 0.27) / 0.24, 0, 1);
+      if (al > 0) {
+        fillCircle(c, O.x, O.y, E.dist(O, A), 'rgba(239,108,87,.09)', null);
+        c.save(); c.globalAlpha *= al;
+        c.beginPath(); c.arc(O.x, O.y, E.dist(O, A), 0, Math.PI * 2); c.lineWidth = 2.2; c.strokeStyle = COL_CORAL; c.stroke();
+        c.restore();
+      }
+      c.save(); c.globalAlpha *= (p <= 0 ? 1 : 0.35 + 0.65 * al);
+      drawPoly(c, [A, B, C], '#FFF9EC', COL_NAVY, 2.8);
+      if (al > 0) {
+        drawDot(c, O.x, O.y, 5, COL_CORAL, '#FFFDF6');
+        labelText(c, O.x + 11, O.y - 11, 'O', { fs: 12.5, weight: 900, fg: COL_CORAL_D, alpha: al });
+      }
+      c.restore();
+      var tx = leftW + 14;
+      labelText(c, tx, y0 + rowH * 0.34, names[r], { fs: 13.5, weight: 900, fg: COL_NAVY, align: 'left' });
+      if (al <= 0) labelText(c, tx, y0 + rowH * 0.64, '외심 O는 어디?', { fs: 11.5, fg: COL_MUTED, align: 'left' });
+      else labelText(c, tx, y0 + rowH * 0.64, answers[r], { fs: 12.5, weight: 900, fg: ansCol[r], align: 'left', alpha: al });
+      if (r < 2) {
+        c.save(); c.beginPath(); c.moveTo(12, y0 + rowH); c.lineTo(W - 12, y0 + rowH);
+        c.setLineDash([4, 4]); c.lineWidth = 1; c.strokeStyle = 'rgba(22,39,63,.14)'; c.stroke(); c.restore();
+      }
+    }
+    drawChip(c, W, H, W / 2, H - 14, p > 0.9 ? '내심 I는 어느 삼각형에서나 항상 내부!' : '▶ 세 삼각형의 외심 위치를 확인해 보세요', chipStyle(p > 0.9 ? ST_MINT : ST_PAPER, { fs: 11.4 }));
+  }
+
+  function figCircAngle(c, W, H, v, p) {
+    var t = Math.tan(v.A * DEG / 2);
+    var Aw = { x: 0, y: -1 }, Bw = { x: -t, y: 0 }, Cw = { x: t, y: 0 };
+    var Ow = E.circumcenter(Aw, Bw, Cw), Rw = E.circumradius(Aw, Bw, Cw);
+    var fit = fitPts(W, H, [Aw, Bw, Cw, { x: Ow.x - Rw, y: Ow.y - Rw }, { x: Ow.x + Rw, y: Ow.y + Rw }], 34, 66, 34, 66);
+    var A = fit(Aw), B = fit(Bw), C = fit(Cw), O = fit(Ow);
+    var Rp = E.dist(O, A);
+    fillCircle(c, O.x, O.y, Rp, 'rgba(239,108,87,.075)', null);
+    c.save(); c.beginPath(); c.arc(O.x, O.y, Rp, 0, Math.PI * 2); c.lineWidth = 2.6; c.strokeStyle = COL_CORAL; c.stroke(); c.restore();
+    drawPoly(c, [A, B, C], '#FFF9EC', null);
+    drawPoly(c, [A, B, C], null, COL_NAVY, 3.2);
+    lineScreen(c, O, B, { color: COL_CORAL, lw: 2.4 });
+    lineScreen(c, O, C, { color: COL_CORAL, lw: 2.4 });
+    var rA = clamp(0.28 * Math.min(E.dist(A, B), E.dist(A, C)), 20, 34);
+    var arcA = arcAt(c, A, B, C, rA, { fill: 'rgba(201,154,60,.22)', stroke: COL_GOLD, lw: 2.4 });
+    labelText(c, A.x + Math.cos(arcA.mid) * (rA + 16), A.y + Math.sin(arcA.mid) * (rA + 16), v.A + '°', { fs: 13.5, fg: COL_GOLD_DD, haloW: 5 });
+    var rO = clamp(Rp * 0.55, 26, 46);
+    var aO = p <= 0 ? 0.4 : 1;
+    var arcO = arcAt(c, O, B, C, rO, { fill: 'rgba(239,108,87,.18)', stroke: COL_CORAL_D, lw: 2.6, alpha: aO });
+    if (p <= 0) labelText(c, O.x + Math.cos(arcO.mid) * (rO + 16), O.y + Math.sin(arcO.mid) * (rO + 16), '?', { fs: 16, fg: COL_CORAL_D });
+    else labelText(c, O.x + Math.cos(arcO.mid) * (rO + 16), O.y + Math.sin(arcO.mid) * (rO + 16), (2 * v.A) + '°', { fs: 15.5, weight: 900, fg: COL_CORAL_D, haloW: 5, alpha: clamp(p / 0.5, 0, 1) });
+    drawDot(c, O.x, O.y, 6, COL_CORAL, '#FFFDF6');
+    labelText(c, O.x + 12, O.y + 14, 'O', { fs: 14.5, weight: 900, fg: COL_CORAL_D, haloW: 5 });
+    var g = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+    [['A', A], ['B', B], ['C', C]].forEach(function (t2) {
+      var lp = outLabel(t2[1], g.x, g.y, 22); lp.y = clamp(lp.y, 14, H - 14);
+      labelText(c, lp.x, lp.y, t2[0], { fs: 15, weight: 900, fg: COL_NAVY, haloW: 5 });
+    });
+    drawChip(c, W, H, W / 2, H - 20, p > 0.6 ? '중심각 ∠BOC = 2 × 원주각 ∠A = 2 × 50° = 100°' : '▶ 외심 O에서 ∠BOC를 확인해 보세요', chipStyle(p > 0.6 ? ST_CORAL : ST_PAPER, { fs: 11.4 }));
+  }
+
+  function figInAngle(c, W, H, v, p) {
+    var t = Math.tan(v.A * DEG / 2);
+    var Aw = { x: 0, y: -1 }, Bw = { x: -t, y: 0 }, Cw = { x: t, y: 0 };
+    var Iw = E.incenter(Aw, Bw, Cw), rw = E.inradius(Aw, Bw, Cw);
+    var fit = fitPts(W, H, [Aw, Bw, Cw, { x: Iw.x - rw, y: Iw.y - rw }, { x: Iw.x + rw, y: Iw.y + rw }], 34, 66, 34, 66);
+    var A = fit(Aw), B = fit(Bw), C = fit(Cw), I = fit(Iw);
+    var rp = rw * fit.s;
+    fillCircle(c, I.x, I.y, rp, 'rgba(77,182,172,.13)', null);
+    c.save(); c.beginPath(); c.arc(I.x, I.y, rp, 0, Math.PI * 2); c.lineWidth = 2.6; c.strokeStyle = '#1F8A7E'; c.stroke(); c.restore();
+    drawPoly(c, [A, B, C], '#FFF9EC', null);
+    drawPoly(c, [A, B, C], null, COL_NAVY, 3.2);
+    lineScreen(c, B, I, { color: '#1F8A7E', lw: 2.4 });
+    lineScreen(c, C, I, { color: '#1F8A7E', lw: 2.4 });
+    var rA = clamp(0.28 * Math.min(E.dist(A, B), E.dist(A, C)), 20, 34);
+    var arcA = arcAt(c, A, B, C, rA, { fill: 'rgba(201,154,60,.22)', stroke: COL_GOLD, lw: 2.4 });
+    labelText(c, A.x + Math.cos(arcA.mid) * (rA + 16), A.y + Math.sin(arcA.mid) * (rA + 16), v.A + '°', { fs: 13.5, fg: COL_GOLD_DD, haloW: 5 });
+    // B, C 각의 절반임을 보여 주는 호
+    var arcB = arcAt(c, B, A, C, 22, { fill: 'rgba(201,154,60,.18)', stroke: COL_GOLD, lw: 2 });
+    var arcC2 = arcAt(c, C, A, B, 22, { fill: 'rgba(201,154,60,.18)', stroke: COL_GOLD, lw: 2 });
+    var rI = clamp(rp * 0.8, 22, 30);
+    var aI = p <= 0 ? 0.45 : 1;
+    var arcI = arcAt(c, I, B, C, rI, { fill: 'rgba(77,182,172,.22)', stroke: COL_MINT_DD, lw: 2.6, alpha: aI });
+    if (p <= 0) labelText(c, I.x + Math.cos(arcI.mid) * (rI + 15), I.y + Math.sin(arcI.mid) * (rI + 15), '?', { fs: 16, fg: COL_MINT_DD });
+    else labelText(c, I.x + Math.cos(arcI.mid) * (rI + 15), I.y + Math.sin(arcI.mid) * (rI + 15), Math.round(90 + v.A / 2) + '°', { fs: 15.5, weight: 900, fg: COL_MINT_DD, haloW: 5, alpha: clamp(p / 0.5, 0, 1) });
+    drawDot(c, I.x, I.y, 6, '#1F8A7E', '#FFFDF6');
+    labelText(c, I.x - 13, I.y + 14, 'I', { fs: 14.5, weight: 900, fg: COL_MINT_DD, haloW: 5 });
+    var g = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+    [['A', A], ['B', B], ['C', C]].forEach(function (t2) {
+      var lp = outLabel(t2[1], g.x, g.y, 22); lp.y = clamp(lp.y, 14, H - 14);
+      labelText(c, lp.x, lp.y, t2[0], { fs: 15, weight: 900, fg: COL_NAVY, haloW: 5 });
+    });
+    drawChip(c, W, H, W / 2, H - 20, p > 0.6 ? '∠BIC = 90° + ½∠A = 90° + 32° = 122°' : '▶ 내심 I에서 ∠BIC를 확인해 보세요', chipStyle(p > 0.6 ? ST_MINT : ST_PAPER, { fs: 11.4 }));
+  }
+
+  function figParaCond(c, W, H, v, p) {
+    var Aw = { x: -0.85, y: -0.55 }, Bw = { x: 0.85, y: -0.55 }, Cw = { x: 1.6, y: 0.9 }, Dw = { x: -1.6, y: 0.9 };
+    var fit = fitPts(W, H, [Aw, Bw, Cw, Dw], 40, 86, 40, 98);
+    var A = fit(Aw), B = fit(Bw), C = fit(Cw), D = fit(Dw);
+    var X = fit(E.diagInter(Aw, Cw, Bw, Dw));
+    var mACw = E.mid(Aw, Cw), mBDw = E.mid(Bw, Dw);
+    var mAC = fit(mACw), mBD = fit(mBDw);
+    drawPoly(c, [A, B, C, D], '#FFF9EC', null);
+    lineScreen(c, A, C, { color: COL_CORAL, lw: 2.6 });
+    lineScreen(c, B, D, { color: '#1F8A7E', lw: 2.6 });
+    drawPoly(c, [A, B, C, D], null, COL_NAVY, 3.2);
+    chevronOnSeg(c, A, B, 1, COL_NAVY, 7); chevronOnSeg(c, D, C, 1, COL_NAVY, 7);
+    tickOnSeg(c, A, D, 1, COL_GOLD_D, 7); tickOnSeg(c, B, C, 1, COL_GOLD_D, 7);
+    tickOnSeg(c, A, C, 2, COL_CORAL_D, 7); tickOnSeg(c, B, D, 2, COL_MINT_DD, 7);
+    drawDot(c, X.x, X.y, 4.4, COL_NAVY, '#FFFDF6');
+    var aM = clamp((p - 0.15) / 0.3, 0, 1);
+    if (aM > 0) {
+      c.save(); c.globalAlpha *= aM;
+      c.beginPath(); c.arc(mAC.x, mAC.y, 7, 0, Math.PI * 2); c.lineWidth = 2.6; c.strokeStyle = COL_CORAL_D; c.fillStyle = '#FFFDF6'; c.fill(); c.stroke();
+      c.beginPath(); c.arc(mBD.x, mBD.y, 7, 0, Math.PI * 2); c.lineWidth = 2.6; c.strokeStyle = COL_MINT_DD; c.fillStyle = '#FFFDF6'; c.fill(); c.stroke();
+      c.restore();
+    }
+    var g = { x: (A.x + B.x + C.x + D.x) / 4, y: (A.y + B.y + C.y + D.y) / 4 };
+    [['A', A], ['B', B], ['C', C], ['D', D]].forEach(function (t2) {
+      var lp = outLabel(t2[1], g.x, g.y, 21); lp.y = clamp(lp.y, 14, H - 14);
+      labelText(c, lp.x, lp.y, t2[0], { fs: 14.5, weight: 900, fg: COL_NAVY, haloW: 5 });
+    });
+    drawChip(c, W, H, W / 2, 50, 'AC = BD (대각선 길이 같음 ✓) · AB ∥ DC', chipStyle(ST_GOLD, { fs: 11.2 }));
+    if (p > 0.35) drawChip(c, W, H, W / 2, H - 46, '대각선의 중점(○)이 서로 달라요 → 서로 이등분 ✗', chipStyle(ST_CORAL, { fs: 11.2, alpha: aM }));
+    drawChip(c, W, H, W / 2, H - 20, p > 0.55 ? '✗ 대각선 길이가 같아도 평행사변형이 아니에요!' : '▶ 대각선이 서로를 이등분하는지 확인해 보세요', chipStyle(p > 0.55 ? ST_NAVY : ST_PAPER, { fs: 11.2 }));
+  }
+
+  function figSqCond(c, W, H, v, p) {
+    var e = easeInOut(clamp((p - 0.15) / 0.7, 0, 1));
+    var w = 6 + (4 - 6) * e, h = 4;
+    var Aw = { x: -w / 2, y: -h / 2 }, Bw = { x: w / 2, y: -h / 2 }, Cw = { x: w / 2, y: h / 2 }, Dw = { x: -w / 2, y: h / 2 };
+    var fit = fitPts(W, H, [{ x: -3.2, y: -2.2 }, { x: 3.2, y: 2.2 }], 40, 100, 40, 78);
+    var A = fit(Aw), B = fit(Bw), C = fit(Cw), D = fit(Dw);
+    drawPoly(c, [A, B, C, D], '#FFF9EC', COL_NAVY, 3.2);
+    rightAngleMark(c, A, B, D, 14, COL_GOLD_D); rightAngleMark(c, B, C, A, 14, COL_GOLD_D);
+    rightAngleMark(c, C, D, B, 14, COL_GOLD_D); rightAngleMark(c, D, A, C, 14, COL_GOLD_D);
+    var aEq = clamp((p - 0.6) / 0.2, 0, 1);
+    if (aEq > 0) {
+      tickOnSeg(c, A, B, 1, COL_MINT_DD, 8, aEq); tickOnSeg(c, B, C, 1, COL_MINT_DD, 8, aEq);
+      tickOnSeg(c, C, D, 1, COL_MINT_DD, 8, aEq); tickOnSeg(c, D, A, 1, COL_MINT_DD, 8, aEq);
+    }
+    var wTxt = (Math.abs(w - 4) < 0.02 ? '4cm' : E.fmt(w, 1) + 'cm');
+    labelText(c, (A.x + B.x) / 2, A.y + 20, wTxt, { fs: 13, fg: COL_NAVY, haloW: 5 });
+    labelText(c, A.x - 28, (A.y + D.y) / 2, '4cm', { fs: 13, fg: COL_NAVY, haloW: 5 });
+    var names = [['A', A], ['B', B], ['C', C], ['D', D]];
+    var g = { x: (A.x + B.x + C.x + D.x) / 4, y: (A.y + B.y + C.y + D.y) / 4 };
+    names.forEach(function (t2) {
+      var lp = outLabel(t2[1], g.x, g.y, 20); lp.y = clamp(lp.y, 14, H - 14);
+      labelText(c, lp.x, lp.y, t2[0], { fs: 14.5, weight: 900, fg: COL_NAVY, haloW: 5 });
+    });
+    drawChip(c, W, H, W / 2, 50, '직사각형: 네 각 직각 · 대각선 길이 같음', chipStyle(ST_GOLD, { fs: 11.4 }));
+    drawChip(c, W, H, W / 2, H - 20, p > 0.75 ? '이웃한 두 변이 같아짐 → 정사각형! (4cm × 4cm)' : '▶ 조건을 더하면 어떤 도형이 될까요?', chipStyle(p > 0.75 ? ST_MINT : ST_PAPER, { fs: 11.4 }));
+  }
+
+  function drawQuizFigure(c, W, H, view, p) {
+    if (view.type === 'isoAngle') figIsoAngle(c, W, H, view, p);
+    else if (view.type === 'rha') figRightCong(c, W, H, 'rha', p);
+    else if (view.type === 'rhs') figRightCong(c, W, H, 'rhs', p);
+    else if (view.type === 'circPos') figCircPos(c, W, H, view, p);
+    else if (view.type === 'circAngle') figCircAngle(c, W, H, view, p);
+    else if (view.type === 'inAngle') figInAngle(c, W, H, view, p);
+    else if (view.type === 'paraCond') figParaCond(c, W, H, view, p);
+    else if (view.type === 'sqCond') figSqCond(c, W, H, view, p);
+  }
+  function drawQuiz() {
+    if (state.tab !== 'quiz') return;
+    var cv = $('#cvQuiz');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var q = DATA.quiz[QZ.idx];
+    var p = QZ.confirming ? easeInOut(QZ.confirmP) : (QZ.played ? 1 : 0);
+    drawQuizFigure(m.ctx, m.W, m.H, q.view, p);
+  }
+
+  /* =====================================================================
+     탭 · 이벤트 · 루프
+     ===================================================================== */
+  function setTab(mode) {
+    state.tab = mode;
+    $$('.mtab').forEach(function (b) {
+      var sel = b.getAttribute('data-mode') === mode;
+      b.setAttribute('aria-selected', sel ? 'true' : 'false');
+      b.tabIndex = sel ? 0 : -1;
+    });
+    $('#panelExplore').hidden = mode !== 'explore';
+    $('#panelLab').hidden = mode !== 'lab';
+    $('#panelQuiz').hidden = mode !== 'quiz';
+    document.body.setAttribute('data-tab', mode);
+    if (mode === 'explore') { syncExUI(); drawExplore(); state.dirty.explore = false; }
+    if (mode === 'lab') { syncLabUI(); drawLab(); state.dirty.lab = false; }
+    if (mode === 'quiz') { renderQuiz(); drawQuiz(); state.dirty.quiz = false; }
+  }
+  function markDirtyAll() { state.dirty.explore = true; state.dirty.lab = true; state.dirty.quiz = true; }
+
+  function loop(now) {
+    if (EX.anim) {
+      EX.animP = clamp((now - EX.animT0) / 1600, 0, 1);
+      state.dirty.explore = true;
+      if (EX.animP >= 1) {
+        var kind = EX.anim;
+        EX.anim = null;
+        EX.animP = 1;
+        EX.played[kind] = true;
+        EX.soc = kind;
+        syncExUI();
+        showPill('#exPill', kind === 'circ' ? '외접원 완성! OA = OB = OC = R' : '내접원 완성! 세 변까지의 거리 = r', 'good', 2400);
+      }
+    }
+    if (LAB.seq) {
+      while (LAB.seq && LAB.seqIdx < LAB.seq.length && now - LAB.seqT0 >= LAB.seq[LAB.seqIdx].t) {
+        labStartAnim(LAB.seq[LAB.seqIdx].on);
+        LAB.seqIdx++;
+      }
+    }
+    if (LAB.anim) {
+      var A = LAB.anim;
+      var t = clamp((now - A.t0) / A.dur, 0, 1);
+      var e = easeInOut(t);
+      LAB.cur = {
+        p1: lerp(A.from.p1, A.to.p1, e),
+        theta: lerp(A.from.theta, A.to.theta, e),
+        b: lerp(A.from.b, A.to.b, e)
+      };
+      state.dirty.lab = true;
+      if (t >= 1) {
+        LAB.cur = { p1: A.to.p1, theta: A.to.theta, b: A.to.b };
+        LAB.anim = null;
+        var seqDone = false;
+        if (LAB.seq && LAB.seqIdx >= LAB.seq.length) { LAB.seq = null; LAB.playedSeq = true; seqDone = true; }
+        syncLabUI();
+        var kk = labKind();
+        showPill('#labPill', labPillFor(kk), kk === 'quad' ? 'bad' : 'good', 2400);
+      }
+    }
+    if (QZ.confirming) {
+      QZ.confirmP = clamp((now - QZ.confirmT0) / CONFIRM_DUR, 0, 1);
+      if (state.tab === 'quiz') state.dirty.quiz = true;
+      if (QZ.confirmP >= 1) {
+        QZ.confirming = false;
+        renderQuiz();
+      }
+    }
+    if (state.tab === 'explore' && state.dirty.explore) { drawExplore(); state.dirty.explore = false; }
+    if (state.tab === 'lab' && state.dirty.lab) { drawLab(); state.dirty.lab = false; }
+    if (state.tab === 'quiz' && state.dirty.quiz) { drawQuiz(); state.dirty.quiz = false; }
+    requestAnimationFrame(loop);
+  }
+
+  function wire() {
+    $$('.mtab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var tabs = $$('.mtab');
+        var i = tabs.indexOf(b);
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[ni].focus();
+        setTab(tabs[ni].getAttribute('data-mode'));
+      });
+    });
+
+    /* ① 삼각형 탐구 */
+    $('#exCard').addEventListener('click', function (e) {
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act || act.disabled) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'ex-preset') exSetPreset(act.getAttribute('data-v'));
+      else if (a === 'ex-circ') exToggleCirc();
+      else if (a === 'ex-inc') exToggleInc();
+      else if (a === 'ex-play-circ') exPlay('circ');
+      else if (a === 'ex-play-inc') exPlay('inc');
+      else if (a === 'ex-reset') exReset();
+      else if (a === 'ex-hint') exHint(parseInt(act.getAttribute('data-n'), 10));
+    });
+    var cvE = $('#cvExplore');
+    function exMapFromRect(r) {
+      var s = Math.min(r.width, r.height) / (2 * EX_CFG.viewHalf);
+      return { s: s, cx: r.width / 2, cy: r.height / 2 + EX_CY_OFF };
+    }
+    function exHit(e) {
+      var r = cvE.getBoundingClientRect(), mm = exMapFromRect(r);
+      var px = e.clientX - r.left - mm.cx, py = e.clientY - r.top - mm.cy;
+      var best = -1, bd = 30;
+      for (var i = 0; i < 3; i++) {
+        var d = Math.hypot(EX.pts[i].x * mm.s - px, EX.pts[i].y * mm.s - py);
+        if (d < bd) { bd = d; best = i; }
+      }
+      return best;
+    }
+    cvE.addEventListener('pointerdown', function (e) {
+      if (EX.anim) return;
+      var i = exHit(e);
+      if (i < 0) return;
+      EX.drag = i;
+      try { cvE.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+      e.preventDefault();
+      syncExUI();
+    });
+    cvE.addEventListener('pointermove', function (e) {
+      if (EX.drag < 0) return;
+      e.preventDefault();
+      var r = cvE.getBoundingClientRect(), mm = exMapFromRect(r);
+      var i = EX.drag;
+      var wx = (e.clientX - r.left - mm.cx) / mm.s, wy = (e.clientY - r.top - mm.cy) / mm.s;
+      var cand = { x: clamp(wx, -EX_CFG.bounds.x, EX_CFG.bounds.x), y: clamp(wy, -EX_CFG.bounds.y, EX_CFG.bounds.y) };
+      var tryPts = EX.pts.slice();
+      tryPts[i] = cand;
+      var snapped = exSnapCandidate(tryPts, i);
+      if (snapped) {
+        snapped[i].x = clamp(snapped[i].x, -EX_CFG.bounds.x, EX_CFG.bounds.x);
+        snapped[i].y = clamp(snapped[i].y, -EX_CFG.bounds.y, EX_CFG.bounds.y);
+        if (E.triOk(snapped[0], snapped[1], snapped[2], EX_CFG)) tryPts = snapped;
+      }
+      if (!E.triOk(tryPts[0], tryPts[1], tryPts[2], EX_CFG)) return;
+      EX.pts = tryPts;
+      exAfterMove();
+      syncExUI();
+    });
+    function exEndDrag(e) {
+      if (EX.drag < 0) return;
+      EX.drag = -1;
+      var g = exGeom();
+      if (g.type === 'right') showPill('#exPill', '직각! 외심 O는 빗변 ' + HYP_NAMES[g.rv] + '의 중점', 'good', 2000);
+      syncExUI();
+    }
+    cvE.addEventListener('pointerup', exEndDrag);
+    cvE.addEventListener('pointercancel', exEndDrag);
+    cvE.addEventListener('lostpointercapture', function () { if (EX.drag >= 0) { EX.drag = -1; syncExUI(); } });
+
+    /* ② 사각형 실험실 */
+    $('#labCard').addEventListener('click', function (e) {
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act || act.disabled) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'lab-cond') labToggle(parseInt(act.getAttribute('data-i'), 10));
+      else if (a === 'lab-play') labPlaySeq(performance.now());
+      else if (a === 'lab-reset') labReset();
+      else if (a === 'lab-hint') labHint(parseInt(act.getAttribute('data-n'), 10));
+    });
+
+    /* ③ 소크라테스 도전 */
+    $('#quizCard').addEventListener('click', function (e) {
+      var o = e.target.closest ? e.target.closest('[data-opt]') : null;
+      if (o) { if (!o.disabled) quizPick(o.getAttribute('data-opt')); return; }
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act || act.disabled) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'hint') quizHint(parseInt(act.getAttribute('data-n'), 10));
+      else if (a === 'confirm') quizConfirm();
+      else if (a === 'prev') loadQ(QZ.idx - 1);
+      else if (a === 'next') quizNext();
+      else if (a === 'review') { QZ.result = false; renderQuiz(); }
+      else if (a === 'restart') quizRestart();
+    });
+
+    window.addEventListener('resize', markDirtyAll);
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(function () { markDirtyAll(); });
+      ro.observe($('#cvExplore'));
+      ro.observe($('#cvLab'));
+      ro.observe($('#cvQuiz'));
+    }
+  }
+
+  function init() {
+    loadStars();
+    loadQ(0);
+    wire();
+    setTab('explore');
+    requestAnimationFrame(loop);
+  }
+
+  /* 테스트용 훅 (검수 스크립트에서만 사용) */
+  window.__m2 = {
+    E: E, DATA: DATA, EX: EX, LAB: LAB, QZ: QZ,
+    tab: function () { return state.tab; },
+    setTab: setTab,
+    busy: function () { return !!(EX.anim || LAB.anim || LAB.seq || QZ.confirming); },
+    animKind: function () { return EX.anim ? ('ex-' + EX.anim) : (LAB.anim || LAB.seq) ? 'lab' : (QZ.confirming ? 'quiz' : null); },
+    exGeom: exGeom,
+    exPreset: exSetPreset, exToggleCirc: exToggleCirc, exToggleInc: exToggleInc,
+    exPlay: exPlay, exReset: exReset, exHint: exHint,
+    exScreenOf: function (i) {
+      var cv = $('#cvExplore'); var r = cv.getBoundingClientRect();
+      var s = Math.min(r.width, r.height) / (2 * EX_CFG.viewHalf);
+      var p = EX.pts[i];
+      return { x: r.left + r.width / 2 + p.x * s, y: r.top + r.height / 2 + EX_CY_OFF + p.y * s };
+    },
+    exWorldOf: function (clientX, clientY) {
+      var cv = $('#cvExplore'); var r = cv.getBoundingClientRect();
+      var s = Math.min(r.width, r.height) / (2 * EX_CFG.viewHalf);
+      return { x: (clientX - r.left - r.width / 2) / s, y: (clientY - r.top - r.height / 2 - EX_CY_OFF) / s };
+    },
+    exSetPts: function (arr) { EX.pts = arr.map(function (p) { return { x: p[0], y: p[1] }; }); exAfterMove(); syncExUI(); },
+    labToggle: labToggle, labPlay: labPlaySeq, labReset: labReset, labHint: labHint,
+    labVerts: labCurVerts,
+    labProps: function () { return E.quadProps(labCurVerts()); },
+    labScreenOf: labScreenOf,
+    quizPick: quizPick, quizHint: quizHint, quizConfirm: quizConfirm, quizNext: quizNext,
+    loadQ: loadQ, quizRestart: quizRestart
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
