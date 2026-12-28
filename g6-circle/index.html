@@ -1,0 +1,1866 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF3E2">
+<title>21math 원의 넓이 실험실 · 초6</title>
+<meta name="description" content="원을 굴려 원주율을 확인하고, 피자 조각처럼 잘라 붙여 원의 넓이 공식을 스스로 발견하는 초6 수학 6-2 「원의 넓이」 인터랙티브 학습 실험실. 21math 이원수학.">
+<style>
+/* 21math 이원수학 · 초6 「원의 넓이」 실험실 (6-2)
+   ─ 화면의 재료: 따뜻한 크림빛 책상 위에 놓인 "원판과 피자 조각, 줄자".
+     원주 = 코랄(#EF6C57), 반지름 = 민트(#1F8A7E), 지름 = 골드(#B0802A),
+     카드는 설명 쪽지(#FFFDF6), 글씨는 21math 네이비(#16273F). */
+:root{
+  color-scheme: light;
+  --bg:#FBF3E2; --bg-2:#F7EAD1;
+  --paper:#FFFDF6; --paper-2:#FFFAEC; --sheet:#FFFFFF;
+  --ink:#16273F; --ink-2:#3A4A62; --muted:#5B687C;
+  --gold:#C99A3C; --gold-d:#8E6A1C; --navy:#16273F;
+  --mint:#4DB6AC; --mint-l:#80CBC4; --butter:#F4B942; --butter-l:#FFE082;
+  --coral:#EF6C57; --coral-d:#C2452F;
+  --line:rgba(22,39,63,.13); --line-2:rgba(22,39,63,.26);
+  --ok:#0C7457; --ok-bg:#E3F4ED; --ok-ln:rgba(12,116,87,.42);
+  --bad:#A8331E; --bad-bg:#FDECE6; --bad-ln:rgba(184,61,39,.35);
+  --sh:0 1px 0 rgba(22,39,63,.03), 0 16px 34px -26px rgba(22,39,63,.55);
+  --sh-soft:0 1px 0 rgba(22,39,63,.03), 0 8px 20px -16px rgba(22,39,63,.5);
+  --r:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(rgba(201,154,60,.14) 1px, transparent 1.3px), linear-gradient(180deg,#FCF5E6 0%,#F9EFD9 100%);
+  background-size:20px 20px, 100% 100%;background-attachment:fixed;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid rgba(22,39,63,.45);outline-offset:2px}
+.app{max-width:1080px;margin:0 auto;min-height:100dvh;padding:0 10px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+
+/* ---------- topbar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 2px 6px}
+.bmark{width:36px;height:36px;border-radius:11px;background:var(--navy);color:#F3C873;display:grid;place-items:center;font-family:'Jua','Pretendard',sans-serif;font-weight:900;font-size:17px;letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);flex:none}
+.btxt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.btxt b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.btxt i{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-chip{margin-left:auto;font-size:11px;font-weight:800;color:var(--gold-d);background:rgba(201,154,60,.13);border:1px solid rgba(201,154,60,.34);padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media (max-width:379px){.top-chip{display:none}}
+
+/* ---------- mode tabs ---------- */
+.modebar{position:sticky;top:0;z-index:40;display:flex;gap:6px;padding:8px 3px 9px;margin:0 -3px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(251,243,226,0))}
+.mtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 3px;border-radius:15px;border:1px solid var(--line);background:rgba(255,253,246,.86);color:var(--ink-2);font-weight:800;font-size:13px;line-height:1.15;cursor:pointer;min-width:0;box-shadow:var(--sh-soft);transition:background .15s,color .15s,box-shadow .15s,transform .1s}
+.mtab:active{transform:scale(.98)}
+.mtab b{white-space:nowrap;font-weight:800}
+.mtab small{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mtab[aria-selected="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy);box-shadow:0 8px 16px -10px rgba(10,22,34,.85)}
+.mtab[aria-selected="true"] small{color:#C7D3E1}
+@media (max-width:359px){.mtab{font-size:11.5px;padding:6px 2px}.mtab small{display:none}.mtab b{white-space:normal;word-break:keep-all;line-height:1.2}}
+
+/* ---------- layout ---------- */
+.panel{min-width:0}
+.grid{display:flex;flex-direction:column;gap:12px;min-width:0}
+.col-stage,.col-card{min-width:0;display:flex;flex-direction:column;gap:10px}
+@media (min-width:860px){
+  .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:start}
+  .col-stage{position:sticky;top:64px}
+}
+
+/* ---------- stage ---------- */
+.stage{
+  position:relative;border-radius:22px;overflow:hidden;
+  width:100%;max-width:470px;margin:0 auto;
+  height:clamp(300px, 86vw, 470px);
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.95) 0%, rgba(255,250,238,.5) 42%, rgba(255,250,238,0) 70%),
+    linear-gradient(168deg,#FFFBF1 0%, #FBF1DB 58%, #F5E6C8 100%);
+  border:1px solid rgba(201,154,60,.32);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -14px 26px -22px rgba(150,110,40,.35), 0 16px 30px -24px rgba(22,39,63,.5);
+  user-select:none;-webkit-user-select:none;
+}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+@media (min-width:860px){ .stage{height:470px} }
+
+.stagebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:470px;width:100%;margin:0 auto;padding:0 2px}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;background:rgba(255,253,246,.8);border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 7px}
+.lg i{display:inline-block;flex:none}
+.lg-r{width:16px;height:0;border-top:4px solid #1F8A7E;border-radius:2px;position:relative}
+.lg-d{width:20px;height:0;border-top:4px solid #B0802A;border-radius:2px}
+.lg-c{width:20px;height:5px;border-radius:3px;background:var(--coral)}
+.lg-sliceA{width:12px;height:12px;border-radius:3px;background:#F4A48F;border:1.5px solid #C2452F}
+.lg-sliceB{width:12px;height:12px;border-radius:3px;background:#7DCBC2;border:1.5px solid #1F8A7E}
+.stage-tip{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:4px}
+.stage-tip b{color:var(--ink);font-weight:800}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 15px;box-shadow:var(--sh);min-width:0}
+.ctitle{margin:0 0 6px;font-family:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;font-weight:400;font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--navy);display:flex;align-items:center;gap:8px}
+.ctitle .cn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#F6D58F;font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:800;flex:none}
+.body{font-size:13.8px;line-height:1.68;color:var(--ink-2);margin:0}
+.body b{color:var(--ink)}
+.body + .body{margin-top:7px}
+.hl{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%, rgba(255,224,130,.75) 62%);padding:0 1px}
+
+/* problem slip */
+.problem{background:var(--paper-2);border:1px dashed rgba(201,154,60,.5);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.problem .ptag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--gold-d);letter-spacing:.02em;margin-bottom:3px}
+.problem p{margin:0;font-size:13px;line-height:1.62;color:var(--ink)}
+.problem p b{font-weight:800}
+@media (max-width:360px){.problem p{font-size:12.5px}}
+.qask{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(22,39,63,.055);font-size:12.8px;font-weight:700;color:var(--ink-2)}
+.qask b{color:var(--navy);font-weight:800;font-size:13.2px}
+.qask .k{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:7px;padding:2px 7px;white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;box-shadow:var(--sh-soft);transition:transform .1s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#FBF3E2;box-shadow:0 10px 18px -12px rgba(10,22,34,.9)}
+.btn.primary:disabled{background:#B9C1CD;border-color:#B9C1CD;box-shadow:none;cursor:default}
+.btn.gold{background:#FFE9B8;border-color:rgba(201,154,60,.55);color:var(--gold-d)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn-row.tight{margin-top:8px;gap:6px}
+.btn-row.tight .btn{flex:1;min-width:0;padding:0 8px;font-size:12.5px}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,246,.9);font-weight:800;font-size:12.5px;color:var(--ink-2);cursor:pointer;box-shadow:var(--sh-soft);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#FBF3E2;border-color:var(--navy)}
+.chip svg{flex:none;display:block}
+
+/* bubble */
+.bubble{display:flex;gap:9px;align-items:flex-start;margin-top:10px;padding:10px 11px;border-radius:15px 15px 15px 5px;background:#fff;border:1.5px solid var(--line-2);box-shadow:var(--sh-soft);animation:pop .22s ease}
+.bubble.ok{background:var(--ok-bg);border-color:var(--ok-ln)}
+.bubble.bad{background:#FFF7EC;border-color:rgba(201,154,60,.55)}
+.bubble .mascot{flex:none;width:40px;height:40px}
+.bubble .bwrap{min-width:0;flex:1}
+.bubble p{margin:0;font-size:13.3px;line-height:1.6;color:var(--ink)}
+.bubble p b{font-weight:800}
+.bubble .bt{font-size:11.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:1px}
+.bubble .obs{margin-top:7px;padding:8px 9px;border-radius:11px;background:rgba(12,116,87,.09);border:1px solid rgba(12,116,87,.25);font-size:12.8px;line-height:1.58;color:#0B5A45;animation:pop .2s ease}
+.bubble .obs b{color:#084534}
+.bubble .thinkbtn{margin-top:8px}
+@keyframes pop{from{transform:scale(.96) translateY(4px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- mini-box ---------- */
+.mini-box{border:1px solid var(--line);background:var(--paper-2);border-radius:14px;padding:9px 10px 10px;margin-top:11px;min-width:0}
+.cbox-h{display:flex;align-items:baseline;gap:5px;margin:0 1px 6px}
+.cbox-h b{font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap}
+.cbox-h span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body.small{font-size:12.7px;line-height:1.55}
+.estrow{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}
+.estrow input[type="range"]{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--navy);cursor:pointer;margin:0}
+.estval{flex:none;min-width:54px;text-align:center;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:var(--navy);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:5px 6px}
+.readout{margin-top:9px;padding:9px 11px;border-radius:12px;background:rgba(22,39,63,.055);font-size:12.8px;line-height:1.6;font-weight:600;color:var(--ink);min-height:44px}
+.readout b{font-weight:800;color:var(--navy)}
+.readout.warn{background:#FFF3D9;border:1px solid rgba(201,154,60,.55);color:#7A5A10}
+.readout.good{background:var(--ok-bg);border:1px solid var(--ok-ln);color:#0B5A45}
+.estmsg{margin-top:9px;padding:9px 11px;border-radius:12px;background:#FFF8E3;border:1px solid rgba(201,154,60,.55);font-size:13px;line-height:1.55;font-weight:700;color:var(--ink);animation:pop .22s ease}
+.estmsg b{color:var(--navy);font-weight:800;font-size:14.5px}
+.estmsg.good{background:var(--ok-bg);border-color:var(--ok-ln);color:#0B5A45}
+.estmsg.good b{color:#084534}
+.estmsg.warn{background:#FFF3D9;border-color:rgba(201,154,60,.55);color:#7A5A10}
+
+/* ---------- progress (quiz) ---------- */
+.qprog{display:flex;align-items:center;gap:8px;padding:2px 2px 0;max-width:470px;width:100%;margin:0 auto}
+.qprog-txt{font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.stars{display:flex;gap:4px;margin-left:auto}
+.star{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:rgba(255,253,246,.9);display:grid;place-items:center;font-size:13px;font-weight:800;color:#677385;position:relative}
+.star.on{background:#FFF3D0;border-color:rgba(201,154,60,.6);color:#C08A15}
+.star.cur{box-shadow:0 0 0 2.5px var(--navy)}
+.star.pop{animation:starpop .5s ease}
+@keyframes starpop{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-10deg)}100%{transform:scale(1)}}
+@media (max-width:359px){ .star{width:24px;height:24px;font-size:11.5px} }
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.qtag{font-size:11.5px;font-weight:800;color:var(--gold-d);background:rgba(201,154,60,.14);border:1px solid rgba(201,154,60,.38);border-radius:999px;padding:3px 9px}
+.qtag.reverse{color:#B0503B;background:rgba(239,108,87,.12);border-color:rgba(239,108,87,.4)}
+.qtitle{font-family:'Jua','Pretendard',sans-serif;font-size:17px;color:var(--navy);line-height:1.2}
+.qstory{margin:0;font-size:13.8px;line-height:1.66;color:var(--ink)}
+.qstory b{font-weight:800}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:7px 6px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;box-shadow:var(--sh-soft);transition:transform .08s,border-color .12s,background .12s}
+.opt:active{transform:scale(.98)}
+.opt .okey{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#F6D58F;font-size:11.5px;font-weight:800;display:grid;place-items:center;line-height:1}
+.opt.tried{border-color:var(--bad-ln);background:var(--bad-bg)}
+.opt.tried .okey{background:var(--bad)}
+.opt.tried::after{content:'다시 생각';position:absolute;right:6px;top:7px;font-size:10px;font-weight:800;color:var(--bad);background:#fff;border:1px solid var(--bad-ln);border-radius:999px;padding:1px 6px}
+.opt.ok{border-color:var(--ok-ln);background:var(--ok-bg);box-shadow:0 0 0 2.5px rgba(12,116,87,.25)}
+.opt.ok .okey{background:var(--ok)}
+.opt.ok::after{content:'정답 ✓';position:absolute;right:6px;top:7px;font-size:10px;font-weight:800;color:var(--ok);background:#fff;border:1px solid var(--ok-ln);border-radius:999px;padding:1px 6px}
+.opt:disabled{cursor:default}
+.opts.text{grid-template-columns:1fr;gap:7px}
+.opt.textopt{flex-direction:row;align-items:center;justify-content:flex-start;min-height:50px;padding:8px 12px 8px 42px;text-align:left;font-size:13.5px;font-weight:800;color:var(--ink)}
+.opt.textopt .okey{left:9px;top:50%;transform:translateY(-50%)}
+.opt.textopt.tried::after,.opt.textopt.ok::after{top:50%;transform:translateY(-50%)}
+@media (max-width:359px){ .opt.textopt{font-size:12.8px;padding-left:38px} }
+
+.hintbar{display:flex;gap:6px;margin-top:10px}
+.hbtn{flex:1;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-weight:800;font-size:12.3px;color:var(--ink-2);cursor:pointer;white-space:nowrap;box-shadow:var(--sh-soft)}
+.hbtn:disabled{opacity:.42;cursor:default;box-shadow:none}
+.hbtn[aria-expanded="true"]{background:#FFF3D6;border-color:rgba(201,154,60,.6);color:var(--gold-d)}
+.hintbox{margin-top:8px;border-radius:14px;border:1px solid rgba(201,154,60,.45);background:#FFFAEA;padding:10px 11px;animation:pop .22s ease}
+.hintbox h4{margin:0 0 4px;font-size:12px;font-weight:800;color:var(--gold-d);display:flex;align-items:center;gap:6px}
+.hintbox h4 span{font-size:10.5px;background:var(--gold-d);color:#fff;border-radius:6px;padding:1px 6px}
+.hintbox p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+
+.confirmbar{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.confirmbar .btn{flex:1;min-width:170px}
+.confirmbar .cnote{flex-basis:100%;font-size:11.8px;color:var(--muted);font-weight:600;line-height:1.5}
+
+.result{text-align:center;padding:4px 0 2px}
+.result .mascot{width:76px;height:76px;margin:0 auto 2px;display:block}
+.result .big{font-family:'Jua','Pretendard',sans-serif;font-size:25px;color:var(--navy);line-height:1.25;margin:4px 0 2px}
+.result p{text-align:left}
+.result .stars-big{font-size:24px;letter-spacing:2px;color:#D39A17;line-height:1.3}
+.result .rstats{display:flex;justify-content:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.rstat{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:92px}
+.rstat span{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.rstat b{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.sr-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+
+.discov{margin-top:10px;border-radius:14px;border:1.5px solid rgba(201,154,60,.6);background:linear-gradient(180deg,#FFF8E3,#FFEFC4);padding:11px 12px;text-align:left;animation:pop .25s ease}
+.discov .dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--gold-d);margin-bottom:3px}
+.discov p{margin:0;font-size:13.4px;line-height:1.62;font-weight:700;color:var(--ink)}
+.discov .eq{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:16px;color:var(--navy);margin-top:4px;line-height:1.4}
+.dsub{margin:6px 0 0;font-size:12.8px;line-height:1.55;font-weight:700;color:var(--ink-2)}
+.dsub b{color:var(--ink)}
+.qnav{display:flex;gap:8px;margin-top:10px}
+.qnav .btn{flex:1}
+
+/* =====================================================================
+   초6 원의 넓이 실험실 전용
+   ===================================================================== */
+.stage-hud{position:absolute;left:9px;top:9px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:none;max-width:calc(100% - 18px)}
+.hud-item{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--ink-2);background:rgba(255,253,246,.93);border:1px solid var(--line);border-radius:999px;padding:4px 9px 4px 8px;white-space:nowrap;box-shadow:var(--sh-soft);transition:opacity .15s}
+.hud-item i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.hud-r i{background:#1F8A7E}
+.hud-d i{background:#C99A3C}
+.hud-c i{background:var(--coral)}
+.hud-item b{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:15.5px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+@media (max-width:359px){.hud-item{font-size:10.3px;padding:4px 7px 4px 6px}.hud-item b{font-size:13.5px}.stage-hud{gap:4px}}
+
+.stage-pill{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);background:#FFF3D0;border:1.5px solid rgba(201,154,60,.7);color:#7A5A10;font-weight:800;font-size:12.3px;line-height:1.35;padding:6px 12px;border-radius:14px;text-align:center;box-shadow:0 6px 14px -10px rgba(22,39,63,.5);pointer-events:none;animation:pop .22s ease}
+.stage-pill.good{background:var(--ok-bg);border-color:var(--ok-ln);color:#0B5A45}
+.stage-pill.bad{background:#FFF7EC;border-color:rgba(201,154,60,.7);color:#8A4A12}
+
+/* 슬라이더 라벨 */
+.sld-lab{flex:none;min-width:56px;font-size:12px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+@media (max-width:359px){.sld-lab{min-width:48px;font-size:11.3px}}
+.ex-slider{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--navy);cursor:pointer;margin:0}
+
+/* 분할 수 눈금 라벨 */
+.ticks4{display:flex;justify-content:space-between;margin:0 60px 0 65px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2}
+@media (max-width:359px){.ticks4{margin:0 54px 0 54px}}
+
+/* 원주율 고르기 + 비교표 */
+.pichip{font-size:13px;padding:0 13px}
+.pichip b{font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:15px}
+.pi-table{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.pit-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.6);font-size:12px;font-weight:700;color:var(--ink-2);line-height:1.4}
+.pit-row.sel{border-color:rgba(201,154,60,.7);background:#FFF8E3;box-shadow:0 0 0 1.5px rgba(201,154,60,.28)}
+.pit-pi{flex:none;font-weight:800;color:#fff;background:#8A7A5C;border-radius:7px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.pit-row.sel .pit-pi{background:var(--navy)}
+.pit-calc{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.pit-diff{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pit-row.sel .pit-diff{color:var(--gold-d)}
+@media (max-width:359px){.pit-row{font-size:11.3px;padding:5px 7px}.pit-diff{font-size:10.2px}}
+
+/* 실시간 읽기 줄 */
+.readout .rd-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.readout .rd-line + .rd-line{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(22,39,63,.14)}
+.rd-k{font-size:10.5px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;white-space:nowrap;flex:none}
+.rd-k-r{background:#1F8A7E}
+.rd-k-d{background:#B0802A}
+.rd-k-c{background:var(--coral-d)}
+.rd-k-n{background:var(--navy)}
+.readout .rd-line b{font-size:15px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.rd-note{font-size:11.5px;font-weight:600;color:var(--muted)}
+.rd-eq{font-variant-numeric:tabular-nums}
+
+/* 실험실: 정사각형 어림 비교 토글 (전체 너비) */
+.tgl{flex:1;min-width:0;min-height:54px;display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;column-gap:6px;padding:5px 6px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;color:#677385;font-weight:800;cursor:pointer;box-shadow:var(--sh-soft);transition:background .15s,border-color .15s,color .15s,transform .1s}
+.tgl:active{transform:scale(.98)}
+.tgl i{width:14px;height:14px;border-radius:4px;border:2.5px solid currentColor;display:block}
+.tgl b{font-size:13.5px;white-space:nowrap}
+.tgl small{grid-column:1 / -1;font-size:10.3px;font-weight:700;white-space:nowrap;text-align:center;line-height:1.3}
+.tgl.tgl-area[aria-pressed="true"]{background:#E6F5F1;border-color:rgba(31,138,126,.72);color:#0C5B52}
+.tgl.tgl-area[aria-pressed="true"] i{background:var(--mint);border-color:#1F8A7E}
+.tgl[aria-pressed="false"]{background:rgba(255,253,246,.55);box-shadow:none;border-style:dashed}
+.tgl[aria-pressed="false"] i{background:transparent}
+.tgl-wide{width:100%}
+
+/* 발견 카드 */
+.discov .eq{margin-top:5px}
+.discov .dgrid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.discov .dline{font-size:12.8px;font-weight:700;color:var(--ink-2);line-height:1.5}
+.discov .dline b{color:var(--navy);font-weight:800}
+
+/* 실험실 안내 캡션 */
+.lab-lead{font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.55;margin-top:8px}
+.lab-lead b{color:var(--navy)}
+
+</style>
+</head>
+<body data-tab="explore">
+<div class="app">
+  <header class="topbar">
+    <span class="bmark" aria-hidden="true">21</span>
+    <span class="btxt"><b>21math 이원수학</b><i>원의 넓이 실험실 · 초6 · 6-2</i></span>
+    <span class="top-chip">원주율 · 잘라 붙이기</span>
+  </header>
+
+  <nav class="modebar" role="tablist" aria-label="활동 고르기">
+    <button class="mtab" type="button" role="tab" id="tabExplore" data-mode="explore" aria-selected="true" aria-controls="panelExplore"><b>① 원주·원주율 탐구</b><small>원 한 바퀴 굴리기</small></button>
+    <button class="mtab" type="button" role="tab" id="tabLab" data-mode="lab" aria-selected="false" aria-controls="panelLab" tabindex="-1"><b>② 피자 조각 실험실</b><small>잘라 붙여 발견</small></button>
+    <button class="mtab" type="button" role="tab" id="tabQuiz" data-mode="quiz" aria-selected="false" aria-controls="panelQuiz" tabindex="-1"><b>③ 소크라테스 도전</b><small>8문제 · 별 스탬프</small></button>
+  </nav>
+
+  <!-- ================= ① 원주·원주율 탐구 ================= -->
+  <section class="panel" id="panelExplore" role="tabpanel" aria-labelledby="tabExplore">
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvExplore" aria-label="줄자 위에서 원을 한 바퀴 굴려 원주를 확인하는 실험 그림 — 지름의 3배 조금 넘게 굴러가요"></canvas>
+          <div class="stage-hud" id="exHud">
+            <span class="hud-item hud-r" id="hudR"><i></i>반지름 <b id="hudRVal">2cm</b></span>
+            <span class="hud-item hud-d" id="hudD"><i></i>지름 <b id="hudDVal">4cm</b></span>
+            <span class="hud-item hud-c" id="hudC"><i></i>원주 <b id="hudCVal">12.56cm</b></span>
+          </div>
+        </div>
+        <div class="stagebar">
+          <span class="lg"><i class="lg-r"></i>반지름</span>
+          <span class="lg"><i class="lg-d"></i>지름</span>
+          <span class="lg"><i class="lg-c"></i>원주(굴러간 자국)</span>
+          <span class="stage-tip" id="exTip">▶ 버튼으로 굴려 보세요</span>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="exCard">
+          <h3 class="ctitle"><span class="cn">1</span>원주·원주율 탐구</h3>
+          <p class="body">원을 줄자 위에서 <b>한 바퀴</b> 굴려 보세요. 굴러간 자국이 원의 <span class="hl">원주</span>예요. 원주는 지름의 몇 배쯤 될까요? 먼저 어림해 보고 직접 굴려서 확인해요!</p>
+          <div id="exSoc" aria-live="polite"></div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>원의 지름 정하기</b><span>2cm ~ 10cm</span></div>
+            <div class="estrow">
+              <span class="sld-lab">지름</span>
+              <input type="range" id="exD" class="ex-slider" min="2" max="10" step="1" value="4" aria-label="원의 지름">
+              <output class="estval" id="exDVal" for="exD">4cm</output>
+            </div>
+          </div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>원주율 π 고르기</b><span>계산값을 실제 굴러간 거리와 견주어 봐요</span></div>
+            <div class="chips" id="exPis" role="group" aria-label="원주율 고르기"></div>
+            <div class="pi-table" id="exPiTable"></div>
+          </div>
+
+          <div class="readout" id="exRead" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="exPlay" data-act="ex-play">▶ 원 한 바퀴 굴리기</button>
+            <button type="button" class="btn small" id="exReset" data-act="ex-reset">↺ 처음으로</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ② 피자 조각 잘라 붙이기 실험실 ================= -->
+  <section class="panel" id="panelLab" role="tabpanel" aria-labelledby="tabLab" hidden>
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvLab" aria-label="원을 똑같은 피자 조각으로 잘라 교차로 이어 붙여 직사각형에 가까워지는 모습을 보여 주는 실험 그림"></canvas>
+          <div class="stage-pill" id="labPill" hidden></div>
+        </div>
+        <div class="stagebar" id="labBar">
+          <span class="lg"><i class="lg-sliceA"></i>위로 향한 조각</span>
+          <span class="lg"><i class="lg-sliceB"></i>아래로 향한 조각</span>
+          <span class="stage-tip" id="labTip">▶ 잘라 붙이기</span>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="labCard">
+          <h3 class="ctitle"><span class="cn">2</span>피자 조각 잘라 붙이기 실험실</h3>
+          <p class="body">원을 피자처럼 똑같이 잘라 한 줄로 이어 붙여 보세요. 어떤 모양에 가까워질까요? 이어 붙인 모양의 <span class="hl">가로</span>와 <span class="hl">세로</span>가 원의 어디가 되는지 살펴보세요.</p>
+          <div id="labBubble" aria-live="polite"></div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>몇 조각으로 자를까요?</b><span>잘게 자를수록 직사각형에 가까워져요</span></div>
+            <div class="estrow">
+              <span class="sld-lab">조각 수</span>
+              <input type="range" id="labN" class="ex-slider" min="0" max="3" step="1" value="0" aria-label="분할 수">
+              <output class="estval" id="labNVal" for="labN">8등분</output>
+            </div>
+            <div class="ticks4" aria-hidden="true"><span>8</span><span>16</span><span>32</span><span>64</span></div>
+          </div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>잘라 붙인 정도</b><span>손으로도 움직여 보세요</span></div>
+            <div class="estrow">
+              <span class="sld-lab">진행</span>
+              <input type="range" id="labProg" class="ex-slider" min="0" max="100" step="1" value="0" aria-label="잘라 붙이기 진행">
+              <output class="estval" id="labProgVal" for="labProg">0%</output>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="labPlay" data-act="lab-play">▶ 잘라 붙이기</button>
+            <button type="button" class="btn small" id="labReset" data-act="lab-reset">↺ 원 모양으로</button>
+          </div>
+
+          <div class="mini-box">
+            <div class="cbox-h"><b>정사각형으로 어림 비교</b><span>원의 넓이가 어느 사이에 있을까요?</span></div>
+            <button type="button" class="tgl tgl-area tgl-wide" id="labSq" data-act="lab-squares" aria-pressed="false"><i></i><b>정사각형 어림 비교</b><small>안 사각형 2r² · 밖 사각형 4r²</small></button>
+          </div>
+
+          <div class="readout" id="labRead" aria-live="polite"></div>
+          <div id="labDiscov"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ③ 소크라테스 도전 ================= -->
+  <section class="panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+    <div class="grid">
+      <div class="col-stage">
+        <div class="stage">
+          <canvas id="cvQuiz" aria-label="문제의 원 그림 — 직접 확인해 보기로 원주와 넓이를 확인할 수 있어요"></canvas>
+          <div class="stage-pill" id="quizPill" hidden></div>
+        </div>
+        <div class="stagebar">
+          <span class="stage-tip" id="quizStageNote" style="margin-left:0">그림을 보며 생각해 보세요</span>
+        </div>
+        <div class="qprog">
+          <span class="qprog-txt" id="qProgTxt">문제 1 / 8</span>
+          <div class="stars" id="qStars" aria-label="별 스탬프"></div>
+        </div>
+      </div>
+      <div class="col-card">
+        <div class="card" id="quizCard"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>window.G6CIRCLE_DATA = {"explore":{"dMin":2,"dMax":10,"dDefault":4,"piOptions":[3,3.1,3.14],"piDefault":3.14,"ratioText":"3.14159…"},"lab":{"r":5,"pi":3.14,"slices":[8,16,32,64],"nDefault":8},"quiz":[{"id":1,"tag":"반지름 vs 지름","tagCls":"reverse","title":"반지름이 4cm인 원의 원주","story":"반지름이 <b>4cm</b>인 원이 있어요. 이 원의 <b>원주</b>(한 바퀴의 길이)는 얼마일까요? (원주율은 3.14로 계산해요)","ask":"원주","options":[{"key":"A","text":"25.12cm","why":"원주 = 2 × 반지름 × 3.14 = 2 × 4 × 3.14 = 25.12cm예요. 반지름 4cm → 지름 8cm를 먼저 찾은 뒤 8 × 3.14 = 25.12cm로 생각해도 같아요."},{"key":"B","text":"12.56cm","mis":"4cm는 <b>반지름</b>이에요. 지름처럼 3.14만 곱했어요. 원주 = 반지름 × 2 × 3.14! 반지름을 두 배 해서 지름을 먼저 만들어야 해요."},{"key":"C","text":"50.24cm","mis":"3.14 × 4 × 4 = 50.24는 원의 <b>넓이</b>를 구하는 식이에요. 구하는 것은 한 바퀴의 길이(원주)예요. 원주 = 2 × 3.14 × 반지름!"},{"key":"D","text":"16cm","mis":"4 × 4 = 16은 반지름을 두 번 곱한 값이에요. 원주는 둥근 한 바퀴 길이니까 지름(8cm) × 3.14로 구해요."}],"correct":"A","hints":["반지름 4cm로 알 수 있는 것은 무엇일까요? 지름 = 반지름 × 2","지름 = 4 × 2 = 8cm예요. 원주 = 지름 × 3.14","8 × 3.14 = ?"],"confirmNote":"반지름 4cm → 지름 8cm → 8 × 3.14 = 25.12cm","confirmPill":"원주 = 2 × 3.14 × 4 = 25.12cm","summary":"원주 = 지름 × 3.14 = 반지름 × 2 × 3.14","view":{"type":"circumR","r":4}},{"id":2,"tag":"원주 구하기","tagCls":"","title":"지름이 10cm인 원의 원주","story":"지름이 <b>10cm</b>인 원의 <b>원주</b>를 구해 보세요. (원주율은 3.14)","ask":"원주","options":[{"key":"A","text":"31.4cm","why":"원주 = 지름 × 3.14 = 10 × 3.14 = 31.4cm예요. 지름을 한 바퀴 굴리면 지름의 3.14배만큼 가는 거예요."},{"key":"B","text":"15.7cm","mis":"10 ÷ 2 = 5cm(반지름)에 3.14를 곱했어요. 문제는 <b>지름</b>이 10cm라고 했어요. 반으로 나누지 말고 10 × 3.14를 해요."},{"key":"C","text":"78.5cm","mis":"3.14 × 5 × 5 = 78.5는 원의 <b>넓이</b>예요. 원주는 한 바퀴의 길이 → 지름 × 3.14!"},{"key":"D","text":"314cm","mis":"10 × 3.14 = 31.4인데 0이 하나 더 붙었어요. 소수점의 위치를 다시 확인해 보세요."}],"correct":"A","hints":["원주는 지름의 3.14배예요. 지름이 몇 cm인가요?","지름이 10cm라서 반으로 나눌 필요가 없어요.","10 × 3.14 = ?"],"confirmNote":"지름 10cm를 한 바퀴 굴리면 지름의 3.14배!","confirmPill":"원주 = 3.14 × 10 = 31.4cm","summary":"원주 = 지름 × 3.14","view":{"type":"circumD","d":10}},{"id":3,"tag":"거꾸로 구하기","tagCls":"reverse","title":"원주가 18.84cm인 원의 지름","story":"원주가 <b>18.84cm</b>인 원이 있어요. 이 원의 <b>지름</b>은 몇 cm일까요? (원주율은 3.14)","ask":"지름","options":[{"key":"A","text":"6cm","why":"지름 = 원주 ÷ 3.14 = 18.84 ÷ 3.14 = 6cm예요. 원주 = 지름 × 3.14를 거꾸로 한 거예요."},{"key":"B","text":"3cm","mis":"6cm가 지름인데 반으로 나눠 <b>반지름</b>을 구했어요. 묻는 것은 지름이에요!"},{"key":"C","text":"9.42cm","mis":"원주를 2로 나눈 값이에요. 지름을 구하려면 3.14로 나눠야 해요."},{"key":"D","text":"37.68cm","mis":"원주 × 2를 했어요. 원주는 지름의 3.14배이니, 거꾸로는 나누기 3.14예요."}],"correct":"A","hints":["원주 = 지름 × 3.14였지요? 그럼 지름은 어떻게 구할까요?","곱하기의 반대는 나누기! 지름 = 원주 ÷ 3.14","18.84 ÷ 3.14 = ?"],"confirmNote":"18.84 ÷ 3.14 = 6cm. 6 × 3.14 = 18.84로 확인!","confirmPill":"지름 = 18.84 ÷ 3.14 = 6cm","summary":"지름 = 원주 ÷ 3.14","view":{"type":"reverseD","C":18.84,"d":6}},{"id":4,"tag":"원의 넓이","tagCls":"","title":"반지름이 6cm인 원의 넓이","story":"반지름이 <b>6cm</b>인 원의 <b>넓이</b>를 구해 보세요. (원주율은 3.14)","ask":"원의 넓이","options":[{"key":"A","text":"113.04cm²","why":"원의 넓이 = 반지름 × 반지름 × 3.14 = 6 × 6 × 3.14 = 36 × 3.14 = 113.04cm²예요."},{"key":"B","text":"37.68cm","mis":"2 × 3.14 × 6 = 37.68은 원의 <b>원주</b>예요. 넓이는 반지름 × 반지름 × 3.14!"},{"key":"C","text":"18.84cm²","mis":"3.14 × 6 = 18.84는 반지름을 한 번만 곱했어요. 반지름 × 반지름, 두 번 곱해야 해요."},{"key":"D","text":"452.16cm²","mis":"12 × 12 × 3.14 = 452.16은 지름 12cm를 반지름처럼 쓴 값이에요. 반지름은 6cm!"}],"correct":"A","hints":["원의 넓이 = 반지름 × 반지름 × 3.14. 반지름이 몇 cm인가요?","6 × 6 = 36. 반지름 × 반지름을 먼저 구해요.","36 × 3.14 = ?"],"confirmNote":"반지름 × 반지름 = 6 × 6 = 36cm², 여기에 3.14를 곱해요.","confirmPill":"넓이 = 6 × 6 × 3.14 = 113.04cm²","summary":"원의 넓이 = 반지름 × 반지름 × 3.14","view":{"type":"areaR","r":6}},{"id":5,"tag":"반원의 둘레","tagCls":"reverse","title":"반지름 5cm인 반원의 둘레","story":"반지름이 <b>5cm</b>인 원을 반으로 잘랐어요. 이 <b>반원의 둘레</b>는 몇 cm일까요? (원주율은 3.14)","ask":"반원의 둘레","options":[{"key":"A","text":"25.7cm","why":"반원의 둘레 = 굽은 곡선(원주 ÷ 2 = 15.7cm) + 자른 직선(지름 = 10cm) = 15.7 + 10 = 25.7cm예요. <b>지름을 더하는 것</b>을 잊지 마세요!"},{"key":"B","text":"15.7cm","mis":"3.14 × 5 = 15.7cm는 굽은 곡선 길이뿐이에요. 반으로 자른 <b>직선 부분(지름 10cm)</b>을 더해야 반원의 둘레가 돼요!"},{"key":"C","text":"20.7cm","mis":"곡선 15.7cm에 반지름 5cm를 더했어요. 잘린 직선은 지름이에요. 5 × 2 = 10cm를 더해야 해요."},{"key":"D","text":"31.4cm","mis":"2 × 3.14 × 5 = 31.4cm는 <b>원 전체</b>의 원주예요. 반원은 그 절반인 곡선 + 지름이에요."}],"correct":"A","hints":["반원의 둘레는 어떤 선들로 이루어져 있을까요? 그림을 손가락으로 한 바퀴 따라가 보세요.","굽은 곡선 = 원주 ÷ 2 = 15.7cm. 자른 직선 = 지름 = 10cm.","15.7 + 10 = ?"],"confirmNote":"굽은 곡선 15.7cm + 자른 직선(지름) 10cm = 25.7cm","confirmPill":"15.7 + 10 = 25.7cm","summary":"반원의 둘레 = 원주 ÷ 2 + 지름","view":{"type":"semi","r":5}},{"id":6,"tag":"사분원의 넓이","tagCls":"","title":"반지름 4cm인 사분원의 넓이","story":"반지름이 <b>4cm</b>인 원을 4등분한 한 조각(사분원)이에요. 이 사분원의 <b>넓이</b>는 얼마일까요? (원주율은 3.14)","ask":"사분원의 넓이","options":[{"key":"A","text":"12.56cm²","why":"원 전체의 넓이 = 4 × 4 × 3.14 = 50.24cm². 사분원은 그 1/4이니까 50.24 ÷ 4 = 12.56cm²예요."},{"key":"B","text":"50.24cm²","mis":"4 × 4 × 3.14 = 50.24는 <b>원 전체</b>의 넓이예요. 사분원은 그 1/4이니 4로 나눠야 해요."},{"key":"C","text":"25.12cm²","mis":"50.24 ÷ 2 = 25.12는 반원의 넓이예요. 사분원은 반원의 절반, 즉 원의 1/4이에요."},{"key":"D","text":"6.28cm²","mis":"3.14 × 4 ÷ 2 = 6.28은 반지름에 3.14를 곱한 뒤 반만 남긴 값이에요. 반지름 × 반지름(4×4)을 먼저 해야 해요."}],"correct":"A","hints":["사분원은 원 전체의 얼마만큼일까요?","원 전체의 넓이 = 4 × 4 × 3.14 = 50.24cm²","50.24 ÷ 4 = ?"],"confirmNote":"원 전체 50.24cm²를 4로 나누면 한 조각 12.56cm²! (참고: 사분원의 둘레 = 곡선 6.28 + 4 + 4 = 14.28cm)","confirmPill":"4 × 4 × 3.14 ÷ 4 = 12.56cm²","summary":"사분원의 넓이 = 원의 넓이 ÷ 4","view":{"type":"quarter","r":4}},{"id":7,"tag":"도넛 모양 넓이","tagCls":"","title":"색칠한 도넛 모양의 넓이","story":"큰 원의 반지름은 <b>6cm</b>, 가운데 뚫린 작은 원의 반지름은 <b>3cm</b>예요. <b>색칠한 도넛 모양</b>의 넓이는 얼마일까요? (원주율은 3.14)","ask":"색칠한 도넛 모양의 넓이","options":[{"key":"A","text":"84.78cm²","why":"도넛 넓이 = 큰 원 넓이 − 작은 원 넓이 = 6×6×3.14 − 3×3×3.14 = 113.04 − 28.26 = 84.78cm²예요. (6×6 − 3×3) × 3.14 = 27 × 3.14로 한 번에 계산해도 돼요."},{"key":"B","text":"113.04cm²","mis":"큰 원의 넓이만 구했어요. 가운데 뚫린 <b>작은 원의 넓이 28.26cm²</b>를 빼야 도넛 모양이 돼요."},{"key":"C","text":"28.26cm²","mis":"3 × 3 × 3.14 = 28.26은 <b>작은 원(구멍)</b>의 넓이예요. 구하는 것은 큰 원에서 작은 원을 뺀 부분!"},{"key":"D","text":"56.52cm²","mis":"6 × 3 × 3.14 = 56.52는 두 반지름을 곱한 값이에요. 넓이는 각 반지름을 <b>제곱</b>해서 빼요: 6×6 − 3×3 = 27."}],"correct":"A","hints":["도넛 모양은 어떤 두 원 사이에 있을까요?","큰 원의 넓이 = 6 × 6 × 3.14 = 113.04cm², 작은 원의 넓이 = 3 × 3 × 3.14 = 28.26cm²","113.04 − 28.26 = ?"],"confirmNote":"큰 원 113.04cm² − 작은 원 28.26cm² = 84.78cm²","confirmPill":"(6×6 − 3×3) × 3.14 = 84.78cm²","summary":"도넛 넓이 = 큰 원 넓이 − 작은 원 넓이","view":{"type":"donut","R":6,"r":3}},{"id":8,"tag":"정사각형 안의 원","tagCls":"","title":"정사각형 안에 꼭 맞는 원의 넓이","story":"한 변이 <b>10cm</b>인 정사각형 안에 원이 꼭 맞게 들어 있어요. 이 <b>원의 넓이</b>는 얼마일까요? (원주율은 3.14)","ask":"원의 넓이","options":[{"key":"A","text":"78.5cm²","why":"원은 정사각형에 꼭 맞으니 지름 = 한 변 = 10cm → 반지름 = 5cm. 넓이 = 5 × 5 × 3.14 = 78.5cm²예요."},{"key":"B","text":"314cm²","mis":"10 × 10 × 3.14 = 314는 한 변 10cm를 <b>반지름</b>으로 착각한 값이에요. 10cm는 원의 <b>지름</b>! 반지름은 5cm!"},{"key":"C","text":"31.4cm","mis":"2 × 3.14 × 5 = 31.4는 원의 <b>원주</b>예요. 구하는 것은 원의 안쪽 <b>넓이</b>!"},{"key":"D","text":"100cm²","mis":"10 × 10 = 100cm²는 정사각형의 넓이예요. 구하는 것은 그 안에 꼭 맞는 <b>원</b>의 넓이! 반지름 5cm로 계산해요."}],"correct":"A","hints":["정사각형 한 변 10cm와 원의 지름은 어떤 관계일까요?","원의 지름 = 10cm → 반지름 = 5cm","5 × 5 × 3.14 = ?"],"confirmNote":"한 변 10cm = 원의 지름 → 반지름 5cm → 5×5×3.14 = 78.5cm²","confirmPill":"5 × 5 × 3.14 = 78.5cm²","summary":"정사각형에 꼭 맞는 원: 지름 = 한 변 → 반지름 = 한 변 ÷ 2","view":{"type":"squareCircle","s":10}}]};</script>
+<script>
+/* =====================================================================
+   G6C — 초6 「원의 넓이」 수학 엔진 (DOM 없음)
+   - 원주·원주율(π 선택 3 / 3.1 / 3.14): 원주 = 지름 × π, 반지름·지름·원주 관계
+   - 원 한 바퀴 굴리기: 굴러간 거리(진짜 원주 = π × 지름)와 자국 비교
+   - 피자 조각 잘라 붙이기: n등분 조각의 최종 배치(위·아래 교차) 기하,
+     가로(호의 합 = 원주의 절반) × 세로(반지름) → 넓이 = 반지름 × 반지름 × π
+   - 원 안/밖 정사각형 어림: 2r² < 원의 넓이 < 4r²
+   - 퀴즈 도우미: 반원·사분원 둘레/넓이, 도넛 넓이, 정사각형 안의 원
+   모든 계산은 π를 인자로 받는 순수 함수(학교 계산은 π=3.14, 굴리기는 실제 Math.PI).
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var PI_TRUE = Math.PI;
+
+  /* 소수 자리 반올림(양수 전용): roundN(12.566, 2) → 12.57 */
+  function roundN(v, n) {
+    var p = Math.pow(10, n);
+    return Math.round(v * p + 1e-9) / p;
+  }
+  /* 소수 최대 n자리까지, 뒤의 0은 지운 문자열 */
+  function fmt(v, n) {
+    if (n == null) n = 2;
+    var r = roundN(v, n);
+    if (Math.abs(r - Math.round(r)) < 1e-9) return String(Math.round(r));
+    return r.toFixed(n).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  /* 소수 n자리 고정 + 뒤 0 제거 (위와 같되 아주 작은 수 표시용) */
+  function fmtFixed(v, n) {
+    return roundN(v, n).toFixed(n).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function isInt(v) { return Math.abs(v - Math.round(v)) < 1e-9; }
+
+  /* ---------- 1. 원주·원주율 ---------- */
+  function radiusOf(d) { return d / 2; }
+  function diameterOf(r) { return r * 2; }
+  function circumference(d, pi) { return d * pi; }
+  function circumferenceR(r, pi) { return 2 * r * pi; }
+  function area(r, pi) { return r * r * pi; }
+  function diameterFromC(C, pi) { return C / pi; }
+  function radiusFromC(C, pi) { return C / (2 * pi); }
+  /* 굴러간 거리(실제 원주) ÷ 지름 = 실제 원주율 */
+  function trueRatio() { return PI_TRUE; }
+  function trueCircum(d) { return PI_TRUE * d; }
+  /* 선택한 π로 계산한 원주와 굴러간 실제 거리의 차이 */
+  function circumDiff(d, pi) { return Math.abs(trueCircum(d) - circumference(d, pi)); }
+
+  /* ---------- 2. 원 한 바퀴 굴리기 무대 배치 ---------- */
+  /* 지름 2~10cm에서 dpx(화면 지름)가 maxDpx의 80%~100%로 커진다.
+     무대 왼쪽 startX에서 굴러가고, 굴러간 거리 travelPx = π × dpx (실제 π). */
+  function rollGeom(W, H, d) {
+    var maxDpx = Math.min((W - 24) / (PI_TRUE + 1), H * 0.32);
+    var minDpx = maxDpx * 0.80;
+    var dpx = minDpx + (maxDpx - minDpx) * (d - 2) / 8;
+    var s = dpx / d;                       /* 화면 1cm = s px */
+    var rpx = dpx / 2;
+    var groundY = Math.round(H * 0.60);
+    var startX = 14;
+    var travelPx = PI_TRUE * dpx;          /* = 실제 원주 */
+    var threeD = 3 * dpx;                  /* 지름 3개 */
+    return {
+      W: W, H: H, d: d, maxDpx: maxDpx, minDpx: minDpx, dpx: dpx, rpx: rpx, s: s,
+      groundY: groundY, startX: startX, travelPx: travelPx, threeD: threeD,
+      remPx: travelPx - threeD, ratio: travelPx / dpx,
+      endCx: startX + rpx + travelPx, endRight: startX + dpx + travelPx
+    };
+  }
+
+  /* ---------- 3. 피자 조각 잘라 붙이기 ---------- */
+  function sliceDth(n) { return 2 * PI_TRUE / n; }
+  /* 조각을 교차로 붙였을 때 전체 가로(최대) ÷ 반지름
+     = 2 sin(π/n) + (n−1) tan(π/n)  → n→∞ 이면 π */
+  function sliceWidthFactor(n) {
+    var h = PI_TRUE / n;
+    return 2 * Math.sin(h) + (n - 1) * Math.tan(h);
+  }
+  function sliceStepFactor(n) { return 2 * Math.tan(PI_TRUE / n); }
+  /* 반지름 rpx인 원의 조각 n개 최종 배치 (로컬 좌표: 가로 0..width, 세로 0..rpx) */
+  function sliceGeom(n, rpx) {
+    var dth = sliceDth(n);
+    var half = rpx * Math.sin(dth / 2);
+    var tan = rpx * Math.tan(dth / 2);
+    var step = 2 * tan;
+    var up = [], down = [], k;
+    for (k = 0; k < n / 2; k++) up.push({ x: half + k * step, y: rpx, dir: -PI_TRUE / 2 });
+    for (k = 0; k < n / 2; k++) down.push({ x: half + tan + k * step, y: 0, dir: PI_TRUE / 2 });
+    return {
+      n: n, dth: dth, rpx: rpx, arcHalf: half, tan: tan, step: step,
+      up: up, down: down,
+      width: 2 * half + tan * (n - 1), height: rpx, arcLenPx: rpx * dth
+    };
+  }
+  /* 조각 i(0..n−1)의 원래 방향(화면 좌표, 위가 −π/2) */
+  function sliceOrigDir(n, i) { return -PI_TRUE / 2 + (i + 0.5) * sliceDth(n); }
+  /* 조각 i의 최종 위치·방향: 짝수 → 위(호가 위, 꼭짓점 아래), 홀수 → 아래 */
+  function sliceTarget(n, rpx, i) {
+    var g = sliceGeom(n, rpx);
+    if (i % 2 === 0) {
+      var u = g.up[i / 2];
+      return { x: u.x, y: u.y, dir: u.dir, group: 'up' };
+    }
+    var dn = g.down[(i - 1) / 2];
+    return { x: dn.x, y: dn.y, dir: dn.dir, group: 'down' };
+  }
+  /* 한 조각의 넓이(π = pi) */
+  function wedgeArea(n, r, pi) { return 0.5 * r * r * (2 * pi / n); }
+  /* n조각 넓이의 합 = π r² */
+  function sliceAreaSum(n, r, pi) { return n * wedgeArea(n, r, pi); }
+  /* 원주의 절반 = π r (= 가로), 세로 = r */
+  function halfCircum(r, pi) { return pi * r; }
+  /* 원 안 정사각형(대각선 = 지름) 넓이 = 2r², 밖 정사각형(한 변 = 지름) = 4r² */
+  function inscribedSquare(r) { return 2 * r * r; }
+  function circumscribedSquare(r) { return 4 * r * r; }
+
+  /* ---------- 4. 반원·사분원·도넛·정사각형 안의 원 ---------- */
+  function semiArea(r, pi) { return r * r * pi / 2; }
+  function semiArc(r, pi) { return pi * r; }              /* 반원의 굽은 곡선 = 원주 ÷ 2 */
+  function semiPerimeter(r, pi) { return pi * r + 2 * r; } /* 곡선 + 지름 */
+  function quarterArea(r, pi) { return r * r * pi / 4; }
+  function quarterArc(r, pi) { return (2 * pi * r) / 4; }
+  function quarterPerimeter(r, pi) { return (2 * pi * r) / 4 + 2 * r; } /* 곡선 + 반지름 2개 */
+  function donutArea(R, r, pi) { return (R * R - r * r) * pi; }
+  function circleInSquare(side, pi) { var r = side / 2; return r * r * pi; }
+
+  /* ---------- 5. 각도 보간 ---------- */
+  function lerpAngle(a, b, t) {
+    var d = b - a;
+    while (d > PI_TRUE) d -= 2 * PI_TRUE;
+    while (d < -PI_TRUE) d += 2 * PI_TRUE;
+    return a + d * t;
+  }
+
+  window.G6C = {
+    PI_TRUE: PI_TRUE,
+    roundN: roundN, fmt: fmt, fmtFixed: fmtFixed, isInt: isInt,
+    radiusOf: radiusOf, diameterOf: diameterOf,
+    circumference: circumference, circumferenceR: circumferenceR, area: area,
+    diameterFromC: diameterFromC, radiusFromC: radiusFromC,
+    trueRatio: trueRatio, trueCircum: trueCircum, circumDiff: circumDiff,
+    rollGeom: rollGeom,
+    sliceDth: sliceDth, sliceWidthFactor: sliceWidthFactor, sliceStepFactor: sliceStepFactor,
+    sliceGeom: sliceGeom, sliceOrigDir: sliceOrigDir, sliceTarget: sliceTarget,
+    wedgeArea: wedgeArea, sliceAreaSum: sliceAreaSum, halfCircum: halfCircum,
+    inscribedSquare: inscribedSquare, circumscribedSquare: circumscribedSquare,
+    semiArea: semiArea, semiArc: semiArc, semiPerimeter: semiPerimeter,
+    quarterArea: quarterArea, quarterArc: quarterArc, quarterPerimeter: quarterPerimeter,
+    donutArea: donutArea, circleInSquare: circleInSquare,
+    lerpAngle: lerpAngle
+  };
+})();
+
+</script>
+<script>
+/* =====================================================================
+   21math 이원수학 · 초6 「원의 넓이」 실험실 (수학 6-2)
+   - 외부 라이브러리·폰트·네트워크 요청 0 (canvas 2D 자체 렌더)
+   - ① 원주·원주율 탐구(원 한 바퀴 굴리기 · 지름 2~10cm · π 3/3.1/3.14 비교)
+     ② 피자 조각 잘라 붙이기 실험실(8→16→32→64등분 · 교차로 붙이기 · 정사각형 어림)
+     ③ 소크라테스 도전(8문항 · 별 스탬프 g6circle.q{id}.stars)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var DATA = window.G6CIRCLE_DATA;
+  var E = window.G6C;
+  var DEG = Math.PI / 180;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]);
+    });
+  }
+  function easeInOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+
+  var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  var COL_INK = '#16273F', COL_INK2 = '#3A4A62', COL_MUTED = '#5B687C';
+  var COL_CORAL = '#EF6C57', COL_CORAL_D = '#C2452F';
+  var COL_MINT = '#4DB6AC', COL_MINT_D = '#1F8A7E', COL_MINT_DD = '#0C5B52';
+  var COL_GOLD = '#C99A3C', COL_GOLD_D = '#8E6A1C', COL_GOLD_DD = '#7A5A10';
+  var ST_GOLD = { bg: '#FFF3D0', border: 'rgba(201,154,60,.62)', fg: '#7A5A10' };
+  var ST_CORAL = { bg: '#FFF1EC', border: 'rgba(239,108,87,.58)', fg: '#A8331E' };
+  var ST_MINT = { bg: '#E6F5F1', border: 'rgba(31,138,126,.55)', fg: COL_MINT_DD };
+  var ST_NAVY = { bg: 'rgba(22,39,63,.06)', border: 'rgba(22,39,63,.25)', fg: COL_INK };
+  var ST_PAPER = { bg: '#FFFDF6', border: 'rgba(22,39,63,.3)', fg: COL_INK };
+  var ST_BAD = { bg: '#FDECE6', border: 'rgba(184,61,39,.5)', fg: '#A8331E' };
+  var ST_OK = { bg: '#E3F4ED', border: 'rgba(12,116,87,.5)', fg: '#0B5A45' };
+
+  function chipStyle(base, extra) {
+    var o = {}, k;
+    for (k in base) o[k] = base[k];
+    if (extra) for (k in extra) o[k] = extra[k];
+    return o;
+  }
+
+  /* ---------- 마스코트 "원 요정 동글이" ---------- */
+  function mascotSVG(kind) {
+    var eyes, mouth, extra = '';
+    if (kind === 'happy') {
+      eyes = '<path d="M15.4 25.4q3-3.2 6 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+             '<path d="M26.6 25.4q3-3.2 6 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      mouth = '<path d="M19 30.6q5 5 10 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    } else if (kind === 'think') {
+      eyes = '<circle cx="18.4" cy="25.2" r="2.4" fill="#16273F"/><circle cx="29.6" cy="25.2" r="2.4" fill="#16273F"/>' +
+             '<circle cx="19.3" cy="24.3" r="0.8" fill="#fff"/><circle cx="30.5" cy="24.3" r="0.8" fill="#fff"/>';
+      mouth = '<path d="M21 30.8h6" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      extra = '<text x="39" y="15" font-size="12" font-weight="800" fill="#C99A3C" font-family="Jua, sans-serif">?</text>';
+    } else {
+      eyes = '<circle cx="18.4" cy="25.4" r="2.4" fill="#16273F"/><circle cx="29.6" cy="25.4" r="2.4" fill="#16273F"/>' +
+             '<circle cx="19.3" cy="24.5" r="0.8" fill="#fff"/><circle cx="30.5" cy="24.5" r="0.8" fill="#fff"/>';
+      mouth = '<path d="M20.6 30.4q3.4 3 6.8 0" stroke="#16273F" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg class="mascot" viewBox="0 0 48 48" role="img" aria-label="원 요정 동글이">' +
+      '<circle cx="24" cy="26" r="16.5" fill="#FFD98A" stroke="#16273F" stroke-width="2.4"/>' +
+      '<circle cx="24" cy="26" r="11.2" fill="none" stroke="rgba(194,69,47,.42)" stroke-width="1.4" stroke-dasharray="2.4 2.6"/>' +
+      eyes + mouth +
+      '<circle cx="12.8" cy="29.6" r="2" fill="#EF6C57" opacity=".5"/><circle cx="35.2" cy="29.6" r="2" fill="#EF6C57" opacity=".5"/>' +
+      extra + '</svg>';
+  }
+
+  /* =====================================================================
+     캔버스 그리기 도우미
+     ===================================================================== */
+  function setupCanvas(cv) {
+    var rect = cv.getBoundingClientRect();
+    var W = rect.width, H = rect.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var bw = Math.max(1, Math.round(W * dpr)), bh = Math.max(1, Math.round(H * dpr));
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    return { ctx: c, W: W, H: H };
+  }
+  function rr(c, x, y, w, h, r) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function drawDot(c, x, y, r, fill, stroke) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = fill || COL_INK; c.fill();
+    c.lineWidth = 2; c.strokeStyle = stroke || '#FFFDF6'; c.stroke();
+    c.restore();
+  }
+  function labelText(c, x, y, text, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.font = (opt.weight || 800) + ' ' + (opt.fs || 12.5) + 'px ' + FONT;
+    c.textAlign = opt.align || 'center';
+    c.textBaseline = 'middle';
+    if (opt.halo !== false) {
+      c.lineWidth = opt.haloW || 4;
+      c.strokeStyle = 'rgba(255,253,246,.94)';
+      c.lineJoin = 'round';
+      c.strokeText(text, x, y);
+    }
+    c.fillStyle = opt.fg || COL_INK;
+    c.fillText(text, x, y);
+    c.restore();
+  }
+  /* 둥근 알약 칩. 그려진 자리 {x,y,w,h}를 돌려준다. */
+  function drawChip(c, W, H, x, y, text, st) {
+    st = st || {};
+    var fs = st.fs || 12.5;
+    c.save();
+    if (st.alpha != null) c.globalAlpha *= st.alpha;
+    c.font = '800 ' + fs + 'px ' + FONT;
+    var tw = c.measureText(text).width;
+    var padX = fs * 0.62, h = fs * 1.72, w = tw + padX * 2;
+    var lx;
+    if (st.align === 'left') lx = x;
+    else if (st.align === 'right') lx = x - w;
+    else lx = x - w / 2;
+    lx = clamp(lx, 4, Math.max(4, W - w - 4));
+    var ly = clamp(y - h / 2, 4, Math.max(4, H - h - 4));
+    rr(c, lx, ly, w, h, h / 2);
+    c.fillStyle = st.bg || '#FFFDF6'; c.fill();
+    c.lineWidth = st.lw || 1.4; c.strokeStyle = st.border || 'rgba(201,154,60,.6)'; c.stroke();
+    c.fillStyle = st.fg || COL_INK;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(text, lx + w / 2, ly + h / 2 + fs * 0.06);
+    c.restore();
+    return { x: lx, y: ly, w: w, h: h };
+  }
+  function lineScreen(c, A, B, opt) {
+    opt = opt || {};
+    c.save();
+    if (opt.alpha != null) c.globalAlpha *= opt.alpha;
+    c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y);
+    c.lineCap = opt.cap || 'round'; c.lineWidth = opt.lw || 2.2; c.strokeStyle = opt.color || COL_GOLD_D;
+    if (opt.dash) c.setLineDash(opt.dash);
+    c.stroke();
+    c.restore();
+  }
+  function fillCircle(c, cx, cy, R, fill, stroke, lw) {
+    c.save();
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.lineWidth = lw || 3; c.strokeStyle = stroke; c.stroke(); }
+    c.restore();
+  }
+  function ringArc(c, cx, cy, R, a0, a1, color, lw, alpha) {
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.beginPath();
+    c.arc(cx, cy, R, a0, a1, false);
+    c.lineWidth = lw; c.strokeStyle = color; c.lineCap = 'round';
+    c.stroke();
+    c.restore();
+  }
+  /* 양 끝에 짧은 눈금이 있는 길이 표시선 */
+  function dimLine(c, A, B, color, lw, tick, alpha) {
+    c.save();
+    if (alpha != null) c.globalAlpha *= alpha;
+    c.lineCap = 'round'; c.lineWidth = lw; c.strokeStyle = color;
+    c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.stroke();
+    var dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
+    var nx = -dy / L, ny = dx / L, t = tick || 6;
+    c.beginPath();
+    c.moveTo(A.x - nx * t, A.y - ny * t); c.lineTo(A.x + nx * t, A.y + ny * t);
+    c.moveTo(B.x - nx * t, B.y - ny * t); c.lineTo(B.x + nx * t, B.y + ny * t);
+    c.lineWidth = Math.max(1.6, lw - 1); c.stroke();
+    c.restore();
+  }
+
+  /* =====================================================================
+     상태
+     ===================================================================== */
+  var state = { tab: 'explore', dirty: { explore: true, lab: true, quiz: true } };
+
+  /* =====================================================================
+     ① 원주·원주율 탐구 (원 한 바퀴 굴리기)
+     ===================================================================== */
+  var EX = {
+    d: DATA.explore.dDefault, pi: DATA.explore.piDefault,
+    prog: 0, playing: false, played: false, t0: 0, dur: 2600
+  };
+
+  function exRolledCm() { return E.trueCircum(EX.d) * EX.prog; }
+  function exCalcCm() { return E.circumference(EX.d, EX.pi); }
+
+  function exSocHTML() {
+    if (EX.played) {
+      return '<div class="bubble ok">' + mascotSVG('happy') +
+        '<div class="bwrap"><span class="bt">발견했어요!</span><p>지름의 <b>3배</b>를 조금 넘게 굴러갔어요! 남은 길이는 지름의 0.14배쯤. 그래서 원주 ÷ 지름 = <b>3.14159… ≈ 3.14</b>, 이 일정한 수를 <b>원주율(π)</b>이라고 해요.<br>원주 = 지름 × 3.14</p></div></div>';
+    }
+    if (EX.playing) {
+      return '<div class="bubble">' + mascotSVG('think') +
+        '<div class="bwrap"><span class="bt">굴러가는 중…</span><p>원이 한 바퀴 다 굴러가면 자국이 어디까지 닿을까요? 지름 <b>' + EX.d + 'cm</b> 막대와 견주어 보세요.</p></div></div>';
+    }
+    return '<div class="bubble">' + mascotSVG('think') +
+      '<div class="bwrap"><span class="bt">생각해 볼까요?</span><p>원을 한 바퀴 굴리면 지름의 <b>3배</b>쯤 갈까요, 그보다 더 갈까요? 어림한 뒤 <b>▶ 원 한 바퀴 굴리기</b>로 확인해 보세요.</p></div></div>';
+  }
+
+  function exPisHTML() {
+    return DATA.explore.piOptions.map(function (p) {
+      return '<button type="button" class="chip pichip" data-pi="' + p + '" aria-pressed="' + (p === EX.pi ? 'true' : 'false') + '"><b>π = ' + p + '</b></button>';
+    }).join('');
+  }
+
+  function exPiTableHTML() {
+    var d = EX.d;
+    return DATA.explore.piOptions.map(function (p) {
+      var C = E.circumference(d, p);
+      var diff = E.circumDiff(d, p);
+      var sel = p === EX.pi;
+      var note;
+      if (diff < 0.015) note = '거의 똑같아요 (차 ' + E.fmtFixed(diff, 2) + 'cm)';
+      else note = '실제와 차 ' + E.fmtFixed(diff, 2) + 'cm';
+      return '<div class="pit-row' + (sel ? ' sel' : '') + '" data-pirow="' + p + '">' +
+        '<span class="pit-pi">π = ' + p + '</span>' +
+        '<span class="pit-calc">' + d + ' × ' + p + ' = ' + E.fmt(C, 2) + 'cm</span>' +
+        '<span class="pit-diff">' + note + '</span></div>';
+    }).join('');
+  }
+
+  function exReadHTML() {
+    var d = EX.d, r = E.radiusOf(d), C = exCalcCm();
+    var h = '';
+    h += '<div class="rd-line"><span class="rd-k rd-k-r">반지름</span> <b>' + r + 'cm</b>' +
+      '<span class="rd-k rd-k-d">지름</span> <b>' + d + 'cm</b></div>';
+    h += '<div class="rd-line"><span class="rd-k rd-k-c">원주</span> 지름 × π = ' + d + ' × ' + EX.pi +
+      ' = <b>' + E.fmt(C, 2) + 'cm</b></div>';
+    if (EX.played) {
+      var real = E.trueCircum(d);
+      var ratio = E.trueRatio().toFixed(5);
+      h += '<div class="rd-line"><span class="rd-k rd-k-n">굴러간 자국</span> <b>' + E.fmt(real, 2) + 'cm</b> → ' +
+        E.fmt(real, 2) + ' ÷ ' + d + ' = <b>' + ratio + '…</b> <span class="rd-note">(≈ ' + E.trueRatio().toFixed(2) + ')</span></div>';
+    } else if (EX.playing) {
+      h += '<div class="rd-line"><span class="rd-k rd-k-n">굴러가는 중</span> 지금 자국 <b>' + E.fmt(exRolledCm(), 2) + 'cm</b></div>';
+    } else {
+      h += '<div class="rd-line"><span class="rd-k rd-k-n">굴러간 자국</span> <span class="rd-note">아직 안 굴렸어요 — ▶ 버튼을 눌러 원 한 바퀴를 굴려 보세요.</span></div>';
+    }
+    return h;
+  }
+
+  function exHudUpdate() {
+    var d = EX.d;
+    $('#hudRVal').textContent = E.radiusOf(d) + 'cm';
+    $('#hudDVal').textContent = d + 'cm';
+    $('#hudCVal').textContent = E.fmt(exCalcCm(), 2) + 'cm';
+    var tip = $('#exTip');
+    if (EX.played) tip.innerHTML = '굴러간 자국 ÷ 지름 ≈ <b>3.14</b>';
+    else if (EX.playing) tip.innerHTML = '굴러가는 중…';
+    else tip.innerHTML = '▶ 버튼으로 굴려 보세요';
+  }
+
+  function renderExCard() {
+    var sd = $('#exD');
+    if (sd && sd.value !== String(EX.d)) sd.value = String(EX.d);
+    var sdv = $('#exDVal'); if (sdv) sdv.textContent = EX.d + 'cm';
+    $('#exSoc').innerHTML = exSocHTML();
+    $('#exPis').innerHTML = exPisHTML();
+    $('#exPiTable').innerHTML = exPiTableHTML();
+    $('#exRead').innerHTML = exReadHTML();
+    var play = $('#exPlay');
+    play.disabled = EX.playing;
+    play.textContent = EX.playing ? '원이 굴러가는 중…' : (EX.played ? '▶ 다시 굴리기' : '▶ 원 한 바퀴 굴리기');
+    $('#exReset').disabled = false;
+    exHudUpdate();
+    state.dirty.explore = true;
+  }
+
+  function exSetD(v) {
+    v = clamp(Math.round(v), DATA.explore.dMin, DATA.explore.dMax);
+    if (v === EX.d && !EX.played && !EX.playing) return;
+    EX.d = v;
+    EX.prog = 0; EX.playing = false; EX.played = false;
+    renderExCard();
+  }
+  function exSetPi(v) {
+    if (DATA.explore.piOptions.indexOf(v) < 0) return;
+    EX.pi = v;
+    renderExCard();
+  }
+  function exPlay() {
+    if (EX.playing) return;
+    EX.played = false;
+    EX.prog = 0;
+    EX.playing = true;
+    EX.t0 = performance.now();
+    renderExCard();
+  }
+  function exReset() {
+    EX.playing = false; EX.played = false; EX.prog = 0;
+    renderExCard();
+  }
+
+  /* ---------- ① 무대 그리기 ---------- */
+  function drawExplore() {
+    if (state.tab !== 'explore') return;
+    var cv = $('#cvExplore');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var c = m.ctx, W = m.W, H = m.H;
+    var d = EX.d, p = EX.prog;
+    var g = E.rollGeom(W, H, d);
+    var rpx = g.rpx;
+    var startX = g.startX, groundY = g.groundY, dpx = g.dpx;
+    var cx = startX + rpx + g.travelPx * p;
+    var cy = groundY - rpx;
+    var theta = 2 * Math.PI * p;
+
+    /* 1) 줄자(바닥선)와 1cm 눈금 */
+    c.save();
+    c.strokeStyle = 'rgba(22,39,63,.5)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(8, groundY); c.lineTo(W - 8, groundY); c.stroke();
+    var kmax = Math.floor((W - 12 - startX) / g.s);
+    for (var k = 0; k <= kmax; k++) {
+      var tx = startX + k * g.s;
+      if (tx > W - 8) break;
+      var big = (k % 5 === 0);
+      c.strokeStyle = big ? 'rgba(22,39,63,.55)' : 'rgba(22,39,63,.28)';
+      c.lineWidth = big ? 1.8 : 1.2;
+      c.beginPath(); c.moveTo(tx, groundY); c.lineTo(tx, groundY + (big ? 6 : 3.5)); c.stroke();
+      if (big) labelText(c, tx, groundY + 14, k + 'cm', { fs: 9.5, fg: COL_MUTED, weight: 700, halo: false });
+    }
+    c.restore();
+
+    /* 2) 굴러간 자국(원주) — 코랄 띠 */
+    if (p > 0) {
+      c.save();
+      rr(c, startX, groundY - 8, Math.max(0, cx - startX), 8, 3);
+      c.fillStyle = 'rgba(239,108,87,.78)'; c.fill();
+      /* 지름 하나 지날 때마다 흰 눈금 */
+      for (var j = 1; j <= 3; j++) {
+        var mx = startX + j * dpx;
+        if (mx < cx - 1) {
+          c.strokeStyle = 'rgba(255,253,246,.9)'; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(mx, groundY - 8); c.lineTo(mx, groundY); c.stroke();
+        }
+      }
+      c.restore();
+    }
+
+    /* 3) 지름 막대 3개 + 남은 길이 (굴리는 동안 서서히 나타남) */
+    var barA = p > 0 ? clamp(p * 2.4, 0, 1) : 0;
+    if (barA > 0) {
+      var barY = groundY + 25, barH = 9;
+      for (var b = 0; b < 3; b++) {
+        var bx = startX + b * dpx;
+        c.save();
+        c.globalAlpha = barA;
+        rr(c, bx, barY, dpx, barH, 3);
+        c.fillStyle = '#FFE9B8'; c.fill();
+        c.lineWidth = 1.5; c.strokeStyle = '#C99A3C'; c.stroke();
+        labelText(c, bx + dpx / 2, barY + barH / 2 + 0.5, '지름 ' + (b + 1), { fs: Math.max(9, Math.min(10.5, dpx * 0.17)), fg: COL_GOLD_DD, weight: 800, halo: false });
+        c.restore();
+      }
+      var x3 = startX + 3 * dpx, endX = startX + g.travelPx;
+      c.save();
+      c.globalAlpha = barA;
+      if (g.remPx > 1.5) {
+        rr(c, x3, barY, g.remPx, barH, 2.5);
+        c.fillStyle = 'rgba(239,108,87,.92)'; c.fill();
+        c.lineWidth = 1.4; c.strokeStyle = '#C2452F'; c.stroke();
+      }
+      if (p >= 0.999) {
+        c.setLineDash([3, 3]); c.lineWidth = 1.3; c.strokeStyle = 'rgba(194,69,47,.7)';
+        c.beginPath(); c.moveTo(x3, groundY + 2); c.lineTo(x3, barY - 1); c.stroke();
+        c.beginPath(); c.moveTo(endX, groundY + 2); c.lineTo(endX, barY - 1); c.stroke();
+      }
+      c.restore();
+    }
+    if (p >= 0.999) {
+      var remCm = E.trueCircum(d) - 3 * d;
+      drawChip(c, W, H, startX + 1.5 * dpx, groundY + 50, '지름 3개 = ' + (3 * d) + 'cm', chipStyle(ST_GOLD, { fs: 11.5 }));
+      drawChip(c, W, H, startX + 3 * dpx + 5, groundY + 50, '남은 길이 ' + E.fmtFixed(remCm, 2) + 'cm', chipStyle(ST_CORAL, { fs: 11.5, align: 'left' }));
+    }
+
+    /* 4) 굴러가는 원 */
+    var fill = (p >= 0.999) ? '#FFF1D6' : '#FFF6E0';
+    fillCircle(c, cx, cy, rpx, fill, COL_CORAL, 5);
+    /* 반지름(민트) — 굴러가면서 함께 돈다 */
+    var dotX = cx - rpx * Math.sin(theta), dotY = cy + rpx * Math.cos(theta);
+    c.save();
+    c.beginPath(); c.moveTo(cx, cy); c.lineTo(dotX, dotY);
+    c.strokeStyle = COL_MINT_D; c.lineWidth = 3.6; c.lineCap = 'round'; c.stroke();
+    c.restore();
+    drawDot(c, cx, cy, 3.2, COL_MINT_D, '#FFFDF6');
+    drawDot(c, dotX, dotY, 5.2, COL_CORAL, '#FFFDF6');
+    /* 지름(골드) — 길이 표시선 (가로로 고정) */
+    dimLine(c, { x: cx - rpx, y: cy }, { x: cx + rpx, y: cy }, '#B0802A', 3, 5.5, 0.95);
+    /* 이름표 */
+    labelText(c, cx, cy - rpx - 12, '반지름 ' + E.radiusOf(d) + 'cm', { fs: 12, fg: COL_MINT_DD });
+    labelText(c, cx, cy - Math.min(15, rpx * 0.48), '지름 ' + d + 'cm', { fs: Math.max(10.5, Math.min(12.5, rpx * 0.34)), fg: COL_GOLD_DD });
+
+    /* 5) 아래 안내 / 비율 결과 */
+    if (p >= 0.999) {
+      var ratio = E.trueRatio();
+      drawChip(c, W, H, W / 2, H - 18, '굴러간 거리 ÷ 지름 = ' + ratio.toFixed(5) + '… ≈ ' + ratio.toFixed(2), chipStyle(ST_PAPER, { fs: 12.6 }));
+    } else if (p > 0) {
+      labelText(c, W / 2, H - 18, '굴러가는 중… 자국을 살펴보세요!', { fs: 12.5, fg: COL_MUTED });
+    } else {
+      labelText(c, W / 2, H - 18, '▶ 버튼을 눌러 원을 한 바퀴 굴려 보세요', { fs: 12.5, fg: COL_MUTED });
+    }
+  }
+
+  /* =====================================================================
+     ② 피자 조각 잘라 붙이기 실험실
+     ===================================================================== */
+  var LAB = {
+    n: DATA.lab.nDefault, nIdx: 0,
+    prog: 0, playing: false, played: false, squares: false,
+    t0: 0, from: 0, dur: 2300
+  };
+  var LAB_R = DATA.lab.r, LAB_PI = DATA.lab.pi;
+  var LAB_MSG = [
+    '8조각: 아직 울퉁불퉁! 더 잘게 자르면?',
+    '16조각: 점점 펴지고 있어요!',
+    '32조각: 거의 직사각형!',
+    '64조각: 직사각형에 아주 가까워요!'
+  ];
+
+  function labGeom(W, H) {
+    var n = LAB.n;
+    var padTop = 58, padBot = 78;
+    var rpx = Math.min((W - 16) / 3.67, (H - padTop - padBot) / 2);
+    var g = E.sliceGeom(n, rpx);
+    var X0 = (W - g.width) / 2;
+    var cyRegion = (padTop + (H - padBot)) / 2;
+    var Y0 = cyRegion - rpx / 2;
+    return { rpx: rpx, g: g, X0: X0, Y0: Y0, C: { x: W / 2, y: cyRegion }, padTop: padTop, padBot: padBot };
+  }
+
+  function labBubbleHTML() {
+    if (LAB.squares) {
+      return '<div class="bubble">' + mascotSVG('think') +
+        '<div class="bwrap"><span class="bt">어림해 볼까요?</span><p>원은 <b>안 사각형</b>보다 크고 <b>밖 사각형</b>보다 작아요. 2r² < 원의 넓이 < 4r². 원의 넓이는 두 사각형 넓이 <b>사이</b>에 있지요?</p></div></div>';
+    }
+    if (LAB.played) {
+      var tail = LAB.n === 8 ? '아직 울퉁불퉁하죠? 조각 수를 16·32·64로 늘려 보세요!' :
+        (LAB.n === 64 ? '이제 거의 직사각형이에요!' : '조각 수를 더 늘리면 가장자리가 점점 펴져요!');
+      return '<div class="bubble ok">' + mascotSVG('happy') +
+        '<div class="bwrap"><span class="bt">관찰했어요!</span><p>조각을 이어 붙이니 가로가 <b>원주의 절반(반지름 × 3.14)</b>, 세로가 <b>반지름</b>인 모양에 가까워졌어요! ' + tail + '</p></div></div>';
+    }
+    if (LAB.playing) {
+      return '<div class="bubble">' + mascotSVG('think') +
+        '<div class="bwrap"><span class="bt">잘라 붙이는 중…</span><p>조각들이 위아래로 번갈아 끼워지며 한 줄로 펴지고 있어요. 어떤 모양이 되나요?</p></div></div>';
+    }
+    return '<div class="bubble">' + mascotSVG('think') +
+      '<div class="bwrap"><span class="bt">생각해 볼까요?</span><p>원을 잘게 잘라 이어 붙이면 어떤 모양에 가까워질까요? 이어 붙인 모양의 <b>가로</b>와 <b>세로</b>는 원의 어디일까요?</p></div></div>';
+  }
+
+  function labReadHTML() {
+    var r = LAB_R, pi = LAB_PI, n = LAB.n;
+    var h = '';
+    if (LAB.squares) {
+      var ins = E.inscribedSquare(r), out = E.circumscribedSquare(r), ar = E.area(r, pi);
+      h += '<div class="rd-line"><span class="rd-k rd-k-n">원의 넓이</span> ' + r + ' × ' + r + ' × ' + pi + ' = <b>' + E.fmt(ar, 2) + 'cm²</b></div>';
+      h += '<div class="rd-line"><span class="rd-k rd-k-r">안 사각형</span> 2r² = 2 × ' + r + ' × ' + r + ' = <b>' + ins + 'cm²</b> <span class="rd-note">(대각선이 지름인 정사각형)</span></div>';
+      h += '<div class="rd-line"><span class="rd-k rd-k-d">밖 사각형</span> 4r² = 4 × ' + r + ' × ' + r + ' = <b>' + out + 'cm²</b> <span class="rd-note">(한 변이 지름인 정사각형)</span></div>';
+      h += '<div class="rd-line"><span class="rd-k rd-k-c">어림</span> <b>' + ins + 'cm² < ' + E.fmt(ar, 2) + 'cm² < ' + out + 'cm²</b> — 원의 넓이는 두 사각형 사이!</div>';
+      return h;
+    }
+    if (LAB.played) {
+      var C = E.circumferenceR(r, pi), half = E.halfCircum(r, pi), ar2 = E.area(r, pi);
+      h += '<div class="rd-line"><span class="rd-k rd-k-c">원주</span> 2 × ' + pi + ' × ' + r + ' = <b>' + E.fmt(C, 2) + 'cm</b></div>';
+      h += '<div class="rd-line"><span class="rd-k rd-k-c">가로</span> 원주의 절반 = ' + r + ' × ' + pi + ' = <b>' + E.fmt(half, 2) + 'cm</b></div>';
+      h += '<div class="rd-line"><span class="rd-k rd-k-r">세로</span> 반지름 = <b>' + r + 'cm</b></div>';
+      h += '<div class="rd-line"><span class="rd-k rd-k-n">넓이</span> ' + E.fmt(half, 2) + ' × ' + r + ' = <b>' + E.fmt(ar2, 2) + 'cm²</b></div>';
+      return h;
+    }
+    var C0 = E.circumferenceR(r, pi);
+    h += '<div class="rd-line"><span class="rd-k rd-k-c">원주</span> 2 × ' + pi + ' × ' + r + ' = <b>' + E.fmt(C0, 2) + 'cm</b></div>';
+    h += '<div class="rd-line"><span class="rd-k rd-k-n">' + n + '조각</span> 한 조각의 호 = 원주 ÷ ' + n + ' = <b>' + E.fmt(C0 / n, 2) + 'cm</b></div>';
+    h += '<div class="rd-line"><span class="rd-note">▶ 잘라 붙이기를 눌러 어떤 모양에 가까워지는지 확인해 보세요.</span></div>';
+    return h;
+  }
+
+  function labDiscovHTML() {
+    if (!LAB.played || LAB.squares) return '';
+    var r = LAB_R, pi = LAB_PI;
+    var half = E.halfCircum(r, pi), ar = E.area(r, pi);
+    return '<div class="discov"><div class="dt">발견했어요!</div>' +
+      '<p>잘라 이어 붙인 모양이 직사각형에 가까워질수록</p>' +
+      '<div class="dgrid">' +
+      '<div class="dline"><b>가로</b> = 원주의 절반 = 반지름 × 3.14 = ' + r + ' × ' + pi + ' = ' + E.fmt(half, 2) + 'cm</div>' +
+      '<div class="dline"><b>세로</b> = 반지름 = ' + r + 'cm</div>' +
+      '<div class="dline"><b>넓이</b> = 가로 × 세로 = ' + E.fmt(half, 2) + ' × ' + r + ' = ' + E.fmt(ar, 2) + 'cm²</div>' +
+      '</div>' +
+      '<div class="eq">원의 넓이 = 반지름 × 반지름 × 3.14</div>' +
+      '<p class="dsub">조각이 많아질수록 울퉁불퉁한 가장자리가 펴져 <b>진짜 직사각형</b>에 가까워져요.</p></div>';
+  }
+
+  function syncLabUI() {
+    var n = LAB.n, pct = Math.round(LAB.prog * 100);
+    var sd = $('#labN'); if (sd && sd.value !== String(LAB.nIdx)) sd.value = String(LAB.nIdx);
+    var snv = $('#labNVal'); if (snv) snv.textContent = n + '등분';
+    var sp = $('#labProg'); if (sp && sp.value !== String(pct)) sp.value = String(pct);
+    var spv = $('#labProgVal'); if (spv) spv.textContent = pct + '%';
+    $('#labBubble').innerHTML = labBubbleHTML();
+    $('#labRead').innerHTML = labReadHTML();
+    $('#labDiscov').innerHTML = labDiscovHTML();
+    var play = $('#labPlay');
+    play.disabled = LAB.playing;
+    play.textContent = LAB.playing ? '자르는 중…' : (LAB.played ? '▶ 다시 잘라 붙이기' : '▶ 잘라 붙이기');
+    $('#labSq').setAttribute('aria-pressed', LAB.squares ? 'true' : 'false');
+    /* 무대 위 알림 띠 */
+    var pill = $('#labPill'), tip = $('#labTip');
+    pill.className = 'stage-pill';
+    if (LAB.squares) {
+      pill.textContent = '안 사각형 ' + E.inscribedSquare(LAB_R) + 'cm² < 원 ' + E.fmt(E.area(LAB_R, LAB_PI), 2) + 'cm² < 밖 사각형 ' + E.circumscribedSquare(LAB_R) + 'cm²';
+      pill.hidden = false;
+      tip.textContent = '정사각형 사이에 원이 있어요';
+    } else if (LAB.playing) {
+      pill.textContent = '피자 조각을 하나씩 이어 붙이는 중…';
+      pill.hidden = false;
+      tip.textContent = '잘라 붙이는 중…';
+    } else if (LAB.played) {
+      pill.textContent = LAB_MSG[LAB.nIdx];
+      pill.hidden = false;
+      tip.innerHTML = LAB.n + '등분 · 가로 = 원주의 절반, 세로 = 반지름';
+    } else {
+      pill.hidden = true;
+      tip.innerHTML = '▶ 잘라 붙이기';
+    }
+    state.dirty.lab = true;
+  }
+
+  function labSetN(idx) {
+    idx = clamp(Math.round(idx), 0, DATA.lab.slices.length - 1);
+    if (LAB.playing) { LAB.playing = false; LAB.prog = 0; LAB.played = false; }
+    LAB.nIdx = idx;
+    LAB.n = DATA.lab.slices[idx];
+    if (LAB.squares) { LAB.squares = false; LAB.prog = 0; LAB.played = false; }
+    else if (LAB.played) { LAB.prog = 1; }
+    else { LAB.prog = 0; LAB.played = false; }
+    syncLabUI();
+  }
+  function labPlay() {
+    if (LAB.playing) return;
+    LAB.squares = false;
+    LAB.from = (LAB.prog >= 0.999) ? 0 : LAB.prog;
+    LAB.prog = LAB.from;
+    LAB.playing = true;
+    LAB.played = false;
+    LAB.t0 = performance.now();
+    syncLabUI();
+  }
+  function labReset() {
+    LAB.playing = false; LAB.played = false; LAB.prog = 0; LAB.squares = false;
+    syncLabUI();
+  }
+  function labSetProg(v) {
+    LAB.playing = false;
+    LAB.squares = false;
+    LAB.prog = clamp(v, 0, 1);
+    LAB.played = LAB.prog >= 0.999;
+    syncLabUI();
+  }
+  function labToggleSquares() {
+    LAB.squares = !LAB.squares;
+    if (LAB.squares) { LAB.playing = false; LAB.prog = 0; LAB.played = false; }
+    syncLabUI();
+  }
+
+  /* ---------- ② 무대 그리기 ---------- */
+  function drawLabWedges(c, L, p) {
+    var n = L.g.n, dth = L.g.dth, rpx = L.rpx;
+    var e = easeInOut(clamp(p, 0, 1));
+    for (var i = 0; i < n; i++) {
+      var tgt = E.sliceTarget(n, rpx, i);
+      var fx = L.X0 + tgt.x, fy = L.Y0 + tgt.y;
+      var oDir = E.sliceOrigDir(n, i);
+      var lift = Math.sin(Math.PI * e) * rpx * 0.10;
+      var ax = lerp(L.C.x, fx, e);
+      var ay = lerp(L.C.y, fy, e) - lift;
+      var dir = E.lerpAngle(oDir, tgt.dir, e);
+      var even = (i % 2 === 0);
+      c.save();
+      c.beginPath();
+      c.moveTo(ax, ay);
+      c.arc(ax, ay, rpx, dir - dth / 2, dir + dth / 2, false);
+      c.closePath();
+      c.fillStyle = even ? '#F4A48F' : '#7DCBC2';
+      c.fill();
+      c.lineWidth = n >= 32 ? 0.7 : (n >= 16 ? 1 : 1.4);
+      c.strokeStyle = even ? 'rgba(194,69,47,.85)' : 'rgba(31,138,126,.85)';
+      c.globalAlpha = n >= 32 ? 0.55 : 0.9;
+      c.stroke();
+      c.restore();
+    }
+  }
+
+  function drawLabDims(c, W, H, L) {
+    var X0 = L.X0, Y0 = L.Y0, rpx = L.rpx;
+    var idealW = Math.PI * rpx;
+    /* 이상적인 직사각형(가로 πr, 세로 r) 점선 틀 */
+    c.save();
+    c.setLineDash([6, 5]); c.lineWidth = 2.2; c.strokeStyle = 'rgba(176,128,42,.85)';
+    c.strokeRect(X0, Y0, idealW, rpx);
+    c.restore();
+    /* 가로 길이 표시선 */
+    var by = Y0 + rpx + 9;
+    dimLine(c, { x: X0, y: by }, { x: X0 + idealW, y: by }, COL_INK, 2, 4.5, 0.75);
+    /* 세로 길이 표시선 (왼쪽 안쪽) */
+    dimLine(c, { x: X0 + 6, y: Y0 }, { x: X0 + 6, y: Y0 + rpx }, 'rgba(22,39,63,.75)', 2, 4.5, 0.75);
+    /* 아래 이름표 */
+    drawChip(c, W, H, W / 2, H - 46, '가로 = 원주의 절반 = ' + E.fmt(E.halfCircum(LAB_R, LAB_PI), 2) + 'cm', chipStyle(ST_CORAL, { fs: 11.8 }));
+    drawChip(c, W, H, W / 2, H - 20, '세로 = 반지름 = ' + LAB_R + 'cm', chipStyle(ST_MINT, { fs: 11.8 }));
+  }
+
+  function drawLabSquares(c, W, H, L) {
+    var C = L.C, r = L.rpx;
+    var r2 = r * Math.SQRT1_2;
+    /* 밖 정사각형 (한 변 = 지름 = 2r) */
+    c.save();
+    c.fillStyle = 'rgba(201,154,60,.10)';
+    c.fillRect(C.x - r, C.y - r, 2 * r, 2 * r);
+    c.setLineDash([8, 5]); c.lineWidth = 2.8; c.strokeStyle = '#B0802A';
+    c.strokeRect(C.x - r, C.y - r, 2 * r, 2 * r);
+    c.restore();
+    /* 원 */
+    fillCircle(c, C.x, C.y, r, 'rgba(239,108,87,.24)', COL_CORAL, 4);
+    /* 안 정사각형 (대각선 = 지름 = 2r) */
+    c.save();
+    c.beginPath();
+    c.moveTo(C.x - r2, C.y - r2); c.lineTo(C.x + r2, C.y - r2);
+    c.lineTo(C.x + r2, C.y + r2); c.lineTo(C.x - r2, C.y + r2);
+    c.closePath();
+    c.fillStyle = 'rgba(77,182,172,.24)'; c.fill();
+    c.setLineDash([7, 5]); c.lineWidth = 2.8; c.strokeStyle = COL_MINT_D; c.stroke();
+    c.restore();
+    drawDot(c, C.x, C.y, 3.2, COL_INK, '#FFFDF6');
+    /* 이름표 3줄 */
+    drawChip(c, W, H, W / 2, H - 62, '원 = 3.14 × ' + LAB_R + ' × ' + LAB_R + ' = ' + E.fmt(E.area(LAB_R, LAB_PI), 2) + 'cm²', chipStyle(ST_CORAL, { fs: 11.8 }));
+    drawChip(c, W, H, W / 2, H - 37, '안 사각형 = 2r² = ' + E.inscribedSquare(LAB_R) + 'cm²', chipStyle(ST_MINT, { fs: 11.8 }));
+    drawChip(c, W, H, W / 2, H - 12, '밖 사각형 = 4r² = ' + E.circumscribedSquare(LAB_R) + 'cm²', chipStyle(ST_GOLD, { fs: 11.8 }));
+  }
+
+  function drawLab() {
+    if (state.tab !== 'lab') return;
+    var cv = $('#cvLab');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var c = m.ctx, W = m.W, H = m.H;
+    var L = labGeom(W, H);
+    if (LAB.squares) { drawLabSquares(c, W, H, L); return; }
+    drawLabWedges(c, L, LAB.prog);
+    if (LAB.prog >= 0.999) drawLabDims(c, W, H, L);
+    else if (LAB.prog <= 0.001) {
+      drawDot(c, L.C.x, L.C.y, 3.4, COL_INK, '#FFFDF6');
+    }
+  }
+
+  /* =====================================================================
+     ③ 소크라테스 도전
+     ===================================================================== */
+  var QZ = {
+    idx: 0, stars: [], solved: [], tried: [], hints: 0, solvedNow: false, feedback: null,
+    played: false, confirming: false, confirmT0: 0, confirmP: 0, attempts: 0, result: false, runStars: 0, popIdx: -1
+  };
+  var HINT_TITLES = { 1: '생각의 실마리', 2: '한 걸음 더', 3: '거의 다 왔어요' };
+  var QKEY = 'g6circle.q';
+  var CONFIRM_DUR = 1400;
+
+  function loadStars() {
+    QZ.stars = DATA.quiz.map(function (q) {
+      var v = 0;
+      try { v = parseInt(localStorage.getItem(QKEY + q.id + '.stars') || '0', 10); } catch (e) { v = 0; }
+      return (isNaN(v) || v < 0) ? 0 : v;
+    });
+    QZ.solved = QZ.stars.map(function (s) { return s > 0; });
+  }
+
+  function loadQ(i) {
+    QZ.idx = clamp(i, 0, DATA.quiz.length - 1);
+    var q = DATA.quiz[QZ.idx];
+    QZ.tried = [];
+    QZ.hints = 0;
+    QZ.attempts = 0;
+    QZ.solvedNow = !!QZ.solved[QZ.idx];
+    QZ.played = false;
+    QZ.confirming = false;
+    QZ.confirmP = 0;
+    QZ.result = false;
+    QZ.popIdx = -1;
+    if (QZ.solvedNow) {
+      var opt = q.options.filter(function (o) { return o.key === q.correct; })[0];
+      QZ.feedback = { kind: 'ok', text: opt.why + '<br><b>한 줄 정리 — ' + q.summary + '</b>' };
+    } else {
+      QZ.feedback = null;
+    }
+    renderQuiz();
+  }
+
+  function quizCardHTML() {
+    if (QZ.result) return quizResultHTML();
+    var q = DATA.quiz[QZ.idx];
+    var st = QZ.solvedNow;
+    var h = '';
+    h += '<div class="qhead"><span class="qtag ' + (q.tagCls || '') + '">' + q.tag + '</span><span class="qtitle">' + q.title + '</span></div>';
+    h += '<p class="qstory">' + q.story + '</p>';
+    h += '<div class="qask"><span class="k">구하는 것</span><b>' + q.ask + '</b></div>';
+    h += '<div class="opts text">';
+    q.options.forEach(function (o) {
+      var isOk = st && o.key === q.correct;
+      var tried = !isOk && QZ.tried.indexOf(o.key) >= 0;
+      var cls = 'opt textopt' + (isOk ? ' ok' : '') + (tried ? ' tried' : '');
+      h += '<button type="button" class="' + cls + '" data-opt="' + o.key + '"' + (st ? ' disabled' : '') +
+        ' aria-label="보기 ' + o.key + ' ' + escapeHTML(o.text) + '">';
+      h += '<span class="okey">' + o.key + '</span>' + escapeHTML(o.text) + '</button>';
+    });
+    h += '</div>';
+
+    if (QZ.feedback) {
+      h += '<div class="bubble ' + (QZ.feedback.kind === 'ok' ? 'ok' : 'bad') + '">' +
+        mascotSVG(QZ.feedback.kind === 'ok' ? 'happy' : 'think') +
+        '<div class="bwrap"><span class="bt">' + (QZ.feedback.kind === 'ok' ? '정답이에요! 별 스탬프를 받았어요' : '음— 다시 생각해 볼까요?') + '</span><p>' + QZ.feedback.text + '</p></div></div>';
+    }
+
+    h += '<div class="hintbar">';
+    for (var n = 1; n <= 3; n++) {
+      var open = n <= QZ.hints;
+      var dis = st || n > QZ.hints + 1;
+      h += '<button type="button" class="hbtn" data-act="hint" data-n="' + n + '"' + (dis ? ' disabled' : '') +
+        ' aria-expanded="' + open + '">힌트 ' + n + (open ? ' ✓' : '') + '</button>';
+    }
+    h += '</div>';
+    for (var k = 1; k <= QZ.hints; k++) {
+      h += '<div class="hintbox"><h4><span>힌트 ' + k + '</span>' + HINT_TITLES[k] + '</h4><p>' + q.hints[k - 1] + '</p></div>';
+    }
+
+    h += '<div class="confirmbar">';
+    h += '<button type="button" class="btn gold small" data-act="confirm"' + (QZ.confirming ? ' disabled' : '') + '>' +
+      (QZ.played ? '▶ 다시 확인해 보기' : '▶ 직접 확인해 보기') + '</button>';
+    if (QZ.played) h += '<div class="cnote">' + q.confirmNote + '</div>';
+    h += '</div>';
+
+    var last = QZ.idx === DATA.quiz.length - 1;
+    var allDone = QZ.solved.every(Boolean);
+    h += '<div class="qnav">';
+    if (QZ.idx > 0) h += '<button type="button" class="btn small" data-act="prev">◀ 이전 문제</button>';
+    if (st) h += '<button type="button" class="btn primary" data-act="next">' + (last ? (allDone ? '완주 결과 보기 →' : '다음 문제 →') : '다음 문제 →') + '</button>';
+    h += '</div>';
+    return h;
+  }
+
+  function quizResultHTML() {
+    var total = QZ.stars.reduce(function (a, b) { return a + b; }, 0);
+    var allStars = QZ.stars.map(function (s) { return s > 0 ? '★' : '☆'; }).join(' ');
+    return '<div class="result">' + mascotSVG('happy') + '<div class="big">8문제 완주!</div>' +
+      '<p class="body" style="text-align:center">원주와 원의 넓이 공식을 모두 써먹어 8문제를 해결했어요.</p>' +
+      '<div class="stars-big" aria-label="문제별 별">' + allStars + '</div>' +
+      '<div class="rstats"><div class="rstat"><span>이번에 얻은 별</span><b>' + QZ.runStars + '개</b></div>' +
+      '<div class="rstat"><span>모은 별 (전체)</span><b>' + total + '개</b></div></div>' +
+      '<div class="qnav"><button type="button" class="btn small" data-act="review">◀ 문제 다시 보기</button>' +
+      '<button type="button" class="btn primary" data-act="restart">↺ 처음부터 다시 풀기</button></div>' +
+      '<p class="sr-note">별 스탬프는 이 기기에 저장돼요. 다시 풀면 별을 더 모을 수 있어요.</p>' +
+      '</div>';
+  }
+
+  function renderQuiz() {
+    var q = DATA.quiz[QZ.idx];
+    $('#qProgTxt').textContent = QZ.result ? '완주!' : ('문제 ' + (QZ.idx + 1) + ' / ' + DATA.quiz.length);
+    var sh = '';
+    for (var i = 0; i < DATA.quiz.length; i++) {
+      var s = QZ.stars[i];
+      sh += '<span class="star' + (s > 0 ? ' on' : '') + (i === QZ.idx && !QZ.result ? ' cur' : '') + (QZ.popIdx === i ? ' pop' : '') +
+        '" aria-label="문제 ' + (i + 1) + ' 별 ' + s + '개">' + (s > 0 ? '★' : (i + 1)) + '</span>';
+    }
+    $('#qStars').innerHTML = sh;
+    var note = $('#quizStageNote');
+    if (QZ.result) note.innerHTML = '8문제를 모두 풀었어요!';
+    else if (QZ.confirming) note.innerHTML = '확인해 보는 중…';
+    else if (QZ.played) note.innerHTML = q.confirmNote;
+    else note.innerHTML = '그림을 보며 생각해 보세요';
+    var pill = $('#quizPill');
+    if (!QZ.result && QZ.played && !QZ.confirming) { pill.textContent = q.confirmPill; pill.hidden = false; }
+    else pill.hidden = true;
+    $('#quizCard').innerHTML = quizCardHTML();
+    state.dirty.quiz = true;
+  }
+
+  function quizPick(key) {
+    if (QZ.solvedNow || QZ.confirming || QZ.result) return;
+    var q = DATA.quiz[QZ.idx];
+    var opt = q.options.filter(function (o) { return o.key === key; })[0];
+    if (!opt) return;
+    QZ.attempts++;
+    if (key === q.correct) {
+      QZ.solvedNow = true;
+      QZ.solved[QZ.idx] = true;
+      QZ.stars[QZ.idx] += 1;
+      QZ.runStars += 1;
+      QZ.popIdx = QZ.idx;
+      try { localStorage.setItem(QKEY + q.id + '.stars', String(QZ.stars[QZ.idx])); } catch (e) { /* 저장 불가해도 진행 */ }
+      QZ.feedback = { kind: 'ok', text: opt.why + '<br><b>한 줄 정리 — ' + q.summary + '</b>' };
+      QZ.tried = [];
+    } else {
+      if (QZ.tried.indexOf(key) < 0) QZ.tried.push(key);
+      QZ.feedback = { kind: 'bad', text: opt.mis || '다시 한번 그림을 살펴볼까요?' };
+    }
+    renderQuiz();
+  }
+  function quizHint(n) {
+    if (QZ.solvedNow || QZ.result) return;
+    if (n !== QZ.hints + 1) return;
+    QZ.hints = n;
+    renderQuiz();
+  }
+  function quizConfirm() {
+    if (QZ.confirming) return;
+    QZ.confirming = true;
+    QZ.played = true;
+    QZ.confirmT0 = performance.now();
+    QZ.confirmP = 0;
+    renderQuiz();
+  }
+  function quizNext() {
+    var last = QZ.idx === DATA.quiz.length - 1;
+    var allDone = QZ.solved.every(Boolean);
+    if (last) {
+      if (allDone) { QZ.result = true; renderQuiz(); }
+      return;
+    }
+    loadQ(QZ.idx + 1);
+  }
+  function quizRestart() {
+    QZ.solved = DATA.quiz.map(function () { return false; });
+    QZ.runStars = 0;
+    QZ.result = false;
+    loadQ(0);
+  }
+
+  /* ---------- ③ 문제 그림 (9종 view) ---------- */
+  function quizCenterY(H) { return 46 + (H - 46 - 54) / 2; }
+
+  /* 1) 반지름 4cm 원 — 반지름(민트)을 보고 원주(코랄)·지름(골드) 확인 */
+  function figCircumR(c, W, H, v, p) {
+    var R = Math.min((W - 120) / 2, (H - 116) / 2);
+    var cx = W / 2, cy = quizCenterY(H) + 2;
+    fillCircle(c, cx, cy, R, '#FFF3D8', COL_INK, 3);
+    /* 지름 (확인 애니메이션) */
+    var da = clamp((p - 0.2) / 0.45, 0, 1);
+    if (da > 0) {
+      dimLine(c, { x: cx - R * da, y: cy }, { x: cx + R * da, y: cy }, '#B0802A', 3.4, 6, 0.95);
+      if (da > 0.8) labelText(c, cx, cy + Math.min(17, R * 0.28), '지름 ' + (v.r * 2) + 'cm', { fs: 12.5, fg: COL_GOLD_DD });
+    }
+    /* 반지름 (민트) — 늘 보임 */
+    lineScreen(c, { x: cx, y: cy }, { x: cx + R, y: cy }, { color: COL_MINT_D, lw: 4 });
+    drawDot(c, cx + R, cy, 4.6, COL_MINT_D);
+    drawDot(c, cx, cy, 3.2, COL_MINT_D);
+    labelText(c, cx + R * 0.5, cy - 13, '반지름 ' + v.r + 'cm', { fs: 12.5, fg: COL_MINT_DD });
+    /* 원주(코랄) — 확인 애니메이션: 위에서 시계 방향으로 한 바퀴 */
+    if (p > 0) ringArc(c, cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p, COL_CORAL, 5.5, 0.95);
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, '지름 ' + (v.r * 2) + 'cm → ' + (v.r * 2) + ' × 3.14 = 25.12cm', chipStyle(ST_CORAL, { fs: 12 }));
+  }
+
+  /* 2) 지름 10cm 원 — 굵은 지름(골드)을 보고 원주(코랄) 펼치기 */
+  function figCircumD(c, W, H, v, p) {
+    var R = Math.min((W - 90) / 2, (H - 170) / 2);
+    var cx = W / 2, cy = 46 + R + 8;
+    fillCircle(c, cx, cy, R, '#FFF3D8', COL_INK, 3);
+    dimLine(c, { x: cx - R, y: cy }, { x: cx + R, y: cy }, '#B0802A', 3.6, 6, 0.95);
+    drawDot(c, cx, cy, 3.2, COL_GOLD_DD);
+    labelText(c, cx, cy + 17, '지름 ' + v.d + 'cm', { fs: 12.5, fg: COL_GOLD_DD });
+    if (p > 0) ringArc(c, cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, p * 1.4), COL_CORAL, 5.5, 0.95);
+    /* 펼친 원주 막대 */
+    var barA = clamp((p - 0.25) / 0.75, 0, 1);
+    var barY = cy + R + 28, barW = W - 44, bx = (W - barW) / 2;
+    if (barA > 0) {
+      c.save();
+      rr(c, bx, barY - 5, barW * barA, 10, 5);
+      c.fillStyle = 'rgba(239,108,87,.82)'; c.fill();
+      c.restore();
+      if (barA >= 0.999) {
+        labelText(c, W / 2, barY + 20, '펼친 원주 = 3.14 × ' + v.d + ' = 31.4cm', { fs: 12.5, fg: COL_CORAL_D });
+      }
+    } else if (p <= 0) {
+      labelText(c, W / 2, barY + 4, '한 바퀴 굴리면 얼마나 될까요?', { fs: 12.2, fg: COL_MUTED });
+    }
+  }
+
+  /* 3) 원주 18.84cm — 거꾸로 지름 찾기 */
+  function figReverseD(c, W, H, v, p) {
+    var R = Math.min((W - 120) / 2, (H - 140) / 2);
+    var cx = W / 2, cy = quizCenterY(H) + 4;
+    fillCircle(c, cx, cy, R, '#FFF3D8', COL_CORAL, 5);
+    labelText(c, cx, cy - R - 14, '원주 ' + E.fmt(v.C, 2) + 'cm', { fs: 13, fg: COL_CORAL_D });
+    var a = clamp(p / 0.85, 0, 1);
+    if (a > 0) {
+      dimLine(c, { x: cx - R * a, y: cy }, { x: cx + R * a, y: cy }, '#B0802A', 3.6, 6, 0.95);
+      drawDot(c, cx, cy, 3.2, COL_GOLD_DD);
+      if (a > 0.6) labelText(c, cx, cy + 17, p >= 0.999 ? ('지름 ' + v.d + 'cm') : '지름 ?', { fs: 12.5, fg: COL_GOLD_DD });
+    } else {
+      labelText(c, cx, cy, '?', { fs: 26, fg: 'rgba(22,39,63,.35)' });
+    }
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, E.fmt(v.C, 2) + ' ÷ 3.14 = ' + v.d + 'cm', chipStyle(ST_GOLD, { fs: 12 }));
+  }
+
+  /* 4) 반지름 6cm 원 — r×r 정사각형(36cm²)을 강조해 넓이 공식 발견 */
+  function figAreaR(c, W, H, v, p) {
+    var R = Math.min((W - 70) / 2, (H - 130) / 2);
+    var cx = W / 2, cy = quizCenterY(H) + 2;
+    fillCircle(c, cx, cy, R, '#FFF3D8', COL_INK, 3);
+    if (p > 0) fillCircle(c, cx, cy, R - 1.5, 'rgba(239,108,87,' + (0.16 + 0.14 * p) + ')', null);
+    /* r×r 정사각형 (오른쪽 위 사분면) */
+    c.save();
+    c.fillStyle = 'rgba(244,185,66,' + (0.34 + 0.2 * p) + ')';
+    c.fillRect(cx, cy - R, R, R);
+    c.strokeStyle = '#B0802A'; c.lineWidth = 2.6; c.setLineDash([6, 4]);
+    c.strokeRect(cx, cy - R, R, R);
+    c.restore();
+    labelText(c, cx + R * 0.5, cy - R * 0.5, v.r + ' × ' + v.r + ' = ' + (v.r * v.r) + 'cm²', { fs: Math.max(11, Math.min(13, R * 0.12)), fg: COL_GOLD_DD });
+    /* 반지름 (민트) */
+    lineScreen(c, { x: cx, y: cy }, { x: cx + R, y: cy }, { color: COL_MINT_D, lw: 4 });
+    drawDot(c, cx + R, cy, 4.6, COL_MINT_D);
+    drawDot(c, cx, cy, 3.2, COL_MINT_D);
+    labelText(c, cx + R * 0.5, cy + 16, '반지름 ' + v.r + 'cm', { fs: 12.5, fg: COL_MINT_DD });
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, '3.14 × ' + (v.r * v.r) + ' = 113.04cm²', chipStyle(ST_CORAL, { fs: 12 }));
+  }
+
+  /* 5) 반지름 5cm 반원 — 굽은 곡선 + 자른 지름 */
+  function figSemi(c, W, H, v, p) {
+    var R = Math.min((W - 70) / 2, H - 46 - 54 - 50);
+    var cx = W / 2;
+    var baseY = 46 + (H - 46 - 54 - R) / 2 + R;
+    /* 반원 */
+    c.save();
+    c.beginPath();
+    c.moveTo(cx - R, baseY);
+    c.arc(cx, baseY, R, Math.PI, 2 * Math.PI, false);
+    c.closePath();
+    c.fillStyle = '#FFF3D8'; c.fill();
+    c.lineWidth = 3; c.strokeStyle = COL_INK; c.stroke();
+    c.restore();
+    /* 반지름 (민트, 위로) */
+    lineScreen(c, { x: cx, y: baseY }, { x: cx, y: baseY - R }, { color: COL_MINT_D, lw: 4 });
+    drawDot(c, cx, baseY - R, 4.6, COL_MINT_D);
+    drawDot(c, cx, baseY, 3.2, COL_MINT_D);
+    labelText(c, cx + 8, baseY - R * 0.5, '반지름 ' + v.r + 'cm', { fs: 12.5, fg: COL_MINT_DD, align: 'left' });
+    if (p > 0) {
+      /* 굽은 곡선 (코랄) */
+      c.save();
+      c.beginPath();
+      c.arc(cx, baseY, R, Math.PI, Math.PI + Math.PI * p, false);
+      c.lineWidth = 6.5; c.strokeStyle = COL_CORAL; c.lineCap = 'round'; c.stroke();
+      c.restore();
+      /* 자른 직선 = 지름 (골드) */
+      lineScreen(c, { x: cx - R, y: baseY }, { x: cx - R + 2 * R * p, y: baseY }, { color: '#B0802A', lw: 5.5 });
+    }
+    if (p > 0.45) labelText(c, cx, baseY - R - 15, '곡선 ' + E.fmt(E.semiArc(v.r, 3.14), 2) + 'cm', { fs: 12.5, fg: COL_CORAL_D, alpha: clamp((p - 0.45) / 0.2, 0, 1) });
+    if (p > 0.55) labelText(c, cx, baseY + 17, '지름 ' + (v.r * 2) + 'cm', { fs: 12.5, fg: COL_GOLD_DD, alpha: clamp((p - 0.55) / 0.2, 0, 1) });
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 20, '곡선 ' + E.fmt(E.semiArc(v.r, 3.14), 2) + ' + 지름 ' + (v.r * 2) + ' = 25.7cm', chipStyle(ST_CORAL, { fs: 11.5 }));
+  }
+
+  /* 6) 반지름 4cm 사분원 — 넓이는 원 전체의 1/4 */
+  function figQuarter(c, W, H, v, p) {
+    var R = Math.min(W - 110, H - 46 - 54 - 40);
+    var left = (W - R) / 2;
+    var top = 46 + (H - 46 - 54 - R) / 2;
+    var ax = left, ay = top + R;
+    /* 사분원 조각 */
+    c.save();
+    c.beginPath();
+    c.moveTo(ax, ay);
+    c.lineTo(ax + R, ay);
+    c.arc(ax, ay, R, 0, -Math.PI / 2, true);
+    c.closePath();
+    c.fillStyle = '#FFF3D8'; c.fill();
+    c.lineWidth = 3; c.strokeStyle = COL_INK; c.stroke();
+    c.restore();
+    if (p > 0) {
+      c.save();
+      c.beginPath();
+      c.moveTo(ax, ay);
+      c.lineTo(ax + R, ay);
+      c.arc(ax, ay, R, 0, -Math.PI / 2, true);
+      c.closePath();
+      c.fillStyle = 'rgba(239,108,87,' + (0.10 + 0.26 * p) + ')'; c.fill();
+      c.restore();
+      /* 호 강조 */
+      c.save();
+      c.beginPath();
+      c.arc(ax, ay, R, 0, -Math.PI / 2 * p, true);
+      c.lineWidth = 6.5; c.strokeStyle = COL_CORAL; c.lineCap = 'round'; c.stroke();
+      c.restore();
+      lineScreen(c, { x: ax, y: ay }, { x: ax + R, y: ay }, { color: '#B0802A', lw: 4.5 });
+      lineScreen(c, { x: ax, y: ay }, { x: ax, y: ay - R }, { color: '#B0802A', lw: 4.5 });
+    }
+    /* 직각 표시 */
+    c.save();
+    c.strokeStyle = COL_GOLD_D; c.lineWidth = 2; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(ax, ay - 15); c.lineTo(ax + 15, ay - 15); c.lineTo(ax + 15, ay); c.stroke();
+    c.restore();
+    /* 반지름 표시 (확인 애니메이션 전에는 민트, 뒤에는 골드 강조선이 덮음) */
+    if (p <= 0) {
+      lineScreen(c, { x: ax, y: ay }, { x: ax + R, y: ay }, { color: COL_MINT_D, lw: 3.6 });
+      lineScreen(c, { x: ax, y: ay }, { x: ax, y: ay - R }, { color: COL_MINT_D, lw: 3.6 });
+    }
+    drawDot(c, ax + R, ay, 4.6, COL_MINT_D);
+    drawDot(c, ax, ay - R, 4.6, COL_MINT_D);
+    labelText(c, ax + R * 0.5, ay + 16, '반지름 ' + v.r + 'cm', { fs: 12.5, fg: COL_MINT_DD });
+    labelText(c, ax + 8, ay - R * 0.72, '반지름 ' + v.r + 'cm', { fs: 12.5, fg: COL_MINT_DD, align: 'left' });
+    labelText(c, ax + R * 0.52, ay - R * 0.36, '사분원', { fs: 13, fg: 'rgba(22,39,63,.55)' });
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, '원의 넓이 50.24 ÷ 4 = 12.56cm²', chipStyle(ST_CORAL, { fs: 12 }));
+  }
+
+  /* 7) 도넛 모양 — 큰 원 − 작은 원 */
+  function figDonut(c, W, H, v, p) {
+    var R = Math.min((W - 110) / 2, (H - 46 - 54 - 30) / 2);
+    var cx = W / 2, cy = quizCenterY(H);
+    var rIn = R * (v.r / v.R);
+    fillCircle(c, cx, cy, R, '#FFF3D8', COL_INK, 3);
+    fillCircle(c, cx, cy, rIn, '#FFFBF1', COL_INK, 3);
+    /* 도넛 부분 코랄로 채우기 (시계 방향 쓸기) */
+    if (p > 0) {
+      var a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * p;
+      c.save();
+      c.beginPath();
+      c.arc(cx, cy, R - 1.5, a0, a1, false);
+      c.arc(cx, cy, rIn + 1.5, a1, a0, true);
+      c.closePath();
+      c.fillStyle = 'rgba(239,108,87,.58)'; c.fill();
+      c.restore();
+    }
+    /* 큰 반지름 (민트, 오른쪽으로) — 채우기 위에 다시 그린다 */
+    lineScreen(c, { x: cx, y: cy }, { x: cx + R, y: cy }, { color: COL_MINT_D, lw: 3.8 });
+    drawDot(c, cx + R, cy, 4.6, COL_MINT_D);
+    labelText(c, cx + R * 0.56, cy + 16, '큰 반지름 ' + v.R + 'cm', { fs: 12, fg: COL_MINT_DD });
+    /* 작은 반지름 (골드, 위로) */
+    lineScreen(c, { x: cx, y: cy }, { x: cx, y: cy - rIn }, { color: '#B0802A', lw: 3.8 });
+    drawDot(c, cx, cy - rIn, 4.6, '#B0802A');
+    labelText(c, cx, cy - rIn - 13, '작은 반지름 ' + v.r + 'cm', { fs: 12, fg: COL_GOLD_DD });
+    drawDot(c, cx, cy, 3.4, COL_INK);
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, '113.04 − 28.26 = 84.78cm²', chipStyle(ST_CORAL, { fs: 12 }));
+  }
+
+  /* 8) 정사각형 안에 꼭 맞는 원 */
+  function figSquareCircle(c, W, H, v, p) {
+    var S = Math.min(W - 90, H - 46 - 54 - 30);
+    var left = (W - S) / 2;
+    var top = 46 + (H - 46 - 54 - S) / 2;
+    var cx = W / 2, cy = top + S / 2, R = S / 2;
+    /* 정사각형 */
+    c.save();
+    c.fillStyle = '#FFFFFF'; c.fillRect(left, top, S, S);
+    c.lineWidth = 3; c.strokeStyle = COL_INK; c.strokeRect(left, top, S, S);
+    c.restore();
+    /* 안에 꼭 맞는 원 */
+    fillCircle(c, cx, cy, R, '#FFF3D8', COL_INK, 2.8);
+    if (p > 0) fillCircle(c, cx, cy, R - 1.5, 'rgba(239,108,87,' + (0.12 + 0.28 * p) + ')', null);
+    /* 한 변 = 지름 (정사각형 아래에 적어 확인 띠와 겹치지 않게) */
+    labelText(c, W / 2, top + S + 16, '한 변 ' + v.s + 'cm (= 원의 지름)', { fs: 12.2, fg: COL_INK });
+    /* 반지름 (민트) */
+    lineScreen(c, { x: cx, y: cy }, { x: cx + R, y: cy }, { color: COL_MINT_D, lw: 3.8 });
+    drawDot(c, cx + R, cy, 4.6, COL_MINT_D);
+    drawDot(c, cx, cy, 3.2, COL_MINT_D);
+    labelText(c, cx + R * 0.5, cy - 13, '반지름 ' + (v.s / 2) + 'cm', { fs: 12.2, fg: COL_MINT_DD });
+    if (p > 0) ringArc(c, cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p, COL_CORAL, 5.2, 0.95);
+    if (p >= 0.999) drawChip(c, W, H, W / 2, H - 22, '반지름 ' + (v.s / 2) + 'cm → ' + (v.s / 2) + ' × ' + (v.s / 2) + ' × 3.14 = 78.5cm²', chipStyle(ST_CORAL, { fs: 11.5 }));
+  }
+
+  function drawQuizFigure(c, W, H, view, p) {
+    if (view.type === 'circumR') figCircumR(c, W, H, view, p);
+    else if (view.type === 'circumD') figCircumD(c, W, H, view, p);
+    else if (view.type === 'reverseD') figReverseD(c, W, H, view, p);
+    else if (view.type === 'areaR') figAreaR(c, W, H, view, p);
+    else if (view.type === 'semi') figSemi(c, W, H, view, p);
+    else if (view.type === 'quarter') figQuarter(c, W, H, view, p);
+    else if (view.type === 'donut') figDonut(c, W, H, view, p);
+    else if (view.type === 'squareCircle') figSquareCircle(c, W, H, view, p);
+  }
+
+  function drawQuiz() {
+    if (state.tab !== 'quiz') return;
+    var cv = $('#cvQuiz');
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 20) return;
+    var m = setupCanvas(cv);
+    var q = DATA.quiz[QZ.idx];
+    var p = QZ.confirming ? easeInOut(QZ.confirmP) : (QZ.played ? 1 : 0);
+    drawQuizFigure(m.ctx, m.W, m.H, q.view, p);
+  }
+
+  /* =====================================================================
+     탭 · 이벤트 · 루프
+     ===================================================================== */
+  function setTab(mode) {
+    state.tab = mode;
+    $$('.mtab').forEach(function (b) {
+      var sel = b.getAttribute('data-mode') === mode;
+      b.setAttribute('aria-selected', sel ? 'true' : 'false');
+      b.tabIndex = sel ? 0 : -1;
+    });
+    $('#panelExplore').hidden = mode !== 'explore';
+    $('#panelLab').hidden = mode !== 'lab';
+    $('#panelQuiz').hidden = mode !== 'quiz';
+    document.body.setAttribute('data-tab', mode);
+    if (mode === 'explore') { renderExCard(); drawExplore(); state.dirty.explore = false; }
+    if (mode === 'lab') { syncLabUI(); drawLab(); state.dirty.lab = false; }
+    if (mode === 'quiz') { renderQuiz(); drawQuiz(); state.dirty.quiz = false; }
+  }
+
+  function markDirtyAll() { state.dirty.explore = true; state.dirty.lab = true; state.dirty.quiz = true; }
+
+  function loop(now) {
+    if (EX.playing) {
+      var el = clamp((now - EX.t0) / EX.dur, 0, 1);
+      EX.prog = el;
+      state.dirty.explore = true;
+      if (el >= 1) {
+        EX.prog = 1; EX.playing = false; EX.played = true;
+        renderExCard();
+      }
+    }
+    if (LAB.playing) {
+      var el2 = clamp((now - LAB.t0) / LAB.dur, 0, 1);
+      LAB.prog = LAB.from + (1 - LAB.from) * easeInOut(el2);
+      var pv = $('#labProg'); if (pv) pv.value = String(Math.round(LAB.prog * 100));
+      var pvv = $('#labProgVal'); if (pvv) pvv.textContent = Math.round(LAB.prog * 100) + '%';
+      state.dirty.lab = true;
+      if (el2 >= 1) {
+        LAB.prog = 1; LAB.playing = false; LAB.played = true;
+        syncLabUI();
+      }
+    }
+    if (QZ.confirming) {
+      QZ.confirmP = clamp((now - QZ.confirmT0) / CONFIRM_DUR, 0, 1);
+      if (state.tab === 'quiz') state.dirty.quiz = true;
+      if (QZ.confirmP >= 1) {
+        QZ.confirming = false;
+        renderQuiz();
+      }
+    }
+    if (state.tab === 'explore' && state.dirty.explore) { drawExplore(); state.dirty.explore = false; }
+    if (state.tab === 'lab' && state.dirty.lab) { drawLab(); state.dirty.lab = false; }
+    if (state.tab === 'quiz' && state.dirty.quiz) { drawQuiz(); state.dirty.quiz = false; }
+    requestAnimationFrame(loop);
+  }
+
+  function wire() {
+    /* 탭 */
+    $$('.mtab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-mode')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var tabs = $$('.mtab');
+        var i = tabs.indexOf(b);
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[ni].focus();
+        setTab(tabs[ni].getAttribute('data-mode'));
+      });
+    });
+
+    /* ① 원주·원주율 탐구 */
+    $('#exCard').addEventListener('click', function (e) {
+      var pi = e.target.closest ? e.target.closest('[data-pi]') : null;
+      if (pi) { exSetPi(parseFloat(pi.getAttribute('data-pi'))); return; }
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'ex-play') exPlay();
+      else if (a === 'ex-reset') exReset();
+    });
+    $('#exCard').addEventListener('input', function (e) {
+      var t = e.target;
+      if (t && t.id === 'exD') exSetD(parseInt(t.value, 10));
+    });
+
+    /* ② 피자 조각 실험실 */
+    $('#labCard').addEventListener('click', function (e) {
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'lab-play') labPlay();
+      else if (a === 'lab-reset') labReset();
+      else if (a === 'lab-squares') labToggleSquares();
+    });
+    $('#labCard').addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'labN') labSetN(parseInt(t.value, 10));
+      else if (t.id === 'labProg') labSetProg(parseInt(t.value, 10) / 100);
+    });
+
+    /* ③ 소크라테스 도전 */
+    $('#quizCard').addEventListener('click', function (e) {
+      var o = e.target.closest ? e.target.closest('[data-opt]') : null;
+      if (o) { if (!o.disabled) quizPick(o.getAttribute('data-opt')); return; }
+      var act = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!act || act.disabled) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'hint') quizHint(parseInt(act.getAttribute('data-n'), 10));
+      else if (a === 'confirm') quizConfirm();
+      else if (a === 'prev') loadQ(QZ.idx - 1);
+      else if (a === 'next') quizNext();
+      else if (a === 'review') { QZ.result = false; renderQuiz(); }
+      else if (a === 'restart') quizRestart();
+    });
+
+    window.addEventListener('resize', markDirtyAll);
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(function () { markDirtyAll(); });
+      ro.observe($('#cvExplore'));
+      ro.observe($('#cvLab'));
+      ro.observe($('#cvQuiz'));
+    }
+  }
+
+  function init() {
+    EX.d = clamp(DATA.explore.dDefault, DATA.explore.dMin, DATA.explore.dMax);
+    EX.pi = DATA.explore.piDefault;
+    LAB.nIdx = Math.max(0, DATA.lab.slices.indexOf(DATA.lab.nDefault));
+    LAB.n = DATA.lab.slices[LAB.nIdx];
+    loadStars();
+    loadQ(0);
+    wire();
+    setTab('explore');
+    requestAnimationFrame(loop);
+  }
+
+  /* 테스트용 훅 (검수 스크립트에서만 사용) */
+  window.__g6 = {
+    E: E, DATA: DATA, EX: EX, LAB: LAB, QZ: QZ,
+    tab: function () { return state.tab; },
+    setTab: setTab,
+    busy: function () { return EX.playing || LAB.playing || QZ.confirming; },
+    animKind: function () { return EX.playing ? 'explore' : (LAB.playing ? 'lab' : (QZ.confirming ? 'quiz' : null)); },
+    exSetD: exSetD, exSetPi: exSetPi, exPlay: exPlay, exReset: exReset,
+    labSetN: labSetN, labPlay: labPlay, labReset: labReset, labSetProg: labSetProg, labToggleSquares: labToggleSquares,
+    quizPick: quizPick, quizHint: quizHint, quizConfirm: quizConfirm, quizNext: quizNext,
+    loadQ: loadQ, quizRestart: quizRestart
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
