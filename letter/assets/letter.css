@@ -713,6 +713,48 @@ small{font-size:12.5px;}
 .soon-wrap h1{font-size:23px;line-height:1.4;letter-spacing:-0.04em;font-weight:800;}
 .soon-wrap p{margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.8;}
 
+/* ---- 18. 시리즈 「다음 학교로 가는 12개월」 (2027~) --------------------- */
+.seriesline{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:10px;
+  font-size:11.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.5;
+  color:var(--theme-ink);background:var(--theme-soft);border-radius:999px;padding:5px 11px;
+}
+.seriesline span{font-weight:700;color:var(--ink-2);}
+.seriesline span::before{content:"·";margin-right:8px;color:var(--theme);}
+
+.ptline{
+  margin-top:14px;padding:12px 14px 13px 15px;border-radius:14px;
+  background:#fff;border:1px solid var(--line-soft);border-left:4px solid var(--theme);
+  font-size:13.4px;line-height:1.72;color:var(--ink);
+}
+.ptline .lbl{
+  display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  color:var(--theme-ink);margin-bottom:3px;
+}
+.ptline b{font-weight:800;color:var(--ink);}
+
+.notice{
+  margin-top:16px;padding:11px 14px;border-radius:12px;
+  background:var(--theme-soft);border:1px solid var(--line);
+  font-size:12.6px;font-weight:700;line-height:1.6;color:var(--theme-ink);
+}
+.notice a{font-weight:800;border-bottom:1px solid currentColor;}
+
+/* 아카이브: 발송 리듬 칩 · 2트랙 안내 */
+.pacing{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.pacing span{
+  font-size:11px;font-weight:800;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+}
+.tracks{display:grid;gap:8px;margin-top:12px;}
+@media (min-width:560px){ .tracks{grid-template-columns:1fr 1fr;} }
+.tracks div{
+  background:var(--sheet);border:1px solid var(--line-soft);border-radius:14px;
+  padding:11px 13px;font-size:12.4px;line-height:1.62;color:var(--ink-3);
+}
+.tracks div b{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--theme-ink);margin-bottom:2px;}
+.about b{font-weight:800;color:var(--ink-2);}
+
 /* ---- 17. 인쇄 ----------------------------------------------------------- */
 @media print{
   @page{size:A4;margin:14mm 13mm;}
@@ -758,4 +800,17 @@ small{font-size:12.5px;}
   .foot .fine::before{content:" · ";}
   .foot .links{display:none;}
   .cta{padding:14pt 14pt 12pt;}
+  .seriesline,.ptline,.notice,.tracks div,.pacing span{box-shadow:none !important;}
+  /* 2027~ 시리즈: 한 호를 A4 5장 안에 담기 위한 인쇄 여백 조정 */
+  .cover{padding:16px 16px 12px;margin-top:0;}
+  .deck{padding:12px 14px 10px;margin-top:9px;}
+  .sec{break-inside:auto;margin-top:7mm;}
+  .lead{font-size:9.8pt;line-height:1.55;}
+  .body p{font-size:9.8pt;line-height:1.62;}
+  .cards,.changes,.steps,.reasons{gap:8px;}
+  .tip{padding:12px 14px 11px;margin-top:10px;}
+  .fold{break-inside:auto;margin-top:8px;}
+  .fold .f-body{padding-top:6px;padding-bottom:7px;}
+  .cta{padding:11pt 11pt 9pt;margin-top:4mm;}
+  .foot{margin-top:3.5mm;padding-top:2mm;}
 }
