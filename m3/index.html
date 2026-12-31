@@ -470,9 +470,14 @@ details.ask .ask-a b{color:var(--mint)}
 .hero-formula.frac .fr{vertical-align:-.42em}
 @media (max-width:359px){
   .utabs{gap:5px;padding-left:9px;padding-right:9px}
-  .utab{padding:8px 8px 9px}
-  .utab .ut-name{font-size:11px}
-  .utab .ut-p{font-size:8.5px}
+  .utab{padding:8px 6px 9px}
+  .utab .ut-name{font-size:10.5px}
+  .utab .ut-p{font-size:8px}
+}
+@media (max-width:400px){
+  .utabs{gap:6px;padding-left:10px;padding-right:10px}
+  .utab{padding:9px 8px 10px}
+  .utab .ut-name{font-size:12px}
 }
 </style>
 </head>
@@ -1434,6 +1439,405 @@ details.ask .ask-a b{color:var(--mint)}
         { t:'pad', q:'가로가 세로보다 3 cm 긴 직사각형의 넓이가 40 cm²일 때, 세로의 길이는 몇 cm인가?', a:'5', card:2,
           why:'세로를 x cm라 하면 x(x + 3) = 40 → x² + 3x - 40 = 0 → (x + 8)(x - 5) = 0 → x = -8 또는 5. 길이는 양수이므로 x = 5 cm입니다. -8은 조건에 맞지 않아 버립니다.' }
       ]
+    },
+    {
+      id:16, unit:4, no:1, title:'이차함수의 뜻과 y = ax²의 그래프', short:'y = ax²의 그래프는 원점을 꼭짓점으로 하는 포물선', tag:'이차함수의 뜻',
+      intro:'이차함수의 뜻과 함숫값을 알아보고, y = ax²의 그래프가 어떤 모양이고 a가 부호와 폭에 어떤 영향을 주는지 정리합니다.',
+      concepts:[
+        { k:'WHY', t:'한 변이 x인 정사각형의 넓이 y는 왜 곡선이 될까?', h:
+          '<p class="lead">한 변의 길이가 x인 정사각형의 넓이는 y = x²입니다. x = 1, 2, 3일 때 넓이는 1, 4, 9로, x가 2배가 되면 y는 4배가 됩니다.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>x</span><span>y = x²</span><span>점</span></div>' +
+            '<div class="tr"><span>-2</span><span class="val">4</span><span class="val">(-2, 4)</span></div>' +
+            '<div class="tr"><span>-1</span><span class="val">1</span><span class="val">(-1, 1)</span></div>' +
+            '<div class="tr"><span>0</span><span class="val">0</span><span class="val">(0, 0)</span></div>' +
+            '<div class="tr"><span>1</span><span class="val">1</span><span class="val">(1, 1)</span></div>' +
+            '<div class="tr"><span>2</span><span class="val">4</span><span class="val">(2, 4)</span></div>' +
+          '</div>' +
+          '<svg class="fig" viewBox="0 0 300 170" role="img" aria-label="y는 x제곱의 그래프. 원점을 꼭짓점으로 하는 아래로 볼록한 포물선이 (-2,4), (-1,1), (1,1), (2,4)를 지난다">' +
+            '<line class="ax" x1="20" y1="140" x2="286" y2="140"/>' +
+            '<line class="ax" x1="150" y1="10" x2="150" y2="152"/>' +
+            '<path class="mintln" d="M37.5 15.0 L43.1 27.2 L48.8 38.8 L54.4 49.7 L60.0 60.0 L65.6 69.7 L71.2 78.8 L76.9 87.2 L82.5 95.0 L88.1 102.2 L93.8 108.8 L99.4 114.7 L105.0 120.0 L110.6 124.7 L116.2 128.8 L121.9 132.2 L127.5 135.0 L133.1 137.2 L138.8 138.8 L144.4 139.7 L150.0 140.0 L155.6 139.7 L161.2 138.8 L166.9 137.2 L172.5 135.0 L178.1 132.2 L183.8 128.8 L189.4 124.7 L195.0 120.0 L200.6 114.7 L206.2 108.8 L211.9 102.2 L217.5 95.0 L223.1 87.2 L228.8 78.8 L234.4 69.7 L240.0 60.0 L245.6 49.7 L251.2 38.8 L256.9 27.2 L262.5 15.0"/>' +
+            '<circle class="f-gold" cx="60" cy="60" r="3.6"/>' +
+            '<circle class="f-gold" cx="105" cy="120" r="3.6"/>' +
+            '<circle class="f-gold" cx="150" cy="140" r="3.6"/>' +
+            '<circle class="f-gold" cx="195" cy="120" r="3.6"/>' +
+            '<circle class="f-gold" cx="240" cy="60" r="3.6"/>' +
+            '<text x="68" y="50" text-anchor="start" class="f-cap">(-2, 4)</text>' +
+            '<text x="105" y="108" text-anchor="middle" class="f-cap">(-1, 1)</text>' +
+            '<text x="195" y="108" text-anchor="middle" class="f-cap">(1, 1)</text>' +
+            '<text x="232" y="50" text-anchor="end" class="f-cap">(2, 4)</text>' +
+            '<text x="60" y="156" text-anchor="middle" class="f-cap">-2</text>' +
+            '<text x="105" y="156" text-anchor="middle" class="f-cap">-1</text>' +
+            '<text x="142" y="156" text-anchor="end" class="f-cap">0</text>' +
+            '<text x="195" y="156" text-anchor="middle" class="f-cap">1</text>' +
+            '<text x="240" y="156" text-anchor="middle" class="f-cap">2</text>' +
+            '<text x="284" y="132" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="158" y="20" text-anchor="start" class="f-cap">y</text>' +
+            '<text x="214" y="30" text-anchor="start" class="f-key">y = x²</text>' +
+          '</svg>' +
+          '<p>이 점들을 매끄럽게 이으면 <b>포물선</b>이라는 곡선이 됩니다. y = x²처럼 x² 항이 있는 함수를 <b>이차함수</b>라고 해요.</p>' +
+          '<div class="fbox">이차함수: y = ax² + bx + c (a, b, c는 상수, <b>a ≠ 0</b>)</div>' +
+          '<details class="ask"><summary>y = x²에서 x = -2와 x = 2일 때 함숫값은 각각 얼마일까요?</summary>' +
+          '<div class="ask-a">둘 다 (-2)² = 4, 2² = 4로 <b>4</b>입니다. 그래서 점 (-2, 4)와 (2, 4)는 y축을 기준으로 서로 <b>대칭</b>이에요. 포물선은 축을 중심으로 좌우가 대칭입니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — y = ax²의 그래프의 성질', h:
+          '<p class="lead">가장 간단한 이차함수 <b>y = ax²</b>의 그래프는 원점을 지나는 포물선입니다. a의 값이 모양을 정합니다.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>a의 값</span><span>볼록한 방향</span><span>꼭짓점 · 축</span></div>' +
+            '<div class="tr"><span>a &gt; 0</span><span class="val">아래로 볼록</span><span class="val">(0, 0) · y축</span></div>' +
+            '<div class="tr"><span>a &lt; 0</span><span class="val gold">위로 볼록</span><span class="val gold">(0, 0) · y축</span></div>' +
+          '</div>' +
+          '<p>· <b>|a|가 클수록 폭이 좁아집니다.</b> a = 2의 그래프는 a = 1의 그래프보다 폭이 좁아요.</p>' +
+          '<p>· 그래프에서 가장 높거나 낮은 점이 <b>꼭짓점</b>, 그래프가 좌우 대칭인 직선이 <b>축</b>입니다. y = ax²의 축은 y축(x = 0)이에요.</p>' +
+          '<svg class="fig" viewBox="0 0 300 200" role="img" aria-label="y=2x제곱, y=x제곱, y=-x제곱 그래프 비교. a가 양수면 아래로 볼록하고, 절댓값이 클수록 폭이 좁으며, a가 음수면 위로 볼록하다">' +
+            '<line class="ax" x1="18" y1="100" x2="284" y2="100"/>' +
+            '<line class="ax" x1="150" y1="8" x2="150" y2="194"/>' +
+            '<path class="mintln" d="M62.0 12.0 L66.4 20.6 L70.8 28.7 L75.2 36.4 L79.6 43.7 L84.0 50.5 L88.4 56.9 L92.8 62.8 L97.2 68.3 L101.6 73.4 L106.0 78.0 L110.4 82.2 L114.8 85.9 L119.2 89.2 L123.6 92.1 L128.0 94.5 L132.4 96.5 L136.8 98.0 L141.2 99.1 L145.6 99.8 L150.0 100.0 L154.4 99.8 L158.8 99.1 L163.2 98.0 L167.6 96.5 L172.0 94.5 L176.4 92.1 L180.8 89.2 L185.2 85.9 L189.6 82.2 L194.0 78.0 L198.4 73.4 L202.8 68.3 L207.2 62.8 L211.6 56.9 L216.0 50.5 L220.4 43.7 L224.8 36.4 L229.2 28.7 L233.6 20.6 L238.0 12.0"/>' +
+            '<path class="ln" d="M40.0 31.2 L45.5 38.0 L51.0 44.3 L56.5 50.3 L62.0 56.0 L67.5 61.3 L73.0 66.3 L78.5 71.0 L84.0 75.2 L89.5 79.2 L95.0 82.8 L100.5 86.1 L106.0 89.0 L111.5 91.6 L117.0 93.8 L122.5 95.7 L128.0 97.2 L133.5 98.5 L139.0 99.3 L144.5 99.8 L150.0 100.0 L155.5 99.8 L161.0 99.3 L166.5 98.5 L172.0 97.2 L177.5 95.7 L183.0 93.8 L188.5 91.6 L194.0 89.0 L199.5 86.1 L205.0 82.8 L210.5 79.2 L216.0 75.2 L221.5 71.0 L227.0 66.3 L232.5 61.3 L238.0 56.0 L243.5 50.3 L249.0 44.3 L254.5 38.0 L260.0 31.2"/>' +
+            '<path class="ln" style="stroke:var(--coral)" d="M40.0 168.8 L45.5 162.0 L51.0 155.7 L56.5 149.7 L62.0 144.0 L67.5 138.7 L73.0 133.7 L78.5 129.0 L84.0 124.8 L89.5 120.8 L95.0 117.2 L100.5 113.9 L106.0 111.0 L111.5 108.4 L117.0 106.2 L122.5 104.3 L128.0 102.8 L133.5 101.5 L139.0 100.7 L144.5 100.2 L150.0 100.0 L155.5 100.2 L161.0 100.7 L166.5 101.5 L172.0 102.8 L177.5 104.3 L183.0 106.2 L188.5 108.4 L194.0 111.0 L199.5 113.9 L205.0 117.2 L210.5 120.8 L216.0 124.8 L221.5 129.0 L227.0 133.7 L232.5 138.7 L238.0 144.0 L243.5 149.7 L249.0 155.7 L254.5 162.0 L260.0 168.8"/>' +
+            '<text x="150" y="22" text-anchor="middle" class="f-key">y = 2x²</text>' +
+            '<text x="150" y="42" text-anchor="middle" class="f-cap">y = x²</text>' +
+            '<text x="150" y="190" text-anchor="middle" class="f-cap f-gold">y = -x²</text>' +
+            '<text x="282" y="92" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="158" y="18" text-anchor="start" class="f-cap">y</text>' +
+          '</svg>' +
+          '<div class="fbox">y = ax² &nbsp;→&nbsp; 꼭짓점 (0, 0), 축: x = 0 (y축)<br>a &gt; 0: 아래로 볼록 · 최솟값 0 &nbsp;|&nbsp; a &lt; 0: 위로 볼록 · 최댓값 0</div>' +
+          '<details class="ask"><summary>y = 2x²의 그래프와 y = -2x²의 그래프는 어떤 관계일까요?</summary>' +
+          '<div class="ask-a">x축을 기준으로 서로 <b>대칭</b>입니다. a의 부호만 반대이므로 폭은 같고 볼록한 방향만 반대예요. y = 2x²은 아래로, y = -2x²은 위로 볼록합니다.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — a의 부호만이 아니라 절댓값을 본다', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>y = ax² + bx + c에서 a = 0이어도 이차함수</b> → a = 0이면 x² 항이 사라져 <b>일차함수</b>. 이차함수는 <b>a ≠ 0</b></li>' +
+            '<li><span class="ng">틀림</span> <b>y = -3x²은 아래로 볼록</b> → a &lt; 0이므로 <b>위로 볼록</b>이고 x = 0에서 최댓값 0</li>' +
+            '<li><span class="ng">틀림</span> <b>a = -2는 a = 1보다 폭이 넓다</b> → 폭은 부호가 아니라 <b>|a|</b>가 정합니다. |-2| = 2 &gt; 1이므로 더 <b>좁습니다</b></li>' +
+            '<li><span class="ng">틀림</span> <b>y = 2x²에서 x = 3이면 y = 6</b> → x를 먼저 제곱합니다. 2 × 3² = <b>18</b></li>' +
+          '</ul>' +
+          '<details class="ask"><summary>y = (a - 1)x² + 2x가 이차함수가 되려면 a는 어떤 수여야 할까요?</summary>' +
+          '<div class="ask-a">x²의 계수 a - 1이 0이면 이차함수가 아니므로 <b>a - 1 ≠ 0, 곧 a ≠ 1</b>이어야 합니다. a = 1이면 y = 2x가 되어 일차함수가 돼요.</div></details>'
+        }
+      ],
+      example:{
+        q:'이차함수 y = -2x²의 그래프의 꼭짓점의 좌표, 축의 방정식, 볼록한 방향을 구하고, x = -3일 때의 함숫값을 구하시오.',
+        steps:[
+          'y = ax² 꼴에서 a = -2입니다. a &lt; 0이므로 그래프는 <b>위로 볼록</b>하고, 꼭짓점은 <b>(0, 0)</b>, 축은 <b>x = 0</b>(y축)입니다.',
+          'a &lt; 0이면 꼭짓점에서 <b>최댓값 0</b>을 가지고 최솟값은 없습니다. (x = 0일 때 가장 높아요.)',
+          'x = -3을 대입합니다 → y = -2 × (-3)² = -2 × 9 = <b>-18</b>. 점 (-3, -18)을 지나고, y축에 대칭인 점 (3, -18)도 지납니다.',
+          '(검산) |a| = 2 &gt; 1이므로 y = -x²보다 폭이 좁습니다. x = 3일 때도 -2 × 9 = -18로 같은 높이입니다.'
+        ],
+        concl:'y = ax²의 그래프: 꼭짓점 (0, 0), 축 x = 0 (y축). a &gt; 0이면 아래로 볼록·최솟값 0, a &lt; 0이면 위로 볼록·최댓값 0이고, |a|가 클수록 폭이 좁습니다.'
+      },
+      quiz:[
+        { t:'mc', q:'다음 중 <b>이차함수인 것</b>은?', o:['y = 3x - 1','y = x² - 2x + 1','y = (x + 1)² - x²','y = 5x + 7'], a:1, card:1,
+          why:'②는 x² 항이 남아 이차함수입니다. ③은 (x² + 2x + 1) - x² = 2x + 1로 정리되어 이차항이 사라지므로 일차함수이고, ①·④도 일차함수입니다.' },
+        { t:'mc', q:'이차함수 y = -3x²의 그래프에 대한 설명으로 <b>옳은 것</b>은?', o:['아래로 볼록하다','꼭짓점의 좌표는 (0, -3)이다','x = 0일 때 최솟값 0을 가진다','x = 1일 때 함숫값은 -3이다'], a:3, card:2,
+          why:'a = -3 &lt; 0이므로 위로 볼록하고 꼭짓점은 (0, 0), x = 0일 때 최댓값 0을 가집니다(최솟값은 없음). x = 1을 대입하면 -3 × 1² = -3이므로 ④가 맞습니다.' },
+        { t:'pad', q:'이차함수 y = 2x²에서 x = -3일 때의 함숫값은?', a:'18', card:1,
+          why:'(-3)² = 9이므로 y = 2 × 9 = 18입니다. x를 제곱한 뒤 계수를 곱해야 하고, (-3)²은 -9가 아니라 9예요.' }
+      ]
+    },
+    {
+      id:17, unit:4, no:2, title:'y = a(x - p)² + q의 그래프와 평행이동', short:'y = a(x - p)² + q는 꼭짓점이 (p, q)인 포물선', tag:'평행이동 · 표준형',
+      intro:'y = ax²의 그래프를 x축·y축 방향으로 평행이동한 y = a(x - p)² + q의 꼭짓점과 축을 읽고, p와 q의 부호를 정확히 다룹니다.',
+      concepts:[
+        { k:'WHY', t:'y = x²을 오른쪽으로 2만큼 옮기면 왜 (x - 2)²일까?', h:
+          '<p class="lead">y = x²의 그래프를 오른쪽으로 2만큼, 위로 1만큼 평행이동한 그래프를 생각해 봅시다. 옮기기 전 꼭짓점 (0, 0)은 어디로 갈까요?</p>' +
+          '<p>→ <b>(2, 1)</b>로 갑니다. 새 그래프는 x = 2일 때 y = 1이 되어야 해요.</p>' +
+          '<svg class="fig" viewBox="0 0 300 190" role="img" aria-label="y=x제곱의 그래프를 오른쪽으로 2, 위로 1만큼 평행이동한 y=(x-2)제곱+1의 그래프. 꼭짓점이 (2,1)이다">' +
+            '<line class="ax" x1="8" y1="150" x2="290" y2="150"/>' +
+            '<line class="ax" x1="95" y1="10" x2="95" y2="164"/>' +
+            '<path class="goldln" d="M7.0 53.2 L11.4 62.6 L15.8 71.6 L20.2 80.1 L24.6 88.0 L29.0 95.5 L33.4 102.6 L37.8 109.1 L42.2 115.2 L46.6 120.7 L51.0 125.8 L55.4 130.4 L59.8 134.5 L64.2 138.1 L68.6 141.3 L73.0 143.9 L77.4 146.1 L81.8 147.8 L86.2 149.0 L90.6 149.8 L95.0 150.0 L99.4 149.8 L103.8 149.0 L108.2 147.8 L112.6 146.1 L117.0 143.9 L121.4 141.3 L125.8 138.1 L130.2 134.5 L134.6 130.4 L139.0 125.8 L143.4 120.7 L147.8 115.2 L152.2 109.1 L156.6 102.6 L161.0 95.6 L165.4 88.0 L169.8 80.1 L174.2 71.6 L178.6 62.6 L183.0 53.2"/>' +
+            '<path class="mintln" d="M79.0 14.8 L83.8 26.0 L88.6 36.7 L93.4 46.8 L98.2 56.3 L103.0 65.2 L107.8 73.6 L112.6 81.3 L117.4 88.5 L122.2 95.2 L127.0 101.2 L131.8 106.7 L136.6 111.6 L141.4 115.9 L146.2 119.6 L151.0 122.8 L155.8 125.4 L160.6 127.4 L165.4 128.8 L170.2 129.7 L175.0 130.0 L179.8 129.7 L184.6 128.8 L189.4 127.4 L194.2 125.4 L199.0 122.8 L203.8 119.6 L208.6 115.9 L213.4 111.6 L218.2 106.7 L223.0 101.2 L227.8 95.2 L232.6 88.5 L237.4 81.3 L242.2 73.6 L247.0 65.2 L251.8 56.3 L256.6 46.8 L261.4 36.7 L266.2 26.0 L271.0 14.8"/>' +
+            '<line class="dash" x1="175" y1="130" x2="175" y2="150"/>' +
+            '<line class="dash" x1="95" y1="130" x2="175" y2="130"/>' +
+            '<circle class="f-gold" cx="175" cy="130" r="3.6"/>' +
+            '<text x="120" y="24" text-anchor="start" class="f-key">y = (x - 2)² + 1</text>' +
+            '<text x="10" y="44" text-anchor="start" class="f-cap f-gold">y = x²</text>' +
+            '<text x="90" y="134" text-anchor="end" class="f-key">1</text>' +
+            '<text x="95" y="163" text-anchor="middle" class="f-cap">O</text>' +
+            '<text x="55" y="163" text-anchor="middle" class="f-cap">-1</text>' +
+            '<text x="135" y="163" text-anchor="middle" class="f-cap">1</text>' +
+            '<text x="175" y="163" text-anchor="middle" class="f-key">2</text>' +
+            '<text x="215" y="163" text-anchor="middle" class="f-cap">3</text>' +
+            '<text x="255" y="163" text-anchor="middle" class="f-cap">4</text>' +
+            '<text x="286" y="142" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="102" y="22" text-anchor="start" class="f-cap">y</text>' +
+            '<text x="182" y="146" text-anchor="start" class="f-key">(2, 1)</text>' +
+          '</svg>' +
+          '<p>y = x²에 x = 2를 넣으면 4가 되지만, 옮긴 그래프는 x = 2일 때 1이 되어야 합니다. 그래서 x에서 <b>2를 뺀</b> (x - 2)²를 쓰고, 위로 1만큼 올렸으니 + 1을 붙입니다.</p>' +
+          '<div class="fbox">y = x² &nbsp;→&nbsp; x축 방향 2, y축 방향 1 평행이동 &nbsp;→&nbsp; y = (x - 2)² + 1</div>' +
+          '<details class="ask"><summary>y = x²을 왼쪽으로 3만큼 옮기면 식은 어떻게 될까요?</summary>' +
+          '<div class="ask-a">x축 방향으로 -3만큼 옮기는 것이므로 y = (x - (-3))² = <b>y = (x + 3)²</b>입니다. 꼭짓점은 (-3, 0)이고 x = -3을 넣으면 0이 됩니다. <b>괄호 안의 부호가 이동 방향과 반대</b>인 점을 기억하세요.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 평행이동과 표준형 y = a(x - p)² + q', h:
+          '<p class="lead">y = ax²의 그래프를 x축 방향으로 <b>p</b>만큼, y축 방향으로 <b>q</b>만큼 평행이동한 그래프의 식이 <b>y = a(x - p)² + q</b>(표준형)입니다.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>식</span><span>평행이동</span><span>꼭짓점 · 축</span></div>' +
+            '<div class="tr"><span>y = ax² + q</span><span>y축 방향 q</span><span class="val">(0, q) · x = 0</span></div>' +
+            '<div class="tr"><span>y = a(x - p)²</span><span>x축 방향 p</span><span class="val">(p, 0) · x = p</span></div>' +
+            '<div class="tr"><span>y = a(x - p)² + q</span><span>x축 p, y축 q</span><span class="val">(p, q) · x = p</span></div>' +
+          '</div>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>식</span><span>p 또는 q</span><span>이동</span></div>' +
+            '<div class="tr"><span>y = a(x - 3)²</span><span class="val">p = 3</span><span class="val">오른쪽 3</span></div>' +
+            '<div class="tr"><span>y = a(x + 3)²</span><span class="val">p = -3</span><span class="val">왼쪽 3</span></div>' +
+            '<div class="tr"><span>y = a(x - p)² + q</span><span class="val">q &lt; 0</span><span class="val">아래로 |q|</span></div>' +
+          '</div>' +
+          '<p>· 모양과 폭을 정하는 <b>a</b>는 그대로이므로, 평행이동해도 포물선의 모양은 변하지 않습니다.</p>' +
+          '<div class="fbox">y = a(x - p)² + q &nbsp;→&nbsp; 꼭짓점 <b>(p, q)</b>, 축 <b>x = p</b><br>a &gt; 0: 아래로 볼록 (최솟값 q) &nbsp;|&nbsp; a &lt; 0: 위로 볼록 (최댓값 q)</div>' +
+          '<details class="ask"><summary>y = 2(x + 1)² - 4의 꼭짓점의 좌표와 축의 방정식은?</summary>' +
+          '<div class="ask-a">x + 1 = x - (-1)이므로 p = -1, q = -4입니다. 꼭짓점은 <b>(-1, -4)</b>, 축은 <b>x = -1</b>이고 a = 2 &gt; 0이므로 아래로 볼록합니다.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 괄호 안의 부호는 이동 방향과 반대', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>(x - 3)²은 왼쪽으로 3만큼</b> → x = 3일 때 0이 되므로 <b>오른쪽으로 3만큼</b> (p = 3)</li>' +
+            '<li><span class="ng">틀림</span> <b>(x + 2)²은 오른쪽으로 2만큼</b> → x = -2일 때 0이 되므로 <b>왼쪽으로 2만큼</b> (p = -2)</li>' +
+            '<li><span class="ng">틀림</span> <b>y = 2(x - 1)² - 3은 위로 3만큼</b> → q = -3이므로 <b>아래로 3만큼</b></li>' +
+            '<li><span class="ng">틀림</span> <b>평행이동하면 그래프의 폭이 바뀐다</b> → a가 그대로이므로 <b>폭은 그대로</b>이고 위치만 바뀝니다</li>' +
+            '<li><span class="ng">틀림</span> <b>(x - p)² = x² - p²</b> → 전개하면 <b>x² - 2px + p²</b></li>' +
+          '</ul>' +
+          '<details class="ask"><summary>꼭짓점이 (2, 3)이고 a = -1인 이차함수의 식은 y = -(x + 2)² + 3일까요?</summary>' +
+          '<div class="ask-a">아닙니다. 꼭짓점의 x좌표가 2이면 (x - 2)가 0이 되어야 하므로 <b>y = -(x - 2)² + 3</b>입니다. x = 2를 대입하면 3이 되어 꼭짓점 (2, 3)과 맞아요.</div></details>'
+        }
+      ],
+      example:{
+        q:'y = 2(x + 1)² - 3의 그래프는 y = 2x²의 그래프를 어떻게 평행이동한 것인지 말하고, 꼭짓점의 좌표와 축의 방정식을 구하시오.',
+        steps:[
+          'y = a(x - p)² + q 꼴과 비교합니다 → x + 1 = x - (-1)이므로 p = -1, q = -3, a = 2입니다.',
+          'x축 방향으로 -1만큼, 즉 <b>왼쪽으로 1만큼</b>, y축 방향으로 -3만큼, 즉 <b>아래로 3만큼</b> 평행이동한 것입니다.',
+          '꼭짓점은 (p, q) = <b>(-1, -3)</b>, 축은 <b>x = -1</b>입니다. a = 2 &gt; 0이므로 아래로 볼록합니다.',
+          '(검산) x = -1을 대입하면 2 × 0² - 3 = -3 ✓. y절편은 x = 0을 대입해 2 × 1² - 3 = -1 ✓.'
+        ],
+        concl:'y = a(x - p)² + q는 꼭짓점 (p, q), 축 x = p인 포물선입니다. x축 방향은 p, y축 방향은 q만큼 평행이동하고, 괄호 안 (x - p)의 부호는 이동 방향과 반대입니다.'
+      },
+      quiz:[
+        { t:'mc', q:'이차함수 y = 3(x - 2)² + 1의 그래프의 꼭짓점의 좌표와 축의 방정식은?', o:['(-2, 1), x = -2','(2, 1), x = 2','(2, -1), x = 2','(2, 1), x = 1'], a:1, card:1,
+          why:'x - 2 = x - p에서 p = 2, q = 1이므로 꼭짓점은 (2, 1)이고 축은 x = 2입니다. 괄호 안 (x - 2)의 부호가 이동 방향과 반대라는 점을 기억하세요.' },
+        { t:'mc', q:'y = x²의 그래프를 x축 방향으로 -3만큼, y축 방향으로 2만큼 평행이동한 그래프의 식은?', o:['y = (x - 3)² + 2','y = (x + 3)² - 2','y = (x + 3)² + 2','y = (x - 3)² - 2'], a:2, card:2,
+          why:'x축 방향 -3은 p = -3이므로 (x - (-3))² = (x + 3)², y축 방향 2는 q = 2이므로 + 2를 붙여 y = (x + 3)² + 2입니다. 부호를 반대로 쓰지 않도록 조심하세요.' },
+        { t:'pad', q:'이차함수 y = 2(x - 3)² - 5의 그래프에서 x = 0일 때의 함숫값은?', a:'13', card:1,
+          why:'x = 0을 대입하면 y = 2 × (0 - 3)² - 5 = 2 × 9 - 5 = 13입니다. 이 값이 그래프의 y절편 (0, 13)이 됩니다.' }
+      ]
+    },
+    {
+      id:18, unit:4, no:3, title:'이차함수 y = ax² + bx + c의 그래프와 최댓값·최솟값', short:'완전제곱식으로 고치면 꼭짓점과 축이 보인다', tag:'일반형 · 꼭짓점과 축',
+      intro:'y = ax² + bx + c를 표준형으로 고쳐 꼭짓점과 축을 구하고, 실수 전체의 x에서 최댓값·최솟값을 판단합니다.',
+      concepts:[
+        { k:'WHY', t:'y = x² - 4x + 3의 꼭짓점은 어디일까?', h:
+          '<p class="lead">y = ax² + bx + c(일반형)는 꼭짓점이 바로 보이지 않습니다. 13강에서 배운 <b>완전제곱식</b>으로 표준형으로 고치면 꼭짓점이 보입니다.</p>' +
+          '<div class="fbox">y = x² - 4x + 3 = (x² - 4x + 4) - 4 + 3 = (x - 2)² - 1</div>' +
+          '<svg class="fig" viewBox="0 0 300 190" role="img" aria-label="y=x제곱-4x+3의 그래프. 꼭짓점 (2,-1), 축 x=2, y절편 3, x절편 1과 3">' +
+            '<line class="ax" x1="10" y1="115" x2="292" y2="115"/>' +
+            '<line class="ax" x1="45" y1="12" x2="45" y2="158"/>' +
+            '<line class="dash" x1="145" y1="18" x2="145" y2="150"/>' +
+            '<path class="mintln" d="M25.0 38.8 L31.0 47.8 L37.0 56.4 L43.0 64.4 L49.0 72.0 L55.0 79.2 L61.0 85.8 L67.0 92.1 L73.0 97.8 L79.0 103.1 L85.0 108.0 L91.0 112.3 L97.0 116.3 L103.0 119.7 L109.0 122.7 L115.0 125.2 L121.0 127.3 L127.0 128.9 L133.0 130.1 L139.0 130.8 L145.0 131.0 L151.0 130.8 L157.0 130.1 L163.0 128.9 L169.0 127.3 L175.0 125.2 L181.0 122.7 L187.0 119.7 L193.0 116.3 L199.0 112.3 L205.0 108.0 L211.0 103.1 L217.0 97.8 L223.0 92.1 L229.0 85.8 L235.0 79.2 L241.0 72.0 L247.0 64.4 L253.0 56.4 L259.0 47.8 L265.0 38.8"/>' +
+            '<circle class="f-gold" cx="145" cy="131" r="3.6"/>' +
+            '<circle class="f-gold" cx="95" cy="115" r="3.4"/>' +
+            '<circle class="f-gold" cx="195" cy="115" r="3.4"/>' +
+            '<circle class="f-gold" cx="45" cy="67" r="3.4"/>' +
+            '<text x="149" y="26" text-anchor="start" class="f-cap f-gold">축 x = 2</text>' +
+            '<text x="170" y="34" text-anchor="start" class="f-key">y = x² - 4x + 3</text>' +
+            '<text x="95" y="131" text-anchor="middle" class="f-cap">1</text>' +
+            '<text x="195" y="131" text-anchor="middle" class="f-cap">3</text>' +
+            '<text x="38" y="71" text-anchor="end" class="f-cap">3</text>' +
+            '<text x="151" y="148" text-anchor="start" class="f-key">(2, -1)</text>' +
+            '<text x="290" y="107" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="52" y="22" text-anchor="start" class="f-cap">y</text>' +
+          '</svg>' +
+          '<p>그래프는 꼭짓점 <b>(2, -1)</b>을 지나고, 축은 <b>x = 2</b>, y축과는 (0, 3)에서 만납니다. x축과는 (1, 0), (3, 0)에서 만나요.</p>' +
+          '<details class="ask"><summary>y = x² - 6x + 5를 표준형으로 고치면?</summary>' +
+          '<div class="ask-a">x² - 6x + 9 = (x - 3)²이므로 y = (x² - 6x + 9) - 9 + 5 = <b>(x - 3)² - 4</b>입니다. x의 계수 -6의 <b>절반 -3의 제곱 9</b>를 더하고 빼는 것입니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 일반형을 표준형으로, 그리고 최댓값·최솟값', h:
+          '<p class="lead"><b>① x²의 계수가 1일 때</b> — x의 계수의 <b>절반의 제곱</b>을 더하고 빼서 완전제곱식으로 만듭니다.</p>' +
+          '<div class="fbox">y = x² - 4x + 3 = (x² - 4x + 4) - 4 + 3 = (x - 2)² - 1<br>→ 꼭짓점 (2, -1), 축 x = 2, y절편 (0, 3)</div>' +
+          '<p><b>② x²의 계수가 1이 아닐 때</b> — 먼저 <b>x²의 계수로 묶고</b>, 괄호 안에서 완전제곱식을 만든 뒤 다시 풀어 줍니다.</p>' +
+          '<div class="fbox">y = 2x² - 8x + 5 = 2(x² - 4x) + 5 = 2((x - 2)² - 4) + 5 = 2(x - 2)² - 3<br>→ 꼭짓점 (2, -3), 축 x = 2, y절편 (0, 5)</div>' +
+          '<p><b>③ 최댓값과 최솟값</b> — x의 범위가 <b>실수 전체</b>일 때, 꼭짓점의 y좌표 q가 최댓값 또는 최솟값이 됩니다.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>a의 부호</span><span>볼록한 방향</span><span>최댓값 · 최솟값</span></div>' +
+            '<div class="tr"><span>a &gt; 0</span><span class="val">아래로 볼록</span><span class="val">x = p에서 최솟값 q (최댓값 없음)</span></div>' +
+            '<div class="tr"><span>a &lt; 0</span><span class="val gold">위로 볼록</span><span class="val gold">x = p에서 최댓값 q (최솟값 없음)</span></div>' +
+          '</div>' +
+          '<p>· y = ax² + bx + c에서 y절편은 <b>c</b>이고, 축은 <span style="white-space:nowrap"><b>x = -b/2a</b></span>입니다(표준형으로 고치면 확인됩니다).</p>' +
+          '<details class="ask"><summary>y = -x² + 4x의 최댓값은 얼마이고, 언제 갖는가?</summary>' +
+          '<div class="ask-a">y = -(x² - 4x) = -((x - 2)² - 4) = -(x - 2)² + 4이므로 a = -1 &lt; 0으로 위로 볼록합니다. x = 2일 때 <b>최댓값 4</b>를 가집니다. (x = 2 대입: -4 + 8 = 4 ✓)</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 묶은 뒤 뺀 수에도 계수를 곱한다', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>y = 2x² - 8x + 5 → 2(x - 2)² + 1</b> → 괄호 안에서 뺀 4에 2를 곱해 밖으로 내므로 <b>2(x - 2)² - 3</b></li>' +
+            '<li><span class="ng">틀림</span> <b>(x - 2)² - 3의 꼭짓점은 (2, 3)</b> → y좌표까지 부호를 그대로 읽어 <b>(2, -3)</b></li>' +
+            '<li><span class="ng">틀림</span> <b>위로 볼록하면 꼭짓점에서 최솟값 q</b> → 위로 볼록하면 <b>최댓값 q</b>, 최솟값은 없습니다</li>' +
+            '<li><span class="ng">틀림</span> <b>이차함수는 최댓값과 최솟값을 둘 다 가진다</b> → x가 실수 전체일 때는 한쪽만! a &gt; 0이면 최솟값만, a &lt; 0이면 최댓값만</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>꼭짓점이 (3, 4)인 위로 볼록한 포물선의 최솟값은 얼마일까요?</summary>' +
+          '<div class="ask-a">없습니다. 위로 볼록(a &lt; 0)한 포물선은 x가 실수 전체일 때 한없이 내려가므로 최솟값이 없고, x = 3일 때 <b>최댓값 4</b>만 가집니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'이차함수 y = -x² + 6x - 5의 그래프의 꼭짓점의 좌표와 축의 방정식, 최댓값을 구하고, 그래프가 위로 볼록인지 아래로 볼록인지 말하시오.',
+        steps:[
+          'x²의 계수 -1로 묶어 완전제곱식으로 고칩니다 → y = -(x² - 6x) - 5 = -(x² - 6x + 9) + 9 - 5 = -(x - 3)² + 4',
+          'y = a(x - p)² + q 꼴에서 a = -1, p = 3, q = 4 → 꼭짓점 <b>(3, 4)</b>, 축 <b>x = 3</b>',
+          'a = -1 &lt; 0이므로 그래프는 <b>위로 볼록</b>하고, x = 3일 때 <b>최댓값 4</b>를 가집니다. (최솟값은 없음)',
+          '(검산) x = 3을 원래 식에 대입하면 -9 + 18 - 5 = 4 ✓. y절편은 x = 0을 대입해 -5 ✓. x = 1을 넣으면 -1 + 6 - 5 = 0으로 (1, 0)을 지납니다.'
+        ],
+        concl:'일반형 y = ax² + bx + c는 (x - p)² + q 꼴로 고쳐 꼭짓점 (p, q)와 축 x = p를 찾습니다. a &gt; 0이면 x = p에서 최솟값 q, a &lt; 0이면 x = p에서 최댓값 q를 가집니다(실수 전체의 x).'
+      },
+      quiz:[
+        { t:'mc', q:'이차함수 y = x² - 6x + 10의 그래프의 꼭짓점의 좌표는?', o:['(-3, 1)','(3, 1)','(3, -1)','(-3, -1)'], a:1, card:1,
+          why:'x² - 6x + 10 = (x² - 6x + 9) - 9 + 10 = (x - 3)² + 1이므로 꼭짓점은 (3, 1)입니다. x = 3을 대입해도 9 - 18 + 10 = 1로 같아요.' },
+        { t:'mc', q:'이차함수 y = -2x² + 8x - 3의 최댓값과 그때의 x의 값은?', o:['x = 2일 때 최댓값 5','x = 2일 때 최솟값 5','x = -2일 때 최댓값 5','x = 2일 때 최댓값 8'], a:0, card:2,
+          why:'y = -2(x² - 4x) - 3 = -2((x - 2)² - 4) - 3 = -2(x - 2)² + 5입니다. a = -2 &lt; 0으로 위로 볼록하므로 x = 2일 때 최댓값 5를 가집니다. 괄호 안에서 뺀 4에 -2를 곱해 +8이 된다는 점이 핵심이에요.' },
+        { t:'pad', q:'이차함수 y = x² - 8x + 12의 최솟값은?', a:'-4', card:1,
+          why:'y = (x² - 8x + 16) - 16 + 12 = (x - 4)² - 4입니다. a = 1 &gt; 0으로 아래로 볼록하므로 x = 4일 때 최솟값 -4를 가집니다.' }
+      ]
+    },
+    {
+      id:19, unit:4, no:4, title:'이차함수의 식 구하기', short:'조건에 따라 꼭짓점형·일반형·x절편형을 고른다', tag:'조건으로 식 구하기',
+      intro:'꼭짓점, 축, 세 점, x절편 등 주어진 조건에 알맞은 꼴을 골라 이차함수의 식을 구합니다.',
+      concepts:[
+        { k:'WHY', t:'조건이 다르면 식을 세우는 꼴도 왜 달라질까?', h:
+          '<p class="lead">꼭짓점이 (-1, 4)이고 점 (1, 0)을 지나는 포물선의 식을 구해 봅시다. 꼭짓점을 알고 있으니 표준형 y = a(x - p)² + q에 바로 넣을 수 있습니다.</p>' +
+          '<div class="fbox">y = a(x + 1)² + 4 &nbsp;→&nbsp; (1, 0) 대입: 0 = a(2)² + 4 → 4a = -4 → a = -1<br>→ y = -(x + 1)² + 4</div>' +
+          '<svg class="fig" viewBox="0 0 300 195" role="img" aria-label="꼭짓점이 (-1,4)이고 점 (1,0)을 지나는 위로 볼록한 포물선 y=-(x+1)제곱+4">' +
+            '<line class="ax" x1="14" y1="150" x2="290" y2="150"/>' +
+            '<line class="ax" x1="150" y1="16" x2="150" y2="186"/>' +
+            '<path class="mintln" d="M31.2 181.0 L35.3 168.6 L39.5 156.8 L43.6 145.7 L47.8 135.3 L51.9 125.4 L56.0 116.2 L60.2 107.6 L64.3 99.7 L68.5 92.4 L72.6 85.7 L76.7 79.7 L80.9 74.3 L85.0 69.6 L89.2 65.4 L93.3 61.9 L97.4 59.1 L101.6 56.9 L105.7 55.3 L109.9 54.3 L114.0 54.0 L118.1 54.3 L122.3 55.3 L126.4 56.9 L130.6 59.1 L134.7 61.9 L138.8 65.4 L143.0 69.6 L147.1 74.3 L151.3 79.7 L155.4 85.7 L159.5 92.4 L163.7 99.7 L167.8 107.6 L172.0 116.2 L176.1 125.4 L180.2 135.3 L184.4 145.7 L188.5 156.8 L192.7 168.6 L196.8 181.0"/>' +
+            '<line class="dash" x1="114" y1="54" x2="114" y2="150"/>' +
+            '<line class="dash" x1="114" y1="54" x2="150" y2="54"/>' +
+            '<circle class="f-gold" cx="114" cy="54" r="3.6"/>' +
+            '<circle class="f-gold" cx="186" cy="150" r="3.6"/>' +
+            '<circle class="f-gold" cx="42" cy="150" r="3.4"/>' +
+            '<circle class="f-gold" cx="150" cy="78" r="3.4"/>' +
+            '<text x="24" y="28" text-anchor="start" class="f-key">y = -(x + 1)² + 4</text>' +
+            '<text x="108" y="44" text-anchor="end" class="f-key">(-1, 4)</text>' +
+            '<text x="193" y="164" text-anchor="start" class="f-key">(1, 0)</text>' +
+            '<text x="114" y="164" text-anchor="middle" class="f-cap">-1</text>' +
+            '<text x="30" y="164" text-anchor="middle" class="f-cap">-3</text>' +
+            '<text x="143" y="82" text-anchor="end" class="f-cap">3</text>' +
+            '<text x="288" y="142" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="157" y="26" text-anchor="start" class="f-cap">y</text>' +
+          '</svg>' +
+          '<p>이처럼 <b>꼭짓점을 알면</b> 표준형에서 모르는 것은 a 하나뿐이라, 점 하나만 더 있으면 식이 정해집니다.</p>' +
+          '<details class="ask"><summary>꼭짓점이 (2, -1)이고 점 (4, 7)을 지나는 이차함수의 식은?</summary>' +
+          '<div class="ask-a">표준형 y = a(x - 2)² - 1로 놓고 (4, 7)을 대입합니다 → 7 = a(4 - 2)² - 1 = 4a - 1 → 4a = 8 → a = 2. 따라서 <b>y = 2(x - 2)² - 1</b>입니다.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 조건별 세 가지 꼴', h:
+          '<p class="lead">주어진 조건에 따라 세우는 식이 다릅니다. 모르는 문자의 개수를 줄이는 꼴을 고르세요.</p>' +
+          '<div class="tbl">' +
+            '<div class="tr hd"><span>주어진 조건</span><span>세우는 식</span><span>구할 것</span></div>' +
+            '<div class="tr"><span>꼭짓점 (p, q) · 축 x = p + 한 점</span><span class="val">y = a(x - p)² + q</span><span class="val">a</span></div>' +
+            '<div class="tr"><span>세 점</span><span class="val">y = ax² + bx + c</span><span class="val">a, b, c</span></div>' +
+            '<div class="tr"><span>x절편 α, β + 한 점</span><span class="val">y = a(x - α)(x - β)</span><span class="val">a</span></div>' +
+          '</div>' +
+          '<div class="fbox">세 점 (0, 1), (1, 2), (2, 7) → y = ax² + bx + c에 대입<br>c = 1, a + b = 1, 2a + b = 3 → a = 2, b = -1 → y = 2x² - x + 1</div>' +
+          '<div class="fbox">x절편 -1, 3이고 점 (0, -3) → y = a(x + 1)(x - 3)<br>(0, -3) 대입: -3 = a × 1 × (-3) → a = 1 → y = (x + 1)(x - 3) = x² - 2x - 3</div>' +
+          '<p>· <b>축이 x = p</b>라는 조건은 꼭짓점의 x좌표가 p라는 뜻이므로 y = a(x - p)² + q로 놓습니다.</p>' +
+          '<p>· 세 점 중 (0, c)가 있으면 c를 바로 알 수 있어, 나머지 두 점으로 a, b를 구합니다.</p>' +
+          '<details class="ask"><summary>축이 x = 2이고 두 점 (0, 1), (3, -2)를 지나는 이차함수의 식은?</summary>' +
+          '<div class="ask-a">축이 x = 2이므로 y = a(x - 2)² + q로 놓습니다. (0, 1) → 4a + q = 1, (3, -2) → a + q = -2. 두 식을 빼면 3a = 3 → a = 1, q = -3. 따라서 <b>y = (x - 2)² - 3</b>입니다. (전개하면 y = x² - 4x + 1)</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 조건과 꼴의 부호를 맞춘다', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>꼭짓점 (p, q)를 y = a(x + p)² + q에 넣는다</b> → 꼭짓점이 (p, q)이면 <b>y = a(x - p)² + q</b></li>' +
+            '<li><span class="ng">틀림</span> <b>x절편 2, 5 → y = a(x + 2)(x + 5)</b> → x = 2, 5에서 0이 되어야 하므로 <b>y = a(x - 2)(x - 5)</b></li>' +
+            '<li><span class="ng">틀림</span> <b>축이 x = -1 → y = a(x - 1)² + q</b> → x = -1에서 꼭짓점이므로 <b>y = a(x + 1)² + q</b></li>' +
+            '<li><span class="ng">틀림</span> <b>세 점이 주어졌는데 표준형으로 놓고 p, q를 모른다</b> → 세 점이면 <b>일반형 y = ax² + bx + c</b>로 놓고 세 식을 세웁니다</li>' +
+            '<li><span class="ng">틀림</span> <b>조건이 하나 모자라도 a = 1로 단정</b> → 꼭짓점만으로는 식이 정해지지 않습니다. 점을 대입해 <b>a를 구해야</b> 합니다</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>꼭짓점이 (2, 3)인 이차함수의 식을 y = (x - 2)² + 3이라고 할 수 있을까요?</summary>' +
+          '<div class="ask-a">아니요. a의 값이 정해지지 않았으므로 y = a(x - 2)² + 3 (a ≠ 0)입니다. 지나는 점이 하나 더 주어져야 a가 정해집니다. 예를 들어 (0, -5)를 지나면 -5 = 4a + 3 → a = -2입니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'꼭짓점이 (-1, 4)이고 점 (1, 0)을 지나는 이차함수의 식을 구하시오.',
+        steps:[
+          '꼭짓점이 (-1, 4)이므로 표준형으로 놓습니다 → y = a(x + 1)² + 4 (p = -1이므로 x - (-1) = x + 1)',
+          '점 (1, 0)을 지나므로 x = 1, y = 0을 대입합니다 → 0 = a(1 + 1)² + 4 = 4a + 4',
+          '4a = -4 → <b>a = -1</b> → y = -(x + 1)² + 4',
+          '(검산) 꼭짓점 (-1, 4) ✓, (1, 0) 대입: -(2)² + 4 = 0 ✓. 전개하면 y = -(x² + 2x + 1) + 4 = -x² - 2x + 3이고, x = 0일 때 y = 3입니다.'
+        ],
+        concl:'조건을 보고 꼴을 먼저 고릅니다 — 꼭짓점·축이면 표준형, 세 점이면 일반형, x절편이면 y = a(x - α)(x - β). 정한 식에 주어진 점을 대입해 a를 구한 뒤 검산합니다.'
+      },
+      quiz:[
+        { t:'mc', q:'꼭짓점이 (2, -3)이고 점 (0, 1)을 지나는 이차함수의 식은?', o:['y = (x - 2)² - 3','y = (x + 2)² - 3','y = -(x - 2)² - 3','y = 2(x - 2)² - 3'], a:0, card:1,
+          why:'꼭짓점이 (2, -3)이므로 y = a(x - 2)² - 3으로 놓고 (0, 1)을 대입합니다 → 1 = 4a - 3 → a = 1. 따라서 y = (x - 2)² - 3입니다. ④는 a = 2로 (0, 5)를 지나므로 틀려요.' },
+        { t:'mc', q:'x절편이 -1과 3이고 점 (0, -3)을 지나는 이차함수의 식은?', o:['y = (x - 1)(x + 3)','y = (x + 1)(x - 3)','y = -(x + 1)(x - 3)','y = (x + 1)(x + 3)'], a:1, card:2,
+          why:'x절편이 -1, 3이므로 y = a(x + 1)(x - 3)으로 놓습니다. (0, -3)을 대입하면 -3 = a × 1 × (-3) = -3a → a = 1. 따라서 y = (x + 1)(x - 3) = x² - 2x - 3입니다.' },
+        { t:'pad', q:'세 점 (0, 1), (1, 2), (2, 7)을 지나는 이차함수 y = ax² + bx + c에서 a의 값은?', a:'2', card:1,
+          why:'x = 0일 때 y = 1이므로 c = 1입니다. 남은 두 점을 대입하면 a + b + 1 = 2 → a + b = 1, 4a + 2b + 1 = 7 → 2a + b = 3. 두 식을 빼면 a = 2, b = -1입니다. (검산: y = 2x² - x + 1에 (1, 2) ✓, (2, 7) ✓)' }
+      ]
+    },
+    {
+      id:20, unit:4, no:5, title:'이차함수의 활용', short:'최댓값·최솟값은 실수 전체에서 꼭짓점이 정한다', tag:'이차함수의 활용',
+      intro:'그래프를 읽고, 도형과 실생활 문제를 이차함수로 나타내어 꼭짓점에서 최댓값·최솟값을 구합니다.',
+      concepts:[
+        { k:'WHY', t:'둘레가 20 cm인 직사각형의 넓이는 얼마나 커질까?', h:
+          '<p class="lead">둘레가 20 cm인 직사각형의 가로를 x cm라 하면 세로는 (10 - x) cm입니다. 넓이 y는 y = x(10 - x) = -x² + 10x로 <b>이차함수</b>가 됩니다.</p>' +
+          '<div class="fbox">x = 1 → 9 &nbsp;·&nbsp; x = 2 → 16 &nbsp;·&nbsp; x = 3 → 21 &nbsp;·&nbsp; x = 4 → 24 &nbsp;·&nbsp; x = 5 → 25 &nbsp;·&nbsp; x = 6 → 24</div>' +
+          '<svg class="fig" viewBox="0 0 300 190" role="img" aria-label="y=-x제곱+10x의 그래프. 꼭짓점 (5,25)에서 최댓값 25를 가진다">' +
+            '<line class="ax" x1="14" y1="160" x2="292" y2="160"/>' +
+            '<line class="ax" x1="30" y1="20" x2="30" y2="178"/>' +
+            '<path class="mintln" d="M30.0 160.0 L36.0 149.3 L42.0 139.1 L48.0 129.5 L54.0 120.4 L60.0 111.9 L66.0 103.9 L72.0 96.5 L78.0 89.6 L84.0 83.3 L90.0 77.5 L96.0 72.3 L102.0 67.6 L108.0 63.5 L114.0 59.9 L120.0 56.9 L126.0 54.4 L132.0 52.5 L138.0 51.1 L144.0 50.3 L150.0 50.0 L156.0 50.3 L162.0 51.1 L168.0 52.5 L174.0 54.4 L180.0 56.9 L186.0 59.9 L192.0 63.5 L198.0 67.6 L204.0 72.3 L210.0 77.5 L216.0 83.3 L222.0 89.6 L228.0 96.5 L234.0 103.9 L240.0 111.9 L246.0 120.4 L252.0 129.5 L258.0 139.1 L264.0 149.3 L270.0 160.0"/>' +
+            '<line class="dash" x1="150" y1="50" x2="150" y2="160"/>' +
+            '<line class="dash" x1="30" y1="50" x2="150" y2="50"/>' +
+            '<circle class="f-gold" cx="150" cy="50" r="3.6"/>' +
+            '<circle class="f-gold" cx="30" cy="160" r="3.4"/>' +
+            '<circle class="f-gold" cx="270" cy="160" r="3.4"/>' +
+            '<text x="46" y="30" text-anchor="start" class="f-key">y = -x² + 10x</text>' +
+            '<text x="158" y="46" text-anchor="start" class="f-key">(5, 25)</text>' +
+            '<text x="24" y="54" text-anchor="end" class="f-cap">25</text>' +
+            '<text x="150" y="176" text-anchor="middle" class="f-key">5</text>' +
+            '<text x="270" y="176" text-anchor="middle" class="f-cap">10</text>' +
+            '<text x="290" y="152" text-anchor="end" class="f-cap">x</text>' +
+            '<text x="37" y="28" text-anchor="start" class="f-cap">y</text>' +
+          '</svg>' +
+          '<p>y = -x² + 10x = -(x - 5)² + 25이므로 x = 5일 때 <b>최댓값 25</b>를 가집니다. 가로와 세로가 모두 5 cm인 <b>정사각형</b>일 때 넓이가 가장 넓어요.</p>' +
+          '<details class="ask"><summary>x = 5일 때 넓이가 가장 큰 이유를 그래프로 설명하면?</summary>' +
+          '<div class="ask-a">y = -(x - 5)² + 25의 그래프는 x = 5를 축으로 하는 위로 볼록한 포물선이고 꼭짓점이 (5, 25)입니다. 꼭짓점이 가장 높은 점이므로 x = 5에서 최댓값 25를 가집니다. x가 5에서 멀어질수록 (x - 5)²이 커져 y는 작아져요.</div></details>'
+        },
+        { k:'CORE', t:'핵심 — 그래프 읽기, 도형, 그리고 최댓값·최솟값', h:
+          '<p class="lead"><b>① 그래프에서 읽기</b> — 꼭짓점 (p, q)이면 x = p에서 최댓값 또는 최솟값 q, 축은 x = p, y절편은 (0, c), x절편은 그래프가 x축과 만나는 점의 x좌표입니다.</p>' +
+          '<p><b>② 도형</b> — 둘레가 정해진 직사각형은 둘레 2(x + 세로) = (주어진 길이)에서 세로를 x로 나타내고, 넓이를 이차함수로 놓습니다.</p>' +
+          '<div class="fbox">둘레 20 cm → 세로 10 - x, 넓이 y = x(10 - x) = -(x - 5)² + 25 → 최댓값 25 (x = 5)</div>' +
+          '<p><b>③ 실생활</b> — 높이나 거리도 이차함수로 나타내어 꼭짓점에서 최댓값·최솟값을 구합니다.</p>' +
+          '<div class="fbox">h = -5t² + 20t = -5(t - 2)² + 20 → t = 2일 때 최댓값 20</div>' +
+          '<p><b>④ 최댓값·최솟값</b> — 이 단원에서는 <b>x의 범위가 실수 전체</b>인 경우만 다룹니다. a &gt; 0이면 꼭짓점에서 최솟값, a &lt; 0이면 꼭짓점에서 최댓값을 가집니다.</p>' +
+          '<div class="fbox">y = x² - 4x + 7 = (x - 2)² + 3 &nbsp;→&nbsp; x = 2에서 최솟값 3<br>y = -x² + 10x = -(x - 5)² + 25 &nbsp;→&nbsp; x = 5에서 최댓값 25</div>' +
+          '<details class="ask"><summary>활용 문제에서 꼭짓점의 x좌표가 문제의 조건에 맞는지 왜 확인해야 할까요?</summary>' +
+          '<div class="ask-a">길이나 시간처럼 문제 상황에서 x가 가질 수 있는 범위가 정해져 있기 때문입니다. 예를 들어 가로 x는 0 &lt; x &lt; 10이어야 하므로 꼭짓점의 x = 5가 이 범위 안에 있는지 확인합니다. 범위 안에 있으면 그 꼭짓점의 y좌표가 최댓값(최솟값)이 됩니다.</div></details>'
+        },
+        { k:'TRAP', t:'함정 — 최댓값과 그때의 x를 바꿔 쓰지 않는다', h:
+          '<ul class="traps">' +
+            '<li><span class="ng">틀림</span> <b>최댓값은 x = 5이다</b> → 최댓값은 <b>25</b>이고, 그때의 x = 5입니다</li>' +
+            '<li><span class="ng">틀림</span> <b>둘레 20 → 세로 20 - x</b> → 둘레는 2(x + 세로)이므로 세로는 <b>10 - x</b></li>' +
+            '<li><span class="ng">틀림</span> <b>위로 볼록한 그래프에서 최솟값을 찾는다</b> → a &lt; 0이면 <b>최댓값만</b> 있고 최솟값은 없습니다</li>' +
+            '<li><span class="ng">틀림</span> <b>y = (x - 3)² + 2의 최솟값은 3</b> → 최솟값은 꼭짓점의 <b>y좌표 2</b>이고, 그때 x = 3입니다</li>' +
+            '<li><span class="ng">틀림</span> <b>x절편을 y절편으로 착각</b> → x절편은 <b>y = 0</b>일 때의 x, y절편은 x = 0일 때의 y입니다</li>' +
+          '</ul>' +
+          '<details class="ask"><summary>y = -2(x - 1)² + 8에서 최댓값과 그때의 x는?</summary>' +
+          '<div class="ask-a">a = -2 &lt; 0으로 위로 볼록하므로 꼭짓점 (1, 8)에서 <b>최댓값 8</b>을 가지고, 그때 <b>x = 1</b>입니다. "최댓값은 x = 1"이 아니라 "x = 1일 때 최댓값 8"이라고 써야 합니다.</div></details>'
+        }
+      ],
+      example:{
+        q:'길이가 20 m인 울타리로 직사각형 모양의 밭을 만들려고 합니다. 가로의 길이를 x m라 할 때 넓이 y m²의 최댓값을 구하시오.',
+        steps:[
+          '울타리의 길이 20 m는 직사각형의 둘레이므로 2(x + 세로) = 20 → 세로는 (10 - x) m입니다. (0 &lt; x &lt; 10)',
+          '넓이를 식으로 세웁니다 → y = x(10 - x) = -x² + 10x',
+          '표준형으로 고칩니다 → y = -(x² - 10x) = -(x² - 10x + 25) + 25 = -(x - 5)² + 25',
+          'a = -1 &lt; 0이므로 그래프는 위로 볼록하고 꼭짓점 (5, 25)에서 최댓값 25를 가집니다. x = 5는 0 &lt; x &lt; 10에 들어맞으므로 넓이의 최댓값은 <b>25 m²</b>입니다. (가로 5 m, 세로 5 m)'
+        ],
+        concl:'활용 문제는 ① 미지수를 정하고 ② 이차함수로 식을 세운 뒤 ③ 표준형으로 고쳐 ④ 꼭짓점에서 최댓값·최솟값을 구하고 문제의 조건에 맞는지 확인합니다. 여기서는 x = 5 m일 때 최댓값 25 m²입니다.'
+      },
+      quiz:[
+        { t:'mc', q:'이차함수 y = x² - 4x + 7의 최솟값은?', o:['3','7','-2','2'], a:0, card:1,
+          why:'y = (x² - 4x + 4) - 4 + 7 = (x - 2)² + 3입니다. a = 1 &gt; 0으로 아래로 볼록하므로 x = 2일 때 최솟값 3을 가집니다.' },
+        { t:'mc', q:'길이가 16 cm인 철사로 직사각형을 만들 때 넓이의 최댓값은?', o:['16 cm²','32 cm²','64 cm²','8 cm²'], a:0, card:1,
+          why:'둘레가 16 cm이므로 2(x + 세로) = 16 → 세로는 (8 - x) cm입니다. 넓이 y = x(8 - x) = -x² + 8x = -(x - 4)² + 16이므로 x = 4일 때 최댓값 16 cm²을 가집니다.' },
+        { t:'pad', q:'어떤 공을 위로 올렸을 때 t초 후 높이가 h = -5t² + 30t m입니다. 높이가 가장 높을 때의 높이는 몇 m인가?', a:'45', card:1,
+          why:'h = -5(t² - 6t) = -5((t - 3)² - 9) = -5(t - 3)² + 45입니다. a = -5 &lt; 0으로 위로 볼록하므로 t = 3일 때 최대 높이 45 m를 가집니다.' }
+      ]
     }
   ];
   var UNITS = [
@@ -1445,7 +1849,10 @@ details.ask .ask-a b{color:var(--mint)}
       fx:'<span class="fx sm">(a+b)² = a² + 2ab + b²</span>' },
     { id:3, no:'3단원', name:'이차방정식', h1:'이차<span class="hl">방정식</span>',
       sub:'리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 인수분해에서 근의 공식, 활용까지',
-      fx:'<span class="fx sm">x = ' + FR('-b ± ' + R('b² - 4ac'), '2a') + '</span>', fxCls:'frac' }
+      fx:'<span class="fx sm">x = ' + FR('-b ± ' + R('b² - 4ac'), '2a') + '</span>', fxCls:'frac' },
+    { id:4, no:'4단원', name:'이차함수', h1:'이차<span class="hl">함수</span>',
+      sub:'리:피트 중등 수학 3-1 유형 진도에 맞춘 5강 · 이차함수의 그래프에서 활용까지',
+      fx:'<span class="fx sm">y = a(x - p)² + q</span>' }
   ];
 
   var done = {}, scores = {};
